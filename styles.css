@@ -3,12 +3,13 @@
    --------------------------------------------------------------------------
    Mocha Earth design system (DESIGN.md). Light-first warm paper editorial,
    coffee ink, one brown accent. Dark is the same palette's coffee ramp.
-   Instrument Serif display, Archivo body, JetBrains Mono code accents.
-   No gradients, no glass, no dot grid, no fake window, no pinned
-   sections. The work is a grid, not a scroll marathon.
+   Fraunces display, DM Sans body, Space Mono code accents.
+   No gradients, no glass, no dot grid, no pinned sections. The work is
+   a grid, not a scroll marathon. The hero terminal is plain black.
 
    Every colour is a semantic token. Nothing below hard-codes a hex value
-   outside the token blocks, so switching themes is one attribute change.
+   outside the token blocks, except the terminal's fixed black, so
+   switching themes is one attribute change.
    ========================================================================== */
 
 /* --- Tokens: LIGHT (default) --------------------------------------------- */
@@ -69,9 +70,9 @@
 
 /* --- Tokens: shared ------------------------------------------------------ */
 :root {
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
 
   --text-display: clamp(2.9rem, 8vw, 4.75rem);
   --text-h2: clamp(2rem, 4.5vw, 2.5rem);
@@ -331,8 +332,55 @@ img { max-width: 100%; display: block; }
   color: var(--body);
 }
 
-/* The currently line is the programmer signal now: real mono text, not a
-   fake window. */
+/* Terminal: plain black, default terminal colors, per Zaky. The window is
+   the same black in both themes; the border keeps it readable on the dark
+   coffee canvas. Dots are muted gray, no colorful window chrome. */
+.terminal {
+  max-width: 42rem;
+  margin: 2.5rem 0 0;
+  background: #000000;
+  border: 1px solid #333333;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.6;
+}
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem;
+  background: #111111;
+  border-bottom: 1px solid #222222;
+}
+.terminal-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: #444444;
+}
+.terminal-title {
+  margin-left: 0.6rem;
+  font-size: var(--text-tag);
+  letter-spacing: 0.06em;
+  color: #888888;
+}
+.terminal-body { padding: 1rem 1.1rem 1.15rem; }
+.term-line { margin: 0; color: #e8e8e8; overflow-wrap: anywhere; }
+.term-line + .term-line { margin-top: 0.3rem; }
+.term-prompt { color: #999999; margin-right: 0.5em; }
+.term-out { color: #b5b5b5; }
+.term-caret {
+  display: inline-block;
+  width: 8px; height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #e8e8e8;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Factual mono line under the terminal. */
 .hero-currently {
   font-family: var(--font-mono);
   font-size: var(--text-mono);
@@ -422,7 +470,7 @@ img { max-width: 100%; display: block; }
   padding: 1.5rem;
 }
 .card-title {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--text-h3);
   line-height: 1.25;
@@ -619,6 +667,7 @@ img { max-width: 100%; display: block; }
   .theme-toggle .label-light,
   .theme-toggle .label-dark { display: none !important; }
   .hero-title .line:last-child { padding-left: 1.25rem; }
+  .terminal { font-size: 0.75rem; }
   .stack-row { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 

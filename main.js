@@ -5,9 +5,11 @@
    adds motion and behaviour on top:
 
    1. Theme toggle (light default, persisted in localStorage).
-   2. GSAP reveals: fade + rise, once, no pinning anywhere.
-   3. Scroll progress bar and nav active state.
-   4. Magnetic pull on buttons (desktop pointer only).
+   2. Terminal typing loop in the hero (static lines in the HTML are the
+      fallback when JS or motion is unavailable).
+   3. GSAP reveals: fade + rise, once, no pinning anywhere.
+   4. Scroll progress bar and nav active state.
+   5. Magnetic pull on buttons (desktop pointer only).
 
    If the CDN fails, the page still works: content is visible by default and
    only hidden once JS has confirmed it can animate it.
@@ -41,7 +43,76 @@ function initTheme() {
 }
 
 /* ==========================================================================
-   3. GSAP wiring - hero entrance and scroll reveals
+   3. Terminal typing loop
+   ========================================================================== */
+const TERM_LINES = [
+  { kind: "cmd", text: "whoami" },
+  { kind: "out", text: "zaky, ai-native builder" },
+  { kind: "cmd", text: "ls ~/projects" },
+  { kind: "out", text: "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen" },
+];
+
+const TYPE_MS = 50;      // per character while typing a command
+const PAUSE_MS = 1600;   // pause between lines
+const RESTART_MS = 2600; // pause before the loop restarts
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function initTerminal() {
+  // Reduced motion: leave the static lines from the HTML untouched.
+  if (prefersReduced) return;
+  const body = document.getElementById("terminal-body");
+  if (!body) return;
+
+  const caret = document.createElement("span");
+  caret.className = "term-caret";
+  caret.setAttribute("aria-hidden", "true");
+
+  // Keep looping until the page goes away. Each pass re-types the lines.
+  for (;;) {
+    body.innerHTML = "";
+
+    for (const line of TERM_LINES) {
+      const p = document.createElement("p");
+      p.className = line.kind === "out" ? "term-line term-out" : "term-line";
+      body.appendChild(p);
+
+      if (line.kind === "cmd") {
+        const prompt = document.createElement("span");
+        prompt.className = "term-prompt";
+        prompt.textContent = "$";
+        p.appendChild(prompt);
+        const text = document.createElement("span");
+        p.appendChild(text);
+        p.appendChild(caret);
+        for (const ch of line.text) {
+          text.textContent += ch;
+          await sleep(TYPE_MS);
+        }
+        caret.remove();
+      } else {
+        p.textContent = line.text;
+      }
+      await sleep(PAUSE_MS);
+    }
+
+    // Resting caret on a fresh empty line, then restart the loop.
+    const rest = document.createElement("p");
+    rest.className = "term-line";
+    const prompt = document.createElement("span");
+    prompt.className = "term-prompt";
+    prompt.textContent = "$";
+    rest.appendChild(prompt);
+    rest.appendChild(caret);
+    body.appendChild(rest);
+    await sleep(RESTART_MS);
+  }
+}
+
+/* ==========================================================================
+   4. GSAP wiring - hero entrance and scroll reveals
    ========================================================================== */
 function initGSAP() {
   if (!hasST || prefersReduced) {
@@ -80,7 +151,7 @@ function initGSAP() {
 }
 
 /* ==========================================================================
-   4. Scroll progress bar + nav active state
+   5. Scroll progress bar + nav active state
    ========================================================================== */
 function initScroll() {
   const bar = document.getElementById("progress-bar");
@@ -125,7 +196,7 @@ function initScroll() {
 }
 
 /* ==========================================================================
-   5. Magnetic buttons (desktop pointer only, max 4px)
+   6. Magnetic buttons (desktop pointer only, max 4px)
    ========================================================================== */
 function initMagnetic() {
   if (prefersReduced) return;
@@ -145,12 +216,13 @@ function initMagnetic() {
 }
 
 /* ==========================================================================
-   6. Boot
+   7. Boot
    ========================================================================== */
 function boot() {
   document.documentElement.classList.add("js");
   initYear();
   initTheme();
+  initTerminal();
   initGSAP();
   initScroll();
   initMagnetic();

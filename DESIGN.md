@@ -1,12 +1,12 @@
 ---
 version: alpha
 name: "portfolio-ices-revamp"
-description: "Total revamp of portfolio.ices.my.id: professional developer portfolio, fun but restrained, visibly a programmer's site. Mocha Earth light-first (Zaky picked it 2026-11-24 after rejecting the Ocean Teal dark + orange as AI-looking): warm paper editorial, coffee ink, one brown accent. Instrument Serif display + Archivo body + JetBrains Mono code accents. Work as a real grid with proof (live links, repo links, real screenshots), not a hidden horizontal scroll. Motion: smooth GSAP reveals and hover physics. No fake terminal, no dot grid, no AI-slop decoration (antislop-ui)."
+description: "Total revamp of portfolio.ices.my.id: professional developer portfolio, fun but restrained, visibly a programmer's site. Mocha Earth light-first (Zaky picked it 2026-11-24 after rejecting the Ocean Teal dark + orange as AI-looking): warm paper editorial, coffee ink, one brown accent. Fraunces display + DM Sans body + Space Mono code accents (studio pairing #2; Zaky rejected Instrument Serif + Archivo + JetBrains Mono as AI-looking and a bad match for the warm theme). Work as a real grid with proof (live links, repo links, real screenshots), not a hidden horizontal scroll. Motion: smooth GSAP reveals, hover physics, and a live typing terminal in plain black in the hero. No dot grid, no AI-slop decoration (antislop-ui)."
 sources:
   colors: "palette-mocha-earth"
   shape: "Soft preset (studio)"
   layout: "linear.app (hairlines, generous rhythm) + raycast (dev-tool chrome)"
-  type: "pairing #1 Instrument Serif + Archivo + JetBrains Mono"
+  type: "pairing #2 Fraunces + DM Sans + Space Mono"
   behavior: "Smooth (studio)"
 
 colors:
@@ -42,63 +42,63 @@ colors:
 
 typography:
   display:
-    fontFamily: Instrument Serif
+    fontFamily: Fraunces
     fontSize: 76px
     fontWeight: 400
     lineHeight: 1.02
     letterSpacing: -0.01em
   h1:
-    fontFamily: Instrument Serif
+    fontFamily: Fraunces
     fontSize: 56px
     fontWeight: 400
     lineHeight: 1.05
     letterSpacing: -0.01em
   h2:
-    fontFamily: Instrument Serif
+    fontFamily: Fraunces
     fontSize: 40px
     fontWeight: 400
     lineHeight: 1.1
     letterSpacing: -0.01em
   h3:
-    fontFamily: Archivo
+    fontFamily: Fraunces
     fontSize: 22px
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: -0.01em
   body:
-    fontFamily: Archivo
+    fontFamily: DM Sans
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: 0
   body-strong:
-    fontFamily: Archivo
+    fontFamily: DM Sans
     fontSize: 16px
     fontWeight: 600
     lineHeight: 1.65
     letterSpacing: 0
   small:
-    fontFamily: Archivo
+    fontFamily: DM Sans
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0
   kicker:
-    fontFamily: JetBrains Mono
+    fontFamily: Space Mono
     fontSize: 13px
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0.02em
   mono:
-    fontFamily: JetBrains Mono
+    fontFamily: Space Mono
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: 0
   tag:
-    fontFamily: JetBrains Mono
+    fontFamily: Space Mono
     fontSize: 11px
-    fontWeight: 500
+    fontWeight: 400
     lineHeight: 1.4
     letterSpacing: 0.06em
 
@@ -147,10 +147,11 @@ surface:
 
 behavior:
   character: Smooth
-  hero-entrance: staggered fade + rise (kicker, title lines, lead, currently line, CTAs), 0.7s, power3.out, 90ms stagger
+  hero-entrance: staggered fade + rise (kicker, title lines, lead, terminal, currently line, CTAs), 0.7s, power3.out, 90ms stagger
   scroll-reveal: fade + rise 20px, IntersectionObserver or GSAP ScrollTrigger, once
   card-hover: translateY -4px, image scale 1.03 (inside overflow hidden), border to hairline-strong, shadow on, 0.35s ease-out
   button-hover: primary brightens to primary-hover; magnetic pull on desktop pointer only, max 4px
+  terminal-typing: plain black window, types 3 short lines in a loop ($ whoami, $ ls projects), Space Mono, caret blink, pauses 1.6s between lines, stops entirely under prefers-reduced-motion (shows the final static lines instead)
   scroll-progress: 2px primary bar at the very top
   nav-active: mono underline slides to the active section
   theme-toggle: LIGHT default (warm paper), dark is the coffee variant of the same tokens, crossfade 0.25s, persisted in localStorage
@@ -175,6 +176,11 @@ content-blueprint:
     eyebrow: "Software engineer, Bandung Barat, Indonesia"
     title: "Zaky Shadra Ibnu Hibban"
     lead: "AI-native builder. I ship real products with AI agents under strict review: multiplayer games, internal tools people use every day, and automation that saves hours of manual work."
+    terminal-lines:
+      - "$ whoami"
+      - "zaky, ai-native builder"
+      - "$ ls ~/projects"
+      - "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen"
     currently: "Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem)."
     ctas:
       - "See the work (primary)"
@@ -244,8 +250,8 @@ content-blueprint:
 
 decisions:
   - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."
-  - "Instrument Serif is the clipR logo typeface, so the portfolio and his brand share one voice. JetBrains Mono is the programmer signal for labels, tags, and the currently line, as typography, not as a costume."
-  - "The fake terminal window is removed (antislop-ui lists it as a tell: a developer costume, not evidence). The hero is typographic: name, lead, a real mono currently line, two CTAs. The programmer signal is the mono type and the real work below, not a pretend terminal."
+  - "Fraunces + DM Sans + Space Mono (studio pairing #2) replaced Instrument Serif + Archivo + JetBrains Mono on Zaky's call 2026-11-24: the old trio read as the AI portfolio formula and felt cold against the warm paper theme. Fraunces is a soft serif with real character, DM Sans stays quiet, Space Mono replaces the AI-default JetBrains Mono. Instrument Serif now lives only in the clipR logo, not on this page."
+  - "The terminal is back at Zaky's explicit request: he likes the live typing, only the teal color was wrong. It is plain black with light text now, default terminal colors, muted gray dots, no colorful chrome. It stays because he asked for it, not because a template has one."
   - "The dot-grid background is removed (antislop-ui: texture without intent). Flat canvas. The kicker is sentence case with normal tracking, not wide-tracked caps."
   - "Radii are deliberate, not uniform: buttons 10px, cards 12px (featured 16px), tags 6px, pill only for the theme toggle."
   - "Outcome lines lose the decorative left stripe (antislop-ui: a stripe must carry information or go). Links lose the arrows (an arrow on every link points nowhere). The Open to work dot stays because it marks a real state, with no glow and no pulse."
@@ -263,4 +269,5 @@ do-not:
   - "Do not use AI-generated or placeholder images. Screenshots must be real captures of the real projects."
   - "Do not add a link a project does not have."
   - "Do not use purple gradients, glassmorphism panels, or generic AI-slop decoration."
-  - "Do not add a fake terminal window, a dot grid or grid background, wide-tracked uppercase kickers, pill buttons, decorative left stripes, or arrows on every link (antislop-ui)."
+  - "Do not add a dot grid or grid background, wide-tracked uppercase kickers, pill buttons, decorative left stripes, or arrows on every link (antislop-ui)."
+  - "Do not recolor the terminal: it stays plain black with light text, the default terminal look Zaky asked for."
