@@ -202,7 +202,7 @@ content-blueprint:
         repo: null
       - title: "KoperasiMBG"
         tagline: "Inventory and stock system for a campus cooperative, rebuilt in pure Laravel."
-        outcome: "Client project with a real requirements doc: 6 roles, weekly stock opname, purchase requests with approval flow."
+        outcome: "Built for a real cooperative with a real requirements doc: 6 roles, weekly stock opname, purchase requests with approval flow."
         stack: ["Laravel", "Blade", "PHP"]
         live: null
         repo: "https://github.com/zakyShadra/KoperasiMBG"
@@ -228,8 +228,10 @@ content-blueprint:
   stack:
     heading: "Stack"
     groups:
-      - "Languages: TypeScript, JavaScript, Python, PHP"
-      - "Web: Vue, React, Laravel, Tailwind"
+      - "Languages: TypeScript, JavaScript, Python, Dart"
+      - "Web: Vue, React, Tailwind"
+      - "Mobile: Flutter (Dart)"
+      - "Backend: serverless-first, Cloudflare Workers + D1, R2 for files, FCM for Android push"
       - "Infra: Cloudflare Workers, Pages, D1, Vercel"
       - "AI: local LLMs (Ollama), agent orchestration, Whisper"
   contact:

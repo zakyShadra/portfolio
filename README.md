@@ -1,8 +1,7 @@
-# scroll-portfolio
+# portfolio
 
-A single-page portfolio that demonstrates **scroll-driven animation** — no
-video, no pre-rendered animation files. Everything moves because of your
-scroll position.
+Single-page portfolio for Zaky Shadra Ibnu Hibban: six real projects with
+real screenshots, live links, and repo links where a public link exists.
 
 ## Run
 
@@ -16,53 +15,38 @@ Or any static server:
 python3 -m http.server 8000
 ```
 
-There is **no build step** — open `index.html` through a server (not `file://`,
-because ES modules and the CDN import need a real origin).
+There is **no build step**. Open `index.html` through a server (not `file://`,
+because ES modules need a real origin).
 
-## What the animation actually is
+## Design
 
-Two systems read the same input (scroll):
-
-1. **Three.js** — a solid, lit planet. A 256-segment sphere mapped with 4K
-   Earth textures (colour, normal map for relief, a cloud layer, night-side
-   city lights and an atmosphere shell), lit by a single sun. Inside the
-   pinned *"A planet, rendered live"* section, scroll progress drives its spin
-   and the camera. Scroll forward → it advances; scroll back → it reverses;
-   stop → it freezes. You can also **grab the globe and spin it** — drag it,
-   let go, and it coasts with inertia.
-2. **GSAP + ScrollTrigger** — element reveals, the pinned stage, and the
-   horizontal work row. `scrub` ties an animation's timeline to scroll
-   distance, which is the "scroll = playhead" behaviour.
-
-No `.mp4`, `.webm`, or image-sequence files exist in this project. The binary
-assets are the seven project screenshots plus four Earth textures (colour,
-normal, clouds, city lights) — still images, not animation.
-
-### Textures
-
-Sourced from [Solar System Scope](https://www.solarsystemscope.com/textures/)
-(CC BY 4.0). The originals are 8K JPEG/TIFF (~19 MB total); they are converted
-to 4K/2K WebP here, which keeps the on-screen sharpness while cutting the
-download to ~1.5 MB. Credit: Solar System Scope.
+Ocean Teal tokens, defined in `DESIGN.md` (generated with design-md-studio):
+dark-first with a pale-sand light variant, Instrument Serif display, Archivo
+body, JetBrains Mono code accents. Motion is restrained on purpose: GSAP
+fade-and-rise reveals, card hover lift, a terminal typing loop in the hero,
+and a scroll progress bar. No pinned sections, no 3D globe: the work is a
+grid, visible without a scroll marathon.
 
 ## Files
 
 ```
-index.html      structure + CDN imports (GSAP, Three via importmap)
-styles.css      design tokens, layout, responsive
-main.js         project data, Three.js scene, GSAP wiring
-assets/img/     seven project screenshots (from the running programs)
+index.html      structure + content (cards are static HTML, not JS-injected)
+styles.css      Ocean Teal tokens, layout, responsive
+main.js         theme toggle, terminal typing, GSAP reveals, nav state
+DESIGN.md       the design system this page was built from
+assets/img/     six real project screenshots (1400x788, WebP)
 serve.py        local dev server
 ```
 
 ## Notes
 
-- Fonts: Fraunces (display), Alegreya Sans (about prose), DM Sans (UI),
-  Space Mono (metadata).
-- Two themes (light / dark) with a toggle; the choice persists in
-  localStorage and defaults to the OS preference. All text colours clear
-  WCAG AA in both themes.
-- `prefers-reduced-motion` is respected: content shows immediately and the
-  pinned/scrub effects are skipped.
-- If WebGL or the CDN is unavailable, the page still renders — content is
-  only hidden once JS confirms it can animate it.
+- Fonts: Instrument Serif (display), Archivo (body), JetBrains Mono (labels,
+  tags, terminal). Loaded from Google Fonts.
+- Two themes (dark default, light pale-sand) with a toggle; the choice
+  persists in localStorage.
+- `prefers-reduced-motion` is respected: the terminal shows its static lines,
+  reveals are skipped, everything is visible by default.
+- If the GSAP CDN is unavailable, the page still renders: content is only
+  hidden once JS confirms it can animate it.
+- Project images are real captures of the real projects. No AI-generated or
+  placeholder images, no invented metrics, no link a project does not have.
