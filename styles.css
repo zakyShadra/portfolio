@@ -1,70 +1,70 @@
 /* ==========================================================================
    portfolio - Zaky Shadra Ibnu Hibban
    --------------------------------------------------------------------------
-   Ocean Teal design system (DESIGN.md). Dark-first, pale-sand light variant.
+   Mocha Earth design system (DESIGN.md). Light-first warm paper editorial,
+   coffee ink, one brown accent. Dark is the same palette's coffee ramp.
    Instrument Serif display, Archivo body, JetBrains Mono code accents.
-   No gradients, no glass, no pinned sections. The work is a grid, not a
-   scroll marathon.
+   No gradients, no glass, no dot grid, no fake window, no pinned
+   sections. The work is a grid, not a scroll marathon.
 
    Every colour is a semantic token. Nothing below hard-codes a hex value
    outside the token blocks, so switching themes is one attribute change.
    ========================================================================== */
 
-/* --- Tokens: DARK (default) ---------------------------------------------- */
+/* --- Tokens: LIGHT (default) --------------------------------------------- */
 :root {
-  color-scheme: dark;
-
-  --canvas: #0a0f14;
-  --surface-1: #0f3d3e;
-  --surface-2: #123f40;
-  --surface-3: #16484a;
-
-  --ink: #eadcc8;
-  --body: #c9bfa9;
-  --muted: #9db8b4;
-  --subtle: #7fb3b8;
-
-  --primary: #2e6f73;
-  --on-primary: #eadcc8;
-  --primary-hover: #3a8589;
-  --primary-pressed: #265e61;
-
-  --accent: #c6601f;
-  --on-accent: #ffffff;
-  --accent-hover: #d9732f;
-  --accent-text: #e07b39;
-
-  --hairline: #1e4a4c;
-  --hairline-soft: #16383a;
-  --hairline-strong: #2e6f73;
-  --focus-ring: #c6601f;
-  --dot-grid: #1b3a3c;
-  --success: #59d499;
-
-  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.35);
-}
-
-/* --- Tokens: LIGHT (pale-sand variant of the same tokens) ---------------- */
-[data-theme="light"] {
   color-scheme: light;
 
-  --canvas: #eadcc8;
-  --surface-1: #f2e8d5;
-  --surface-2: #e4d5b8;
-  --surface-3: #dccfaf;
+  --canvas: #f2ead9;
+  --surface-1: #fffdf8;
+  --surface-2: #efe5d0;
+  --surface-3: #e7dcc4;
 
-  --ink: #0a0f14;
-  --body: #33413f;
-  --muted: #44605c;
-  --subtle: #2e6f73;
+  --ink: #1a120e;
+  --body: #4a3f33;
+  --muted: #7a6a56;
+  --subtle: #a88462;
 
-  --accent-text: #9a4a14;
+  --primary: #6b4a2e;
+  --on-primary: #f2ead9;
+  --primary-hover: #7d5a38;
+  --primary-pressed: #5a3d24;
 
-  --hairline: #c9b894;
-  --hairline-soft: #d8cba6;
-  --dot-grid: #d5c69c;
+  --hairline: #ddd2be;
+  --hairline-soft: #e8dfcc;
+  --hairline-strong: #c9b894;
+  --focus-ring: #6b4a2e;
+  --status-dot: #3e5a3f;
 
-  --shadow-hover: 0 12px 32px rgba(10, 15, 20, 0.18);
+  --shadow-hover: 0 12px 32px rgba(26, 18, 14, 0.12);
+}
+
+/* --- Tokens: DARK (coffee variant of the same tokens) -------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #1a120e;
+  --surface-1: #3a2418;
+  --surface-2: #2a1a10;
+  --surface-3: #241708;
+
+  --ink: #d5c4ae;
+  --body: #b8a88f;
+  --muted: #a88462;
+  --subtle: #a88462;
+
+  --primary: #a88462;
+  --on-primary: #1a120e;
+  --primary-hover: #c0a37e;
+  --primary-pressed: #8a6f4e;
+
+  --hairline: #4a3423;
+  --hairline-soft: #332417;
+  --hairline-strong: #6b4a2e;
+  --focus-ring: #a88462;
+  --status-dot: #7fa380; /* lightened moss green: the light value is unreadable on coffee */
+
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 /* --- Tokens: shared ------------------------------------------------------ */
@@ -83,6 +83,8 @@
   --text-tag: 0.6875rem;
 
   --radius-sm: 8px;
+  --radius-btn: 10px;
+  --radius-tag: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-pill: 999px;
@@ -118,7 +120,7 @@ body {
 
 a { color: inherit; text-decoration: none; }
 img { max-width: 100%; display: block; }
-::selection { background: var(--accent); color: var(--on-accent); }
+::selection { background: var(--primary); color: var(--on-primary); }
 
 :focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -131,8 +133,8 @@ img { max-width: 100%; display: block; }
   top: 0; left: 0;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--primary);
+  color: var(--on-primary);
   font-family: var(--font-mono);
   font-size: var(--text-tag);
   transform: translateY(-120%);
@@ -163,7 +165,7 @@ img { max-width: 100%; display: block; }
   display: block;
   height: 100%;
   width: 0%;
-  background: var(--accent);
+  background: var(--primary);
 }
 
 /* --- Masthead ------------------------------------------------------------ */
@@ -188,7 +190,7 @@ img { max-width: 100%; display: block; }
   line-height: 1;
   color: var(--ink);
 }
-.brand-dot { color: var(--accent); }
+.brand-dot { color: var(--primary); }
 .nav {
   display: flex;
   gap: 1.75rem;
@@ -210,7 +212,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   left: 0; bottom: 0;
   width: 100%; height: 2px;
-  background: var(--accent);
+  background: var(--primary);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 320ms var(--ease-out);
@@ -231,16 +233,12 @@ img { max-width: 100%; display: block; }
   text-transform: uppercase;
   color: var(--muted);
 }
+/* The dot marks a real state (open to work), so it stays, but with no glow
+   and no pulse. */
 .nav-status i {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: var(--success);
-  animation: pulse 2.4s var(--ease-out) infinite;
-}
-@keyframes pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(89, 212, 153, 0.5); }
-  70%  { box-shadow: 0 0 0 7px rgba(89, 212, 153, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(89, 212, 153, 0); }
+  background: var(--status-dot);
 }
 
 /* --- Theme toggle -------------------------------------------------------- */
@@ -261,7 +259,7 @@ img { max-width: 100%; display: block; }
   cursor: pointer;
   transition: border-color 250ms var(--ease-out), color 250ms var(--ease-out);
 }
-.theme-toggle:hover { border-color: var(--accent); color: var(--accent-text); }
+.theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
 .theme-toggle svg { width: 14px; height: 14px; display: block; }
 /* The button shows the theme you would switch TO, so it reads as an action. */
 .theme-toggle .icon-light { display: none; }
@@ -274,20 +272,19 @@ img { max-width: 100%; display: block; }
 [data-theme="dark"] .theme-toggle .label-dark { display: none; }
 
 /* --- Shared type helpers ------------------------------------------------- */
+/* Sentence case, normal tracking: the wide-tracked caps kicker is an AI tell. */
 .kicker {
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent-text);
+  letter-spacing: 0.02em;
+  color: var(--primary);
 }
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--subtle);
 }
 .section-title {
@@ -307,19 +304,10 @@ img { max-width: 100%; display: block; }
 .section-head { margin-bottom: 2.5rem; }
 
 /* --- Hero ---------------------------------------------------------------- */
+/* Flat canvas, no pattern anywhere. */
 .hero {
   position: relative;
   padding: var(--section) 0;
-}
-.dot-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1.2px);
-  background-size: 24px 24px;
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 96%);
 }
 .hero-inner { position: relative; }
 .hero-title {
@@ -343,51 +331,15 @@ img { max-width: 100%; display: block; }
   color: var(--body);
 }
 
-/* --- Terminal ------------------------------------------------------------ */
-.terminal {
-  max-width: 42rem;
-  margin: 2.5rem 0;
-  background: var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
-  overflow: hidden;
+/* The currently line is the programmer signal now: real mono text, not a
+   fake window. */
+.hero-currently {
   font-family: var(--font-mono);
   font-size: var(--text-mono);
   line-height: 1.6;
-}
-.terminal-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.6rem 0.9rem;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--hairline);
-}
-.terminal-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--hairline-strong);
-}
-.terminal-title {
-  margin-left: 0.6rem;
-  font-size: var(--text-tag);
-  letter-spacing: 0.06em;
   color: var(--muted);
+  margin: 1.5rem 0 2.25rem;
 }
-.terminal-body { padding: 1rem 1.1rem 1.15rem; }
-.term-line { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
-.term-line + .term-line { margin-top: 0.3rem; }
-.term-prompt { color: var(--subtle); margin-right: 0.5em; }
-.term-out { color: var(--muted); }
-.term-caret {
-  display: inline-block;
-  width: 8px; height: 1.05em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
-  background: var(--subtle);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink { 50% { opacity: 0; } }
 
 /* --- Buttons ------------------------------------------------------------- */
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; }
@@ -396,7 +348,7 @@ img { max-width: 100%; display: block; }
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-btn);
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-weight: 600;
@@ -405,10 +357,10 @@ img { max-width: 100%; display: block; }
   will-change: transform;
   transition: background-color 250ms var(--ease-out), border-color 250ms var(--ease-out), color 250ms var(--ease-out), transform 250ms var(--ease-out);
 }
-.btn-accent { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); }
-.btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-primary { background: var(--primary); color: var(--on-primary); border: 1px solid var(--primary); }
+.btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
 .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--hairline-strong); }
-.btn-secondary:hover { border-color: var(--accent); color: var(--accent-text); }
+.btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
 
 /* --- Sections ------------------------------------------------------------ */
 .work, .about, .stack, .contact {
@@ -427,7 +379,7 @@ img { max-width: 100%; display: block; }
   flex-direction: column;
   background: var(--surface-1);
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   transition: transform 350ms var(--ease-out), border-color 350ms var(--ease-out), box-shadow 350ms var(--ease-out);
 }
@@ -436,7 +388,7 @@ img { max-width: 100%; display: block; }
   border-color: var(--hairline-strong);
   box-shadow: var(--shadow-hover);
 }
-.card-featured { grid-column: 1 / -1; }
+.card-featured { grid-column: 1 / -1; border-radius: var(--radius-lg); }
 .card-figure {
   position: relative;
   aspect-ratio: 1400 / 788;
@@ -478,12 +430,11 @@ img { max-width: 100%; display: block; }
   color: var(--ink);
 }
 .card-tagline { color: var(--ink); line-height: 1.6; }
+/* Plain paragraph: the decorative left stripe is gone. */
 .card-outcome {
   font-size: var(--text-small);
   line-height: 1.55;
   color: var(--body);
-  border-left: 2px solid var(--primary);
-  padding-left: 0.8rem;
 }
 .card-specs {
   display: flex;
@@ -495,12 +446,12 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-mono);
   font-size: var(--text-tag);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
   background: var(--surface-2);
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-tag);
   padding: 0.22rem 0.6rem;
 }
 .card-links {
@@ -513,12 +464,12 @@ img { max-width: 100%; display: block; }
   font-family: var(--font-mono);
   font-size: var(--text-mono);
   font-weight: 500;
-  color: var(--accent-text);
+  color: var(--primary);
   border-bottom: 1px solid transparent;
   padding-bottom: 1px;
   transition: border-color 250ms var(--ease-out);
 }
-.card-links a:hover { border-color: var(--accent-text); }
+.card-links a:hover { border-color: var(--primary); }
 
 /* Featured card: text left, meta right on desktop. */
 .card-featured .card-body {
@@ -533,21 +484,25 @@ img { max-width: 100%; display: block; }
 .card-featured .card-specs { grid-column: 2; grid-row: 1 / 3; align-content: start; margin-top: 0.35rem; }
 .card-featured .card-links { grid-column: 2; grid-row: 3; align-self: end; margin-top: 0; }
 
-/* --- About --------------------------------------------------------------- */
-.about-inner { max-width: 46rem; }
+/* --- About: two columns, text left, facts right -------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 3rem 4rem;
+  align-items: start;
+}
 .about-text {
   font-size: clamp(1.2rem, 2.2vw, 1.5rem);
   line-height: 1.55;
   color: var(--ink);
-  margin: 1.25rem 0 2.5rem;
+  margin-top: 1.25rem;
 }
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1.5rem 2rem;
+.facts { margin: 0; }
+.facts div {
   border-top: 1px solid var(--hairline);
-  padding-top: 1.75rem;
+  padding: 1rem 0;
 }
+.facts div:first-child { border-top: 0; padding-top: 0; }
 .facts dt {
   font-family: var(--font-mono);
   font-size: var(--text-tag);
@@ -559,29 +514,30 @@ img { max-width: 100%; display: block; }
 }
 .facts dd { color: var(--ink); }
 
-/* --- Stack --------------------------------------------------------------- */
-.stack-grid {
+/* --- Stack: a definition list, not cards --------------------------------- */
+.stack-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 3rem;
+  margin: 2rem 0 0;
 }
-.stack-group {
-  background: var(--surface-1);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-md);
-  padding: 1.25rem 1.5rem;
+.stack-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--hairline);
 }
-.stack-group h3 {
+.stack-row dt {
   font-family: var(--font-mono);
   font-size: var(--text-tag);
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--subtle);
-  margin-bottom: 0.5rem;
+  padding-top: 0.25rem;
 }
-.stack-group p { color: var(--ink); }
+.stack-row dd { color: var(--ink); margin: 0; }
 
 /* --- Contact ------------------------------------------------------------- */
 .contact-mail {
@@ -601,12 +557,12 @@ img { max-width: 100%; display: block; }
   position: absolute;
   left: 0; bottom: 0.02em;
   width: 100%; height: 2px;
-  background: var(--accent);
+  background: var(--primary);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 520ms var(--ease-out);
 }
-.contact-mail:hover { color: var(--accent-text); }
+.contact-mail:hover { color: var(--primary); }
 .contact-mail:hover::after { transform: scaleX(1); }
 .contact-note { max-width: 42ch; }
 .contact-links {
@@ -624,7 +580,7 @@ img { max-width: 100%; display: block; }
   padding-bottom: 3px;
   transition: border-color 250ms var(--ease-out), color 250ms var(--ease-out);
 }
-.contact-links a:hover { color: var(--accent-text); border-color: var(--accent-text); }
+.contact-links a:hover { color: var(--primary); border-color: var(--primary); }
 
 /* --- Footer -------------------------------------------------------------- */
 .footer {
@@ -653,7 +609,8 @@ img { max-width: 100%; display: block; }
   }
   .card-featured .card-specs { margin-top: 0.2rem; }
   .card-featured .card-links { align-self: auto; margin-top: 0.35rem; }
-  .stack-grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .stack-list { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -662,7 +619,7 @@ img { max-width: 100%; display: block; }
   .theme-toggle .label-light,
   .theme-toggle .label-dark { display: none !important; }
   .hero-title .line:last-child { padding-left: 1.25rem; }
-  .terminal { font-size: 0.75rem; }
+  .stack-row { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

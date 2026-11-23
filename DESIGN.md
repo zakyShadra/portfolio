@@ -1,42 +1,44 @@
 ---
 version: alpha
 name: "portfolio-ices-revamp"
-description: "Total revamp of portfolio.ices.my.id: professional developer portfolio, fun but restrained, visibly a programmer's site. Ocean Teal dark-first (Zaky's own brand palette, same as clipR), Instrument Serif display + Archivo body + JetBrains Mono code accents. Work as a real grid with proof (live links, repo links, real screenshots), not a hidden horizontal scroll. Motion: smooth GSAP reveals, hover physics, a terminal typing line in the hero."
+description: "Total revamp of portfolio.ices.my.id: professional developer portfolio, fun but restrained, visibly a programmer's site. Mocha Earth light-first (Zaky picked it 2026-11-24 after rejecting the Ocean Teal dark + orange as AI-looking): warm paper editorial, coffee ink, one brown accent. Instrument Serif display + Archivo body + JetBrains Mono code accents. Work as a real grid with proof (live links, repo links, real screenshots), not a hidden horizontal scroll. Motion: smooth GSAP reveals and hover physics. No fake terminal, no dot grid, no AI-slop decoration (antislop-ui)."
 sources:
-  colors: "palette-ocean-teal"
+  colors: "palette-mocha-earth"
   shape: "Soft preset (studio)"
   layout: "linear.app (hairlines, generous rhythm) + raycast (dev-tool chrome)"
   type: "pairing #1 Instrument Serif + Archivo + JetBrains Mono"
   behavior: "Smooth (studio)"
 
 colors:
-  primary: "#2E6F73"
-  on-primary: "#EADCC8"
-  primary-hover: "#3A8589"
-  primary-pressed: "#265E61"
-  accent: "#C6601F"
-  on-accent: "#FFFFFF"
-  accent-hover: "#D9732F"
-  ink: "#EADCC8"
-  body: "#C9BFA9"
-  ink-muted: "#9DB8B4"
-  ink-subtle: "#7FB3B8"
-  canvas: "#0A0F14"
-  surface-1: "#0F3D3E"
-  surface-2: "#123F40"
-  surface-3: "#16484A"
-  hairline: "#1E4A4C"
-  hairline-soft: "#16383A"
-  hairline-strong: "#2E6F73"
-  focus-ring: "#C6601F"
-  dot-grid: "#1B3A3C"
-  semantic-success: "#59D499"
-  light-canvas: "#EADCC8"
-  light-surface-1: "#F2E8D5"
-  light-surface-2: "#E4D5B8"
-  light-ink: "#0A0F14"
-  light-body: "#33413F"
-  light-hairline: "#C9B894"
+  primary: "#6B4A2E"
+  on-primary: "#F2EAD9"
+  primary-hover: "#7D5A38"
+  primary-pressed: "#5A3D24"
+  accent: "#6B4A2E"
+  on-accent: "#F2EAD9"
+  ink: "#1A120E"
+  body: "#4A3F33"
+  ink-muted: "#7A6A56"
+  ink-subtle: "#A88462"
+  canvas: "#F2EAD9"
+  surface-1: "#FFFDF8"
+  surface-2: "#EFE5D0"
+  surface-3: "#E7DCC4"
+  hairline: "#DDD2BE"
+  hairline-soft: "#E8DFCC"
+  hairline-strong: "#C9B894"
+  focus-ring: "#6B4A2E"
+  status-dot: "#3E5A3F"
+  semantic-success: "#3E5A3F"
+  dark-canvas: "#1A120E"
+  dark-surface-1: "#3A2418"
+  dark-surface-2: "#2A1A10"
+  dark-ink: "#D5C4AE"
+  dark-body: "#B8A88F"
+  dark-muted: "#A88462"
+  dark-hairline: "#4A3423"
+  dark-primary: "#A88462"
+  dark-on-primary: "#1A120E"
 
 typography:
   display:
@@ -83,10 +85,10 @@ typography:
     letterSpacing: 0
   kicker:
     fontFamily: JetBrains Mono
-    fontSize: 12px
+    fontSize: 13px
     fontWeight: 500
     lineHeight: 1.5
-    letterSpacing: 0.18em
+    letterSpacing: 0.02em
   mono:
     fontFamily: JetBrains Mono
     fontSize: 13px
@@ -98,12 +100,14 @@ typography:
     fontSize: 11px
     fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: 0.08em
+    letterSpacing: 0.06em
 
 rounded:
   sm: 8px
+  btn: 10px
   md: 12px
   lg: 16px
+  tag: 6px
   pill: 999px
 
 spacing:
@@ -125,29 +129,32 @@ layout:
   work-grid-mobile: 1 column, 20px gap
   featured-card: first card spans full width, image 16:9 large
   nav: sticky top, solid canvas with hairline bottom, blur only as enhancement
+  section-variation: sections do not share one template. Work is a left-aligned grid. About is two columns (text left, facts right). Stack is a two-column definition list, not cards. Contact is one line plus a large email link.
 
 surface:
   material: Normal
   card-fill: surface-1
   card-border: 1px hairline
   card-shadow-rest: none
-  card-shadow-hover: 0 12px 32px rgba(0,0,0,0.35)
-  background-pattern: dot grid, 24px, dot-grid color at 55% opacity, fades out below the hero
+  card-shadow-hover: 0 12px 32px rgba(26,18,14,0.12)
+  background-pattern: none. Flat canvas, no dot grid, no grid lines, no texture.
   grain: none
-  button-primary: solid primary, on-primary text, pill radius
-  button-accent: solid accent, used at most once per screen (the one CTA)
-  button-secondary: transparent, 1px hairline-strong border, ink text, pill radius
+  button-primary: solid primary, on-primary text, 10px radius
+  button-secondary: transparent, 1px hairline-strong border, ink text, 10px radius
+  tag: surface-2 fill, 6px radius, hairline border
+  card-radius: 12px, featured card 16px
+  pill: only the theme toggle uses the pill radius
 
 behavior:
   character: Smooth
-  hero-entrance: staggered fade + rise (kicker, title lines, lead, terminal line, CTAs), 0.7s, power3.out, 90ms stagger
+  hero-entrance: staggered fade + rise (kicker, title lines, lead, currently line, CTAs), 0.7s, power3.out, 90ms stagger
   scroll-reveal: fade + rise 20px, IntersectionObserver or GSAP ScrollTrigger, once
   card-hover: translateY -4px, image scale 1.03 (inside overflow hidden), border to hairline-strong, shadow on, 0.35s ease-out
   button-hover: primary brightens to primary-hover; magnetic pull on desktop pointer only, max 4px
-  terminal-typing: types 3 short lines in a loop in the hero ($ whoami, $ ls projects, $ git push), JetBrains Mono, caret blink, pauses 1.6s between lines, stops entirely under prefers-reduced-motion (shows the final static lines instead)
-  scroll-progress: 2px accent bar at the very top
+  scroll-progress: 2px primary bar at the very top
   nav-active: mono underline slides to the active section
-  theme-toggle: dark default, light is the pale-sand variant of the same tokens, crossfade 0.25s, persisted in localStorage
+  theme-toggle: LIGHT default (warm paper), dark is the coffee variant of the same tokens, crossfade 0.25s, persisted in localStorage
+  status-dot: the "Open to work" dot marks a real state, so it stays, but with no glow and no pulse
   reduced-motion: all motion off, everything visible by default
 
 scroll-effects:
@@ -165,21 +172,17 @@ images:
 
 content-blueprint:
   hero:
-    eyebrow: "Software Engineer, Bandung Barat, Indonesia"
+    eyebrow: "Software engineer, Bandung Barat, Indonesia"
     title: "Zaky Shadra Ibnu Hibban"
     lead: "AI-native builder. I ship real products with AI agents under strict review: multiplayer games, internal tools people use every day, and automation that saves hours of manual work."
-    terminal-lines:
-      - "$ whoami"
-      - "zaky, ai-native builder"
-      - "$ ls ~/projects"
-      - "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen"
+    currently: "Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem)."
     ctas:
-      - "See the work (accent)"
+      - "See the work (primary)"
       - "Get in touch (secondary)"
     status: "Open to work"
   work:
     heading: "Selected work"
-    note: "Six real projects. Every card has a real screenshot, a 2-3 line description, an honest outcome line, stack tags, and links (Live and/or GitHub). Projects without a public link say so plainly in the outcome line instead of faking a link."
+    note: "Six real projects. Every card has a real screenshot, a 2-3 line description, an honest outcome line, stack tags, and links (Live and/or GitHub). Projects without a public link say so plainly in the outcome line instead of faking a link. Outcome lines are plain paragraphs, no decorative left stripe. Links are plain text links, no arrows."
     projects:
       - title: "miniGame"
         featured: true
@@ -240,9 +243,14 @@ content-blueprint:
     links: ["GitHub https://github.com/zakyShadra", "Email mailto:zakyshadra@gmail.com"]
 
 decisions:
-  - "Ocean Teal is Zaky's own brand palette (clipR logo), listed by the studio as fitting portfolio sites. Dark-first reads as a programmer's site; the single burnt-orange accent is the fun, used sparingly."
-  - "Instrument Serif is the clipR logo typeface, so the portfolio and his brand share one voice. JetBrains Mono is the programmer signal for labels, tags, and the terminal line."
-  - "The 3D globe and pinned scroll stage are removed. The 4K textures are heavy, the pinning hid the work behind a scroll marathon, and a planet is not what proves programming skill. Motion now comes from GSAP reveals, hover physics, and the terminal typing line."
+  - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."
+  - "Instrument Serif is the clipR logo typeface, so the portfolio and his brand share one voice. JetBrains Mono is the programmer signal for labels, tags, and the currently line, as typography, not as a costume."
+  - "The fake terminal window is removed (antislop-ui lists it as a tell: a developer costume, not evidence). The hero is typographic: name, lead, a real mono currently line, two CTAs. The programmer signal is the mono type and the real work below, not a pretend terminal."
+  - "The dot-grid background is removed (antislop-ui: texture without intent). Flat canvas. The kicker is sentence case with normal tracking, not wide-tracked caps."
+  - "Radii are deliberate, not uniform: buttons 10px, cards 12px (featured 16px), tags 6px, pill only for the theme toggle."
+  - "Outcome lines lose the decorative left stripe (antislop-ui: a stripe must carry information or go). Links lose the arrows (an arrow on every link points nowhere). The Open to work dot stays because it marks a real state, with no glow and no pulse."
+  - "Sections vary in composition: work is a grid, about is two columns, stack is a definition list, contact is one line plus a large email link. No section repeats the centered-title-plus-cards template."
+  - "The 3D globe and pinned scroll stage are removed. The 4K textures are heavy, the pinning hid the work behind a scroll marathon, and a planet is not what proves programming skill. Motion now comes from GSAP reveals and hover physics."
   - "The horizontal work row is replaced by a grid. Recruiters and clients scan grids; nobody enjoys scrubbing a pinned row to find a link."
   - "BoMScraper, design-md-studio, and Holo Komponen have no public link. Their cards carry no fake link; the outcome line states the real user or the real artifact instead."
   - "Caturwangsa App repo is private (company system). The card links only the live app, which is login-gated, plus real screenshots."
@@ -255,3 +263,4 @@ do-not:
   - "Do not use AI-generated or placeholder images. Screenshots must be real captures of the real projects."
   - "Do not add a link a project does not have."
   - "Do not use purple gradients, glassmorphism panels, or generic AI-slop decoration."
+  - "Do not add a fake terminal window, a dot grid or grid background, wide-tracked uppercase kickers, pill buttons, decorative left stripes, or arrows on every link (antislop-ui)."

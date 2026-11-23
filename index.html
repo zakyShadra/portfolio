@@ -6,7 +6,7 @@
   <title>Zaky Shadra Ibnu Hibban - Software Engineer</title>
   <meta name="description" content="AI-native software engineer in Bandung Barat, Indonesia. Six real projects: multiplayer games, internal tools, and automation, with live demos and code." />
   <meta name="author" content="Zaky Shadra Ibnu Hibban" />
-  <meta name="theme-color" content="#0a0f14" />
+  <meta name="theme-color" content="#f2ead9" />
   <link rel="canonical" href="https://portfolio.ices.my.id/" />
 
   <!-- Open Graph / social preview -->
@@ -23,17 +23,17 @@
   <meta name="twitter:description" content="Six real projects with live demos and code, from an AI-native builder in Bandung Barat." />
   <meta name="twitter:image" content="https://portfolio.ices.my.id/assets/img/minigame.webp" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232E6F73'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23EADCC8' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236B4A2E'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23F2EAD9' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E" />
 
   <!-- Set the theme before first paint, so there is no flash of the wrong
-       colours. Dark is the default. Runs inline (blocking) on purpose. -->
+       colours. Light is the default. Runs inline (blocking) on purpose. -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("theme");
-        document.documentElement.setAttribute("data-theme", saved || "dark");
+        document.documentElement.setAttribute("data-theme", saved || "light");
       } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
+        document.documentElement.setAttribute("data-theme", "light");
       }
     })();
   </script>
@@ -75,9 +75,8 @@
 
     <!-- ============================ HERO ============================ -->
     <section class="hero" id="top">
-      <div class="dot-grid" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="eyebrow" data-reveal>Software Engineer, Bandung Barat, Indonesia</p>
+        <p class="eyebrow" data-reveal>Software engineer, Bandung Barat, Indonesia</p>
         <h1 class="hero-title">
           <span class="line" data-reveal>Zaky Shadra</span>
           <span class="line" data-reveal>Ibnu Hibban</span>
@@ -88,21 +87,10 @@
           automation that saves hours of manual work.
         </p>
 
-        <div class="terminal" data-reveal>
-          <div class="terminal-bar" aria-hidden="true">
-            <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
-            <span class="terminal-title">ice@cachyos: ~/projects</span>
-          </div>
-          <div class="terminal-body" id="terminal-body">
-            <p class="term-line"><span class="term-prompt">$</span> whoami</p>
-            <p class="term-line term-out">zaky, ai-native builder</p>
-            <p class="term-line"><span class="term-prompt">$</span> ls ~/projects</p>
-            <p class="term-line term-out">minigame&nbsp; caturwangsa-app&nbsp; bomscraper&nbsp; koperasi-mbg&nbsp; design-md-studio&nbsp; holo-komponen</p>
-          </div>
-        </div>
+        <p class="hero-currently" data-reveal>Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem).</p>
 
         <div class="hero-ctas" data-reveal>
-          <a class="btn btn-accent" href="#work">See the work</a>
+          <a class="btn btn-primary" href="#work">See the work</a>
           <a class="btn btn-secondary" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -130,8 +118,8 @@
               <p class="card-outcome">Jigsaw, chess with full Stockfish 19, 3D naval battles, and a frog game. Built to play with real people, not a demo.</p>
               <div class="card-specs"><span>Vue 3</span><span>TypeScript</span><span>Cloudflare Workers</span><span>Durable Objects</span></div>
               <div class="card-links">
-                <a href="https://minigames-bxb.pages.dev/" target="_blank" rel="noopener">Live demo ↗</a>
-                <a href="https://github.com/zakyShadra/miniGame" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://minigames-bxb.pages.dev/" target="_blank" rel="noopener">Live demo</a>
+                <a href="https://github.com/zakyShadra/miniGame" target="_blank" rel="noopener">GitHub</a>
               </div>
             </div>
           </article>
@@ -147,7 +135,7 @@
               <p class="card-outcome">Used daily by staff: GPS attendance with selfie approval, barcode stock scans, daily reports. 24 products, 3 warehouses.</p>
               <div class="card-specs"><span>React</span><span>TypeScript</span><span>Cloudflare Workers</span><span>D1</span><span>Google Sheets</span></div>
               <div class="card-links">
-                <a href="https://caturwangsa.ices.my.id/" target="_blank" rel="noopener">Live demo ↗</a>
+                <a href="https://caturwangsa.ices.my.id/" target="_blank" rel="noopener">Live demo</a>
               </div>
             </div>
           </article>
@@ -176,7 +164,7 @@
               <p class="card-outcome">Built for a real cooperative with a real requirements doc: 6 roles, weekly stock opname, purchase requests with approval flow.</p>
               <div class="card-specs"><span>Laravel</span><span>Blade</span><span>PHP</span></div>
               <div class="card-links">
-                <a href="https://github.com/zakyShadra/KoperasiMBG" target="_blank" rel="noopener">GitHub ↗</a>
+                <a href="https://github.com/zakyShadra/KoperasiMBG" target="_blank" rel="noopener">GitHub</a>
               </div>
             </div>
           </article>
@@ -213,14 +201,16 @@
 
     <!-- ============================ ABOUT =========================== -->
     <section class="about" id="about">
-      <div class="container about-inner">
-        <p class="kicker" data-reveal>02 - About</p>
-        <p class="about-text" data-reveal>
-          19-year-old Informatics student at Politeknik Negeri Bandung. I don't
-          hand-write most of my code: I architect, plan, and review AI output,
-          and ship it. Local-first when it matters, cloud when it serves real
-          users. Currently IT intern at PT Catur Wangsa Indah.
-        </p>
+      <div class="container about-grid">
+        <div class="about-main">
+          <p class="kicker" data-reveal>02 - About</p>
+          <p class="about-text" data-reveal>
+            19-year-old Informatics student at Politeknik Negeri Bandung. I don't
+            hand-write most of my code: I architect, plan, and review AI output,
+            and ship it. Local-first when it matters, cloud when it serves real
+            users. Currently IT intern at PT Catur Wangsa Indah.
+          </p>
+        </div>
         <dl class="facts" data-reveal>
           <div><dt>Based in</dt><dd>Bandung Barat, Indonesia</dd></div>
           <div><dt>Timezone</dt><dd>WIB (UTC+7)</dd></div>
@@ -234,14 +224,14 @@
       <div class="container">
         <p class="kicker" data-reveal>03 - Stack</p>
         <h2 class="section-title" data-reveal>What I build with.</h2>
-        <div class="stack-grid" data-reveal>
-          <div class="stack-group"><h3>Languages</h3><p>TypeScript, JavaScript, Python, Dart</p></div>
-          <div class="stack-group"><h3>Web</h3><p>Vue, React, Tailwind</p></div>
-          <div class="stack-group"><h3>Mobile</h3><p>Flutter (Dart)</p></div>
-          <div class="stack-group"><h3>Backend</h3><p>Serverless-first, Cloudflare Workers + D1, R2 for files, FCM for Android push</p></div>
-          <div class="stack-group"><h3>Infra</h3><p>Cloudflare Workers, Pages, D1, Vercel</p></div>
-          <div class="stack-group"><h3>AI</h3><p>Local LLMs (Ollama), agent orchestration, Whisper</p></div>
-        </div>
+        <dl class="stack-list" data-reveal>
+          <div class="stack-row"><dt>Languages</dt><dd>TypeScript, JavaScript, Python, Dart</dd></div>
+          <div class="stack-row"><dt>Web</dt><dd>Vue, React, Tailwind</dd></div>
+          <div class="stack-row"><dt>Mobile</dt><dd>Flutter (Dart)</dd></div>
+          <div class="stack-row"><dt>Backend</dt><dd>Serverless-first, Cloudflare Workers + D1, R2 for files, FCM for Android push</dd></div>
+          <div class="stack-row"><dt>Infra</dt><dd>Cloudflare Workers, Pages, D1, Vercel</dd></div>
+          <div class="stack-row"><dt>AI</dt><dd>Local LLMs (Ollama), agent orchestration, Whisper</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -249,14 +239,14 @@
     <section class="contact" id="contact">
       <div class="container">
         <p class="kicker" data-reveal>04 - Contact</p>
-        <a class="contact-mail" href="mailto:zakyshadra@gmail.com" data-reveal>zakyshadra@gmail.com</a>
         <p class="contact-note" data-reveal>
           Open to new projects and collaboration. The fastest way to reach me is
           email, or find the code on GitHub.
         </p>
+        <a class="contact-mail" href="mailto:zakyshadra@gmail.com" data-reveal>zakyshadra@gmail.com</a>
         <div class="contact-links" data-reveal>
-          <a href="https://github.com/zakyShadra" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="mailto:zakyshadra@gmail.com">Email ↗</a>
+          <a href="https://github.com/zakyShadra" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:zakyshadra@gmail.com">Email</a>
         </div>
       </div>
     </section>
