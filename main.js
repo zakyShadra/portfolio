@@ -5,7 +5,8 @@
    adds motion and behaviour on top:
 
    1. Theme toggle (light default, persisted in localStorage).
-   2. Terminal typing loop in the hero (static lines in the HTML are the
+   2. Terminal typing loop in the hero: 6 real scenes in shuffled order,
+      typed "$ clear" between scenes (static lines in the HTML are the
       fallback when JS or motion is unavailable).
    3. GSAP reveals: fade + rise, once, no pinning anywhere.
    4. Scroll progress bar and nav active state.
@@ -43,21 +44,58 @@ function initTheme() {
 }
 
 /* ==========================================================================
-   3. Terminal typing loop
+   3. Terminal typing loop: 6 real scenes, shuffled each cycle
    ========================================================================== */
-const TERM_LINES = [
-  { kind: "cmd", text: "whoami" },
-  { kind: "out", text: "zaky, ai-native builder" },
-  { kind: "cmd", text: "ls ~/projects" },
-  { kind: "out", text: "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen" },
+const TERM_SCENES = [
+  [
+    { kind: "cmd", text: "whoami" },
+    { kind: "out", text: "zaky, ai-native builder" },
+  ],
+  [
+    { kind: "cmd", text: "ls ~/projects" },
+    { kind: "out", text: "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen" },
+  ],
+  [
+    { kind: "cmd", text: "cat ~/stack.txt" },
+    { kind: "out", text: "vue · typescript · python · dart" },
+    { kind: "out", text: "workers · d1 · r2 · fcm · flutter" },
+  ],
+  [
+    { kind: "cmd", text: "ls ~/games" },
+    { kind: "out", text: "jigsaw  chess  naval  katak-penyihir" },
+  ],
+  [
+    { kind: "cmd", text: "cat ~/now.txt" },
+    { kind: "out", text: "IT intern @ PT Catur Wangsa Indah" },
+    { kind: "out", text: "shipping minigame + caturwangsa-app" },
+  ],
+  [
+    { kind: "cmd", text: "echo $WORKFLOW" },
+    { kind: "out", text: "agents build, I review" },
+  ],
 ];
 
-const TYPE_MS = 50;      // per character while typing a command
-const PAUSE_MS = 1600;   // pause between lines
-const RESTART_MS = 2600; // pause before the loop restarts
+const PAUSE_MS = 1600; // pause between lines
+const REST_MS = 2600;  // pause on the resting prompt before typing "clear"
+const CLEAR_MS = 600;  // pause after "clear" before the screen wipes
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// Fisher-Yates shuffle. The first scene of a new cycle never repeats the
+// last scene of the previous one.
+function shuffledOrder(last) {
+  const order = TERM_SCENES.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  if (last >= 0 && order[0] === last) {
+    const k = 1 + Math.floor(Math.random() * (order.length - 1));
+    [order[0], order[k]] = [order[k], order[0]];
+  }
+  return order;
 }
 
 async function initTerminal() {
@@ -70,44 +108,58 @@ async function initTerminal() {
   caret.className = "term-caret";
   caret.setAttribute("aria-hidden", "true");
 
-  // Keep looping until the page goes away. Each pass re-types the lines.
-  for (;;) {
-    body.innerHTML = "";
-
-    for (const line of TERM_LINES) {
-      const p = document.createElement("p");
-      p.className = line.kind === "out" ? "term-line term-out" : "term-line";
-      body.appendChild(p);
-
-      if (line.kind === "cmd") {
-        const prompt = document.createElement("span");
-        prompt.className = "term-prompt";
-        prompt.textContent = "$";
-        p.appendChild(prompt);
-        const text = document.createElement("span");
-        p.appendChild(text);
-        p.appendChild(caret);
-        for (const ch of line.text) {
-          text.textContent += ch;
-          await sleep(TYPE_MS);
-        }
-        caret.remove();
-      } else {
-        p.textContent = line.text;
-      }
-      await sleep(PAUSE_MS);
+  // Humanized typing: a random 30-70ms per character, never a fixed beat.
+  async function typeText(el, text) {
+    for (const ch of text) {
+      el.textContent += ch;
+      await sleep(30 + Math.random() * 40);
     }
+  }
 
-    // Resting caret on a fresh empty line, then restart the loop.
-    const rest = document.createElement("p");
-    rest.className = "term-line";
+  function promptLine() {
+    const p = document.createElement("p");
+    p.className = "term-line";
     const prompt = document.createElement("span");
     prompt.className = "term-prompt";
     prompt.textContent = "$";
-    rest.appendChild(prompt);
-    rest.appendChild(caret);
-    body.appendChild(rest);
-    await sleep(RESTART_MS);
+    p.appendChild(prompt);
+    const text = document.createElement("span");
+    p.appendChild(text);
+    p.appendChild(caret);
+    body.appendChild(p);
+    return text;
+  }
+
+  async function playScene(scene) {
+    for (const line of scene) {
+      if (line.kind === "cmd") {
+        const text = promptLine();
+        await typeText(text, line.text);
+        caret.remove();
+      } else {
+        const p = document.createElement("p");
+        p.className = "term-line term-out";
+        p.textContent = line.text;
+        body.appendChild(p);
+      }
+      await sleep(PAUSE_MS);
+    }
+  }
+
+  let lastScene = -1;
+  for (;;) {
+    for (const idx of shuffledOrder(lastScene)) {
+      body.innerHTML = "";
+      await playScene(TERM_SCENES[idx]);
+      lastScene = idx;
+
+      // Rest on an empty prompt, then type "$ clear" as the transition.
+      const text = promptLine();
+      await sleep(REST_MS);
+      await typeText(text, "clear");
+      caret.remove();
+      await sleep(CLEAR_MS);
+    }
   }
 }
 

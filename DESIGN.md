@@ -126,6 +126,7 @@ layout:
   section-rhythm-desktop: 96px
   section-rhythm-mobile: 64px
   work-grid-desktop: 2 columns, 24px gap
+  work-grid-tablet: 2 columns down to 640px, featured card body stacks below 900px
   work-grid-mobile: 1 column, 20px gap
   featured-card: first card spans full width, image 16:9 large
   nav: sticky top, solid canvas with hairline bottom, blur only as enhancement
@@ -151,7 +152,7 @@ behavior:
   scroll-reveal: fade + rise 20px, IntersectionObserver or GSAP ScrollTrigger, once
   card-hover: translateY -4px, image scale 1.03 (inside overflow hidden), border to hairline-strong, shadow on, 0.35s ease-out
   button-hover: primary brightens to primary-hover; magnetic pull on desktop pointer only, max 4px
-  terminal-typing: plain black window, types 3 short lines in a loop ($ whoami, $ ls projects), Space Mono, caret blink, pauses 1.6s between lines, stops entirely under prefers-reduced-motion (shows the final static lines instead)
+  terminal-typing: plain black window, rotates through 6 real scenes in shuffled order each cycle, never the same scene twice in a row, typed "$ clear" between scenes, humanized typing at random 30-70ms per character, Space Mono, caret blink, pauses 1.6s between lines, stops entirely under prefers-reduced-motion (shows the static whoami + ls lines instead)
   scroll-progress: 2px primary bar at the very top
   nav-active: mono underline slides to the active section
   theme-toggle: LIGHT default (warm paper), dark is the coffee variant of the same tokens, crossfade 0.25s, persisted in localStorage
@@ -176,11 +177,14 @@ content-blueprint:
     eyebrow: "Software engineer, Bandung Barat, Indonesia"
     title: "Zaky Shadra Ibnu Hibban"
     lead: "AI-native builder. I ship real products with AI agents under strict review: multiplayer games, internal tools people use every day, and automation that saves hours of manual work."
-    terminal-lines:
-      - "$ whoami"
-      - "zaky, ai-native builder"
-      - "$ ls ~/projects"
-      - "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen"
+    terminal-scenes:
+      - "whoami / zaky, ai-native builder"
+      - "ls ~/projects / minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen"
+      - "cat ~/stack.txt / vue, typescript, python, dart / workers, d1, r2, fcm, flutter"
+      - "ls ~/games / jigsaw  chess  naval  katak-penyihir"
+      - "cat ~/now.txt / IT intern @ PT Catur Wangsa Indah / shipping minigame + caturwangsa-app"
+      - "echo $WORKFLOW / agents build, I review"
+    terminal-rotation: shuffled order each cycle, never the same scene twice in a row, typed "$ clear" between scenes
     currently: "Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem)."
     ctas:
       - "See the work (primary)"
@@ -193,7 +197,7 @@ content-blueprint:
       - title: "miniGame"
         featured: true
         tagline: "Multiplayer mini-game platform, live on Cloudflare. Four games, real-time rooms, real players."
-        outcome: "Jigsaw, chess with full Stockfish 19, 3D naval battles, and a frog game. Built to play with real people, not a demo."
+        outcome: "Jigsaw, chess with full Stockfish 19, 3D naval battles, and a frog game, all in live multiplayer rooms."
         stack: ["Vue 3", "TypeScript", "Cloudflare Workers", "Durable Objects"]
         live: "https://minigames-bxb.pages.dev/"
         repo: "https://github.com/zakyShadra/miniGame"
@@ -205,7 +209,7 @@ content-blueprint:
         repo: null
       - title: "BoMScraper"
         tagline: "Telegram bot that turns Nokia BoM Excel files into clean, structured data."
-        outcome: "Built for a real client in October 2026. Every quantity-bearing APN scraped accurately, no manual copy-paste."
+        outcome: "Built for a real client in October 2026. Every quantity-bearing APN scraped accurately."
         stack: ["Cloudflare Workers", "Google Apps Script", "Telegram Bot API"]
         live: null
         repo: null
@@ -252,6 +256,9 @@ decisions:
   - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."
   - "Fraunces + DM Sans + Space Mono (studio pairing #2) replaced Instrument Serif + Archivo + JetBrains Mono on Zaky's call 2026-11-24: the old trio read as the AI portfolio formula and felt cold against the warm paper theme. Fraunces is a soft serif with real character, DM Sans stays quiet, Space Mono replaces the AI-default JetBrains Mono. Instrument Serif now lives only in the clipR logo, not on this page."
   - "The terminal is back at Zaky's explicit request: he likes the live typing, only the teal color was wrong. It is plain black with light text now, default terminal colors, muted gray dots, no colorful chrome. It stays because he asked for it, not because a template has one."
+  - "The terminal rotates through 6 real scenes in shuffled order (Zaky, 2026-11-24): the same two lines on loop read as a screensaver, the rotation reads as a working terminal. Typing is humanized at random 30-70ms per character."
+  - "Every tap target is at least 44px: nav links, brand, theme toggle, card links, and contact links all carry padding that reaches the touch minimum, with underlines repositioned to sit just under the text (antislop-layoutmobile). The visual size of the links does not change."
+  - "The work grid keeps 2 columns on tablets and collapses only below 640px, where cards stop fitting (antislop-layoutmobile: the middle band is a real state, not a stretched phone stack)."
   - "The dot-grid background is removed (antislop-ui: texture without intent). Flat canvas. The kicker is sentence case with normal tracking, not wide-tracked caps."
   - "Radii are deliberate, not uniform: buttons 10px, cards 12px (featured 16px), tags 6px, pill only for the theme toggle."
   - "Outcome lines lose the decorative left stripe (antislop-ui: a stripe must carry information or go). Links lose the arrows (an arrow on every link points nowhere). The Open to work dot stays because it marks a real state, with no glow and no pulse."
