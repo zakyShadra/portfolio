@@ -148,11 +148,11 @@ surface:
 
 behavior:
   character: Smooth
-  hero-entrance: staggered fade + rise (kicker, title lines, lead, terminal, currently line, CTAs), 0.7s, power3.out, 90ms stagger
+  hero-entrance: staggered fade + rise (kicker, title lines, lead, currently line, CTAs in the left column; terminal in the right column), 0.7s, power3.out, 90ms stagger
   scroll-reveal: fade + rise 20px, IntersectionObserver or GSAP ScrollTrigger, once
   card-hover: translateY -4px, image scale 1.03 (inside overflow hidden), border to hairline-strong, shadow on, 0.35s ease-out
   button-hover: primary brightens to primary-hover; magnetic pull on desktop pointer only, max 4px
-  terminal-typing: plain black window, rotates through 6 real scenes in shuffled order each cycle, never the same scene twice in a row, typed "$ clear" between scenes, humanized typing at random 30-70ms per character, Space Mono, caret blink, pauses 1.6s between lines, stops entirely under prefers-reduced-motion (shows the static whoami + ls lines instead)
+  terminal-typing: plain black window, rotates through 6 real scenes in shuffled order each cycle, never the same scene twice in a row, humanized typing at random 30-70ms per character, Space Mono, caret blink, pauses 1.6s between lines. Scrollback: lines accumulate across scenes, oldest trimmed past 10 lines; typed "$ clear" wipes at the end of each cycle. The static HTML seeds the first two scenes (whoami, ls ~/projects) as history, so the window is never empty on load. Stops entirely under prefers-reduced-motion (shows the static whoami + ls lines instead)
   scroll-progress: 2px primary bar at the very top
   nav-active: mono underline slides to the active section
   theme-toggle: LIGHT default (warm paper), dark is the coffee variant of the same tokens, crossfade 0.25s, persisted in localStorage
@@ -174,6 +174,7 @@ images:
 
 content-blueprint:
   hero:
+    layout: "desktop: two columns, text left (eyebrow, name, lead, currently line, CTAs) and terminal right, vertically centered; mobile stacks, terminal after the CTAs"
     eyebrow: "Software engineer, Bandung Barat, Indonesia"
     title: "Zaky Shadra Ibnu Hibban"
     lead: "AI-native builder. I ship real products with AI agents under strict review: multiplayer games, internal tools people use every day, and automation that saves hours of manual work."
@@ -184,7 +185,7 @@ content-blueprint:
       - "ls ~/games / jigsaw  chess  naval  katak-penyihir"
       - "cat ~/now.txt / IT intern @ PT Catur Wangsa Indah / shipping minigame + caturwangsa-app"
       - "echo $WORKFLOW / agents build, I review"
-    terminal-rotation: shuffled order each cycle, never the same scene twice in a row, typed "$ clear" between scenes
+    terminal-rotation: shuffled order each cycle, never the same scene twice in a row, scrollback up to 10 lines, typed "$ clear" wipes at the end of each cycle
     currently: "Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem)."
     ctas:
       - "See the work (primary)"
@@ -256,6 +257,7 @@ decisions:
   - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."
   - "Fraunces + DM Sans + Space Mono (studio pairing #2) replaced Instrument Serif + Archivo + JetBrains Mono on Zaky's call 2026-11-24: the old trio read as the AI portfolio formula and felt cold against the warm paper theme. Fraunces is a soft serif with real character, DM Sans stays quiet, Space Mono replaces the AI-default JetBrains Mono. Instrument Serif now lives only in the clipR logo, not on this page."
   - "The terminal is back at Zaky's explicit request: he likes the live typing, only the teal color was wrong. It is plain black with light text now, default terminal colors, muted gray dots, no colorful chrome. It stays because he asked for it, not because a template has one."
+  - "Two-column hero (Zaky picked option A 2026-11-24, over big type and over a portrait): the single left column left the right side empty, so the terminal moved right on desktop. Scrollback fills the window with real history instead of a fixed-height black void."
   - "The terminal rotates through 6 real scenes in shuffled order (Zaky, 2026-11-24): the same two lines on loop read as a screensaver, the rotation reads as a working terminal. Typing is humanized at random 30-70ms per character."
   - "Every tap target is at least 44px: nav links, brand, theme toggle, card links, and contact links all carry padding that reaches the touch minimum, with underlines repositioned to sit just under the text (antislop-layoutmobile). The visual size of the links does not change."
   - "The work grid keeps 2 columns on tablets and collapses only below 640px, where cards stop fitting (antislop-layoutmobile: the middle band is a real state, not a stretched phone stack)."

@@ -6,8 +6,9 @@
 
    1. Theme toggle (light default, persisted in localStorage).
    2. Terminal typing loop in the hero: 6 real scenes in shuffled order,
-      typed "$ clear" between scenes (static lines in the HTML are the
-      fallback when JS or motion is unavailable).
+      with scrollback (lines accumulate, oldest trimmed past 10 lines,
+      "$ clear" wipes at the end of each cycle). Static lines in the
+      HTML are the fallback when JS or motion is unavailable.
    3. GSAP reveals: fade + rise, once, no pinning anywhere.
    4. Scroll progress bar and nav active state.
    5. Magnetic pull on buttons (desktop pointer only).
@@ -75,22 +76,23 @@ const TERM_SCENES = [
 ];
 
 const PAUSE_MS = 1600; // pause between lines
-const REST_MS = 2600;  // pause on the resting prompt before typing "clear"
+const REST_MS = 2600;  // pause on the resting prompt between scenes
 const CLEAR_MS = 600;  // pause after "clear" before the screen wipes
+const MAX_LINES = 10;  // scrollback cap; oldest lines scroll off the top
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-// Fisher-Yates shuffle. The first scene of a new cycle never repeats the
-// last scene of the previous one.
-function shuffledOrder(last) {
-  const order = TERM_SCENES.map((_, i) => i);
+// Fisher-Yates shuffle of a pool of scene indices. The first scene of a
+// new cycle never repeats the last scene of the previous one.
+function shuffledOrder(pool, last) {
+  const order = [...pool];
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [order[i], order[j]] = [order[j], order[i]];
   }
-  if (last >= 0 && order[0] === last) {
+  if (last >= 0 && order[0] === last && order.length > 1) {
     const k = 1 + Math.floor(Math.random() * (order.length - 1));
     [order[0], order[k]] = [order[k], order[0]];
   }
@@ -107,6 +109,9 @@ async function initTerminal() {
   caret.className = "term-caret";
   caret.setAttribute("aria-hidden", "true");
 
+  // The resting prompt line the next command types into, if one exists.
+  let rest = null;
+
   // Humanized typing: a random 30-70ms per character, never a fixed beat.
   async function typeText(el, text) {
     for (const ch of text) {
@@ -115,6 +120,14 @@ async function initTerminal() {
     }
   }
 
+  // Keep at most MAX_LINES lines; oldest scroll off the top, like a real
+  // terminal buffer. The caret always lives on the last line, so trimming
+  // the top never touches it.
+  function trim() {
+    while (body.children.length > MAX_LINES) body.removeChild(body.firstChild);
+  }
+
+  // An empty prompt line with the caret, appended to the scrollback.
   function promptLine() {
     const p = document.createElement("p");
     p.className = "term-line";
@@ -126,39 +139,54 @@ async function initTerminal() {
     p.appendChild(text);
     p.appendChild(caret);
     body.appendChild(p);
-    return text;
+    trim();
+    return { p, text };
   }
 
   async function playScene(scene) {
     for (const line of scene) {
       if (line.kind === "cmd") {
-        const text = promptLine();
-        await typeText(text, line.text);
+        // Type into the resting prompt if there is one, else a fresh line.
+        const target = rest || promptLine();
+        rest = null;
+        await typeText(target.text, line.text);
         caret.remove();
       } else {
         const p = document.createElement("p");
         p.className = "term-line term-out";
         p.textContent = line.text;
         body.appendChild(p);
+        trim();
       }
       await sleep(PAUSE_MS);
     }
   }
 
-  let lastScene = -1;
+  // The static HTML already shows scenes 0 and 1 (whoami, ls ~/projects)
+  // as history, so the first cycle plays only the other four scenes.
+  const ALL = TERM_SCENES.map((_, i) => i);
+  const FIRST_CYCLE = [2, 3, 4, 5];
+  let lastScene = 1;
+  let firstCycle = true;
+
   for (;;) {
-    for (const idx of shuffledOrder(lastScene)) {
-      body.innerHTML = "";
+    const pool = firstCycle ? FIRST_CYCLE : ALL;
+    for (const idx of shuffledOrder(pool, lastScene)) {
       await playScene(TERM_SCENES[idx]);
       lastScene = idx;
 
-      // Rest on an empty prompt, then type "$ clear" as the transition.
-      const text = promptLine();
+      // Rest on an empty prompt; the next scene's command types into it.
+      rest = promptLine();
       await sleep(REST_MS);
-      await typeText(text, "clear");
-      caret.remove();
-      await sleep(CLEAR_MS);
     }
+
+    // End of cycle: type "clear" into the resting prompt, then wipe.
+    await typeText(rest.text, "clear");
+    caret.remove();
+    rest = null;
+    await sleep(CLEAR_MS);
+    body.innerHTML = "";
+    firstCycle = false;
   }
 }
 

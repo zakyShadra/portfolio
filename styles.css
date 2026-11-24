@@ -310,9 +310,21 @@ img { max-width: 100%; display: block; }
 .section-head { margin-bottom: 2.5rem; }
 
 /* --- Hero ---------------------------------------------------------------- */
-/* Flat canvas, no pattern anywhere. */
+/* Flat canvas, no pattern anywhere. Desktop: two columns, text left and
+   the terminal right, so the right side is not empty. The text column sets
+   the row height, so the terminal growing with its scrollback never shifts
+   the layout. Mobile stacks: text first, terminal after the CTAs. */
 .hero {
   padding: var(--section) 0;
+}
+@media (min-width: 901px) {
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  .hero-grid .terminal { margin: 0; max-width: none; }
 }
 .hero-title {
   font-family: var(--font-display);
