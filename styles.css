@@ -19,7 +19,6 @@
   --canvas: #f2ead9;
   --surface-1: #fffdf8;
   --surface-2: #efe5d0;
-  --surface-3: #e7dcc4;
 
   --ink: #1a120e;
   --body: #4a3f33;
@@ -29,7 +28,6 @@
   --primary: #6b4a2e;
   --on-primary: #f2ead9;
   --primary-hover: #7d5a38;
-  --primary-pressed: #5a3d24;
 
   --hairline: #ddd2be;
   --hairline-soft: #e8dfcc;
@@ -47,7 +45,6 @@
   --canvas: #1a120e;
   --surface-1: #3a2418;
   --surface-2: #2a1a10;
-  --surface-3: #241708;
 
   --ink: #d5c4ae;
   --body: #b8a88f;
@@ -57,7 +54,6 @@
   --primary: #a88462;
   --on-primary: #1a120e;
   --primary-hover: #c0a37e;
-  --primary-pressed: #8a6f4e;
 
   --hairline: #4a3423;
   --hairline-soft: #332417;
@@ -160,7 +156,6 @@ img { max-width: 100%; display: block; }
   top: 0; left: 0; right: 0;
   height: 2px;
   z-index: 30;
-  background: transparent;
 }
 .progress span {
   display: block;
@@ -270,31 +265,33 @@ img { max-width: 100%; display: block; }
 }
 .theme-toggle:hover { border-color: var(--primary); color: var(--primary); }
 .theme-toggle svg { width: 14px; height: 14px; display: block; }
-/* The button shows the theme you would switch TO, so it reads as an action. */
-.theme-toggle .icon-light { display: none; }
-.theme-toggle .icon-dark { display: block; }
+/* The button shows the theme you would switch TO, so it reads as an action.
+   The dark icon and label need no show rule: the svg rule already displays
+   the icon, and a span is inline by default. */
+.theme-toggle .icon-light,
 .theme-toggle .label-light { display: none; }
-.theme-toggle .label-dark { display: inline; }
 [data-theme="dark"] .theme-toggle .icon-light { display: block; }
-[data-theme="dark"] .theme-toggle .icon-dark { display: none; }
 [data-theme="dark"] .theme-toggle .label-light { display: inline; }
+[data-theme="dark"] .theme-toggle .icon-dark,
 [data-theme="dark"] .theme-toggle .label-dark { display: none; }
 
 /* --- Shared type helpers ------------------------------------------------- */
 /* Sentence case, normal tracking: the wide-tracked caps kicker is an AI tell. */
-.kicker {
+.kicker, .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-kicker);
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--primary);
 }
-.eyebrow {
+.kicker { color: var(--primary); }
+.eyebrow { color: var(--subtle); }
+/* Small-caps labels in the About facts and the Stack list share one style. */
+.facts dt, .stack-row dt {
   font-family: var(--font-mono);
-  font-size: var(--text-kicker);
+  font-size: var(--text-tag);
   font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--subtle);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 .section-title {
   font-family: var(--font-display);
@@ -315,10 +312,8 @@ img { max-width: 100%; display: block; }
 /* --- Hero ---------------------------------------------------------------- */
 /* Flat canvas, no pattern anywhere. */
 .hero {
-  position: relative;
   padding: var(--section) 0;
 }
-.hero-inner { position: relative; }
 .hero-title {
   font-family: var(--font-display);
   font-weight: 400;
@@ -526,14 +521,16 @@ img { max-width: 100%; display: block; }
   color: var(--primary);
   padding: 0.75rem 0.25rem;
 }
-.card-links a::after {
+/* One underline shape for card links and contact links; only the rest
+   color differs (transparent on cards, hairline in contact). */
+.card-links a::after, .contact-links a::after {
   content: "";
   position: absolute;
   left: 0.25rem; right: 0.25rem; bottom: 0.6rem;
   height: 1px;
-  background: transparent;
   transition: background-color 250ms var(--ease-out);
 }
+.card-links a::after { background: transparent; }
 .card-links a:hover::after { background: var(--primary); }
 
 /* Featured card: text left, meta right on desktop. */
@@ -547,7 +544,7 @@ img { max-width: 100%; display: block; }
 .card-featured .card-tagline { grid-column: 1; grid-row: 2; }
 .card-featured .card-outcome { grid-column: 1; grid-row: 3; }
 .card-featured .card-specs { grid-column: 2; grid-row: 1 / 3; align-content: start; margin-top: 0.35rem; }
-.card-featured .card-links { grid-column: 2; grid-row: 3; align-self: end; margin-top: 0; }
+.card-featured .card-links { grid-column: 2; grid-row: 3; align-self: end; }
 
 /* --- About: two columns, text left, facts right -------------------------- */
 .about-grid {
@@ -562,21 +559,12 @@ img { max-width: 100%; display: block; }
   color: var(--ink);
   margin-top: 1.25rem;
 }
-.facts { margin: 0; }
 .facts div {
   border-top: 1px solid var(--hairline);
   padding: 1rem 0;
 }
 .facts div:first-child { border-top: 0; padding-top: 0; }
-.facts dt {
-  font-family: var(--font-mono);
-  font-size: var(--text-tag);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
-}
+.facts dt { color: var(--muted); margin-bottom: 0.35rem; }
 .facts dd { color: var(--ink); }
 
 /* --- Stack: a definition list, not cards --------------------------------- */
@@ -593,16 +581,8 @@ img { max-width: 100%; display: block; }
   padding: 1.1rem 0;
   border-top: 1px solid var(--hairline);
 }
-.stack-row dt {
-  font-family: var(--font-mono);
-  font-size: var(--text-tag);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--subtle);
-  padding-top: 0.25rem;
-}
-.stack-row dd { color: var(--ink); margin: 0; }
+.stack-row dt { color: var(--subtle); padding-top: 0.25rem; }
+.stack-row dd { color: var(--ink); }
 
 /* --- Contact ------------------------------------------------------------- */
 .contact-mail {
@@ -647,14 +627,7 @@ img { max-width: 100%; display: block; }
   padding: 0.75rem 0.25rem;
   transition: color 250ms var(--ease-out);
 }
-.contact-links a::after {
-  content: "";
-  position: absolute;
-  left: 0.25rem; right: 0.25rem; bottom: 0.6rem;
-  height: 1px;
-  background: var(--hairline-strong);
-  transition: background-color 250ms var(--ease-out);
-}
+.contact-links a::after { background: var(--hairline-strong); }
 .contact-links a:hover { color: var(--primary); }
 .contact-links a:hover::after { background: var(--primary); }
 

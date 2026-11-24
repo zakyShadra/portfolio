@@ -17,8 +17,7 @@
    ========================================================================== */
 
 const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const hasGSAP = typeof window.gsap !== "undefined";
-const hasST = hasGSAP && typeof window.ScrollTrigger !== "undefined";
+const hasST = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
 /* ==========================================================================
    1. Footer year
