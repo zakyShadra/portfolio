@@ -778,6 +778,7 @@ body.modal-open { overflow: hidden; }
 .modal-figure img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1400 / 788;
   object-fit: cover;
 }
@@ -847,4 +848,21 @@ body.modal-open { overflow: hidden; }
   .modal-body { padding: 1.1rem 1.15rem 1.3rem; }
   .modal-meta { grid-template-columns: 1fr; }
   .modal-title { font-size: 1.5rem; }
+}
+
+/* Popup photo on small screens: the photo fits the popup width as it opens.
+   Double tap zooms in, then one finger drags the photo around inside its
+   frame. Desktop keeps the plain full photo. */
+.modal-figure { position: relative; overflow: hidden; touch-action: pan-y; }
+.modal-figure.zoomed { touch-action: none; cursor: grab; }
+.modal-figure.zoomed:active { cursor: grabbing; }
+.modal-figure img { will-change: transform; }
+.modal-hint { display: none; }
+@media (max-width: 700px) {
+  .modal-hint {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
 }

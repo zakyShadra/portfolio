@@ -201,7 +201,7 @@ content-blueprint:
         outcome: "Jigsaw, chess with full Stockfish 19, 3D naval battles, and a frog game, all in live multiplayer rooms."
         stack: ["Vue 3", "TypeScript", "Cloudflare Workers", "Durable Objects"]
         live: "https://minigames-bxb.pages.dev/"
-        repo: "https://github.com/zakyShadra/miniGame"
+        repo: "https://github.com/zakyShadra/miniGame-dev"
       - title: "Caturwangsa App"
         tagline: "Stock and attendance web app for PT Catur Wangsa Indah (Sabun Palem). Built solo during my IT internship, live since November 2026."
         outcome: "Used by staff every day: GPS attendance with selfie approval, stock in and out with photo proof, weekly opname, and daily reports for the boss."
@@ -230,7 +230,7 @@ content-blueprint:
         tagline: "My Telegram bot crew on Cloudflare, under my own label iceCompany: specialist bots for expenses, coding, media, and data work, with a live 3D office."
         outcome: "The working core is the expense tracker: it reads myBCA email notifications and logs transactions automatically. Free chat routes to Workers AI with a Colab GPU fallback. Still in active development."
         stack: ["Cloudflare Workers", "Workers AI", "Telegram Bot API", "Gmail API"]
-        live: "https://office.ices.my.id/"
+        live: null
         repo: null
       - title: "design-md-studio"
         tagline: "A VS Code extension that turns color picks and presets into a DESIGN.md design system."
@@ -266,6 +266,7 @@ content-blueprint:
     links: ["GitHub https://github.com/zakyShadra", "LinkedIn https://www.linkedin.com/in/zakyshadra", "WhatsApp https://wa.me/6285659336849", "Email mailto:zakyshadra@gmail.com"]
 
 decisions:
+  - "Popup photo fix and link corrections, 2026-12-05 on Zaky's report from his phone: the popup photo had been rendering 788px tall because the height attribute on the img acted as a fixed height, so it looked zoomed and cropped. The rule now sets height auto with the aspect ratio, and the photo fits the popup width. On small screens a double tap zooms the photo to 1.8x and dragging pans it inside its frame, clamped at the edges. agentEmployee lost all of its outbound links (card and popup): its product is Telegram bots with no web demo, and the Worker page it pointed to is only an OAuth branding landing, so its text now says plainly that the bots live in Telegram. The miniGame repo link was corrected to miniGame-dev, the old one was an empty repo."
   - "Project detail popup, added 2026-12-04 on Zaky's request: every card opens a detail view that feels like the card grows. The card photo flies to the top of the panel while the panel rises and settles, all in about 320ms with the site easing. The popup holds the big photo, a full plain description, the main features, what it was built with, when it was built, and buttons to the live site where one exists. It closes with the close button, a click on the dark area, or Escape, and it respects prefers-reduced-motion. A #p-name link opens a project detail directly."
   - "Copy and font rules, set by Zaky 2026-12-04: write about him in plain flowing sentences, hardly any hyphens or dashes, and no heavy system talk. Say what was built, who it is for, and what came of it. Position him as a developer who builds and releases real products. Never mention AI help or how the code gets written. Fonts stay friendly and easy to read: Space Mono now lives only inside the terminal window, every label and tag uses DM Sans."
   - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."

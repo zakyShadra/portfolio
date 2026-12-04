@@ -312,7 +312,7 @@ const PROJECT_DETAILS = {
     period: "October to November 2026, and still growing",
     links: [
       { label: "Live demo", href: "https://minigames-bxb.pages.dev/" },
-      { label: "GitHub", href: "https://github.com/zakyShadra/miniGame" },
+      { label: "GitHub", href: "https://github.com/zakyShadra/miniGame-dev" },
     ],
   },
   caturwangsa: {
@@ -375,7 +375,7 @@ const PROJECT_DETAILS = {
   },
   agentemployee: {
     title: "agentEmployee",
-    desc: "agentEmployee is my own crew of Telegram bots, working under the name iceCompany. Each bot has one job. One watches my bank emails and writes down every expense, one helps with code, one makes pictures and videos, and one keeps the group on track. They even have a small 3D office page where you can watch them at their desks.",
+    desc: "agentEmployee is my own crew of Telegram bots, working under the name iceCompany. Each bot has one job. One watches my bank emails and writes down every expense, one helps with code, one makes pictures and videos, and one keeps the group on track. They even have a small 3D office page where you can watch them at their desks. There is no website to open for this one, the bots live in Telegram and that is where you talk to them.",
     features: [
       "The expense bot logs every transaction from my bank emails on its own",
       "A recap is sent whenever money comes in or goes out",
@@ -384,10 +384,7 @@ const PROJECT_DETAILS = {
     ],
     tech: "Telegram Bot API, Cloudflare, Gmail API",
     period: "October 2026, and still growing",
-    links: [
-      { label: "3D office", href: "https://office.ices.my.id/" },
-      { label: "About the bots", href: "https://agent-employee-worker.zakyshadra.workers.dev/" },
-    ],
+    links: [],
   },
   design: {
     title: "design-md-studio",
@@ -430,8 +427,69 @@ function initModal() {
   const period = document.getElementById("modal-period");
   const linksBox = document.getElementById("modal-links");
   const closeBtn = modal.querySelector(".modal-close");
+  const viewer = document.getElementById("modal-viewer");
   let lastFocus = null;
   let closing = false;
+
+  /* Photo zoom and pan, small screens only. The photo opens fitting the
+     popup width. Double tap zooms to 1.8x, then dragging moves the photo
+     inside its frame, clamped so it never leaves an empty edge. */
+  let scale = 1;
+  let tx = 0;
+  let ty = 0;
+  let dragId = null;
+  let dragStartX = 0;
+  let dragStartY = 0;
+
+  function applyPhotoTransform() {
+    img.style.transform =
+      scale > 1 ? `translate(${tx}px, ${ty}px) scale(${scale})` : "";
+    viewer.classList.toggle("zoomed", scale > 1);
+  }
+  function clampPan() {
+    const r = viewer.getBoundingClientRect();
+    const mx = ((scale - 1) * r.width) / 2;
+    const my = ((scale - 1) * r.height) / 2;
+    tx = Math.max(-mx, Math.min(mx, tx));
+    ty = Math.max(-my, Math.min(my, ty));
+  }
+  function resetPhoto() {
+    scale = 1;
+    tx = 0;
+    ty = 0;
+    dragId = null;
+    applyPhotoTransform();
+  }
+  viewer.addEventListener("dblclick", () => {
+    if (!window.matchMedia("(max-width: 700px)").matches) return;
+    if (scale > 1) {
+      resetPhoto();
+    } else {
+      scale = 1.8;
+      tx = 0;
+      ty = 0;
+      applyPhotoTransform();
+    }
+  });
+  viewer.addEventListener("pointerdown", (e) => {
+    if (scale <= 1) return;
+    dragId = e.pointerId;
+    dragStartX = e.clientX - tx;
+    dragStartY = e.clientY - ty;
+    viewer.setPointerCapture(e.pointerId);
+  });
+  viewer.addEventListener("pointermove", (e) => {
+    if (dragId !== e.pointerId) return;
+    tx = e.clientX - dragStartX;
+    ty = e.clientY - dragStartY;
+    clampPan();
+    applyPhotoTransform();
+  });
+  ["pointerup", "pointercancel"].forEach((ev) =>
+    viewer.addEventListener(ev, () => {
+      dragId = null;
+    })
+  );
 
   function fill(slug, card) {
     const d = PROJECT_DETAILS[slug];
@@ -492,6 +550,7 @@ function initModal() {
   function open(slug, card, animate = true) {
     if (!card) card = document.querySelector(`[data-project="${slug}"]`);
     if (!fill(slug, card)) return;
+    resetPhoto();
     lastFocus = document.activeElement;
     closing = false;
     modal.hidden = false;
