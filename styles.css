@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Mocha Earth design system (DESIGN.md). Light-first warm paper editorial,
    coffee ink, one brown accent. Dark is the same palette's coffee ramp.
-   Fraunces display, DM Sans body, Space Mono code accents.
+   Fraunces display, DM Sans body and labels, Space Mono only inside the terminal.
    No gradients, no glass, no dot grid, no pinned sections. The work is
    a grid, not a scroll marathon. The hero terminal is plain black.
 
@@ -68,7 +68,8 @@
 :root {
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
   --font-body: "DM Sans", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
+  --font-mono: "DM Sans", "Segoe UI", sans-serif;
+  --font-term: "Space Mono", ui-monospace, Menlo, monospace;
 
   --text-display: clamp(2.9rem, 8vw, 4.75rem);
   --text-h2: clamp(2rem, 4.5vw, 2.5rem);
@@ -357,7 +358,7 @@ img { max-width: 100%; display: block; }
   border: 1px solid #333333;
   border-radius: var(--radius-md);
   overflow: hidden;
-  font-family: var(--font-mono);
+  font-family: var(--font-term);
   font-size: var(--text-mono);
   line-height: 1.6;
 }

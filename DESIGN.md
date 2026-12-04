@@ -84,19 +84,19 @@ typography:
     lineHeight: 1.55
     letterSpacing: 0
   kicker:
-    fontFamily: Space Mono
+    fontFamily: DM Sans
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0.02em
   mono:
-    fontFamily: Space Mono
+    fontFamily: DM Sans
     fontSize: 13px
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: 0
   tag:
-    fontFamily: Space Mono
+    fontFamily: DM Sans
     fontSize: 11px
     fontWeight: 400
     lineHeight: 1.4
@@ -177,14 +177,14 @@ content-blueprint:
     layout: "desktop: two columns, text left (eyebrow, name, lead, currently line, CTAs) and terminal right, vertically centered; mobile stacks, terminal after the CTAs"
     eyebrow: "Software engineer, Bandung Barat, Indonesia"
     title: "Zaky Shadra Ibnu Hibban"
-    lead: "AI-native builder. I ship real products with AI agents under strict review: multiplayer games, internal tools people use every day, and automation that saves hours of manual work."
+    lead: "I build web apps and handy tools that real people use every day, from a stock and attendance app for a soap company to games you can play with friends right in the browser."
     terminal-scenes:
-      - "whoami / zaky, ai-native builder"
+      - "whoami / zaky, software engineer"
       - "ls ~/projects / minigame  sabun-palem-app  clipforge  bomscraper  koperasi-mbg  agent-employee  design-md-studio  holo-komponen"
-      - "cat ~/stack.txt / vue, typescript, python, dart / workers, d1, r2, fcm, flutter"
+      - "cat ~/stack.txt / vue, typescript, python, dart / cloudflare, flutter, vercel"
       - "ls ~/games / jigsaw  chess  naval  katak-penyihir"
-      - "cat ~/now.txt / IT intern @ PT Catur Wangsa Indah / staff use my stock + attendance app daily / also shipping clipforge, run by AI via MCP"
-      - "echo $WORKFLOW / agents build, I review"
+      - "cat ~/now.txt / IT intern @ PT Catur Wangsa Indah / staff use my stock + attendance app daily / also shipping clipforge, a video clipper"
+      - "cat ~/motto.txt / build real things, ship them, keep them useful"
     terminal-rotation: shuffled order each cycle, never the same scene twice in a row, scrollback up to 10 lines, typed "$ clear" wipes at the end of each cycle
     currently: "Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem)."
     ctas:
@@ -246,7 +246,7 @@ content-blueprint:
         repo: null
   about:
     heading: "About"
-    text: "19-year-old D3 Informatics Engineering student at Politeknik Negeri Bandung (Polban), semester 3. I don't hand-write most of my code: I architect, plan, and review AI output, and ship it. Local-first when it matters, cloud when it serves real users. Currently an IT intern at PT Catur Wangsa Indah (Sabun Palem), where the stock and attendance app I built is used by staff every day."
+    text: "I am a 19 year old student of D3 Informatics Engineering at Politeknik Negeri Bandung, now in my third semester. I build software and release it for real people to use. At the moment I am an IT intern at PT Catur Wangsa Indah, the Sabun Palem soap company, where the staff use my stock and attendance app every day."
     facts:
       - "Based in: Bandung Barat, Indonesia"
       - "Timezone: WIB (UTC+7)"
@@ -257,15 +257,16 @@ content-blueprint:
       - "Languages: TypeScript, JavaScript, Python, Dart"
       - "Web: Vue, React, Tailwind"
       - "Mobile: Flutter (Dart)"
-      - "Backend: serverless-first, Cloudflare Workers + D1, R2 for files, FCM for Android push"
-      - "Infra: Cloudflare Workers, Pages, D1, Vercel"
-      - "AI: Agent orchestration, MCP tools, Workers AI, Whisper, local LLMs"
+      - "Backend: Cloudflare Workers, with data kept close to the people using it"
+      - "Hosting: Cloudflare Pages and Vercel"
+      - "Smart tools: Chatbots that answer and help, speech turned into text, image and video makers"
   contact:
     heading: "Contact"
     mail: "zakyshadra@gmail.com"
     links: ["GitHub https://github.com/zakyShadra", "LinkedIn https://www.linkedin.com/in/zakyshadra", "WhatsApp https://wa.me/6285659336849", "Email mailto:zakyshadra@gmail.com"]
 
 decisions:
+  - "Copy and font rules, set by Zaky 2026-12-04: write about him in plain flowing sentences, hardly any hyphens or dashes, and no heavy system talk. Say what was built, who it is for, and what came of it. Position him as a developer who builds and releases real products. Never mention AI help or how the code gets written. Fonts stay friendly and easy to read: Space Mono now lives only inside the terminal window, every label and tag uses DM Sans."
   - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."
   - "Fraunces + DM Sans + Space Mono (studio pairing #2) replaced Instrument Serif + Archivo + JetBrains Mono on Zaky's call 2026-11-24: the old trio read as the AI portfolio formula and felt cold against the warm paper theme. Fraunces is a soft serif with real character, DM Sans stays quiet, Space Mono replaces the AI-default JetBrains Mono. Instrument Serif now lives only in the clipR logo, not on this page."
   - "The terminal is back at Zaky's explicit request: he likes the live typing, only the teal color was wrong. It is plain black with light text now, default terminal colors, muted gray dots, no colorful chrome. It stays because he asked for it, not because a template has one."

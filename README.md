@@ -22,8 +22,8 @@ because ES modules need a real origin).
 
 Mocha Earth tokens, defined in `DESIGN.md` (generated with design-md-studio):
 light-first warm paper editorial, coffee ink, one brown accent, with a dark
-coffee variant on toggle. Fraunces display, DM Sans body, Space Mono code
-accents. Motion is restrained on purpose: GSAP fade-and-rise reveals, card
+coffee variant on toggle. Fraunces display, DM Sans body and labels, Space Mono only
+inside the terminal. Motion is restrained on purpose: GSAP fade-and-rise reveals, card
 hover lift, a typing terminal in the hero, and a scroll progress bar. No
 pinned sections, no 3D globe: the work is a grid, visible without a scroll
 marathon.
@@ -41,8 +41,7 @@ serve.py        local dev server
 
 ## Notes
 
-- Fonts: Fraunces (display), DM Sans (body), Space Mono (labels, tags,
-  terminal). Loaded from Google Fonts.
+- Fonts: Fraunces (display), DM Sans (body, labels, tags), Space Mono (terminal only). Loaded from Google Fonts.
 - Two themes (light default, dark coffee variant) with a toggle; the choice
   persists in localStorage.
 - `prefers-reduced-motion` is respected: the terminal shows its static lines,

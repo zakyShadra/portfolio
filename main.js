@@ -49,7 +49,7 @@ function initTheme() {
 const TERM_SCENES = [
   [
     { kind: "cmd", text: "whoami" },
-    { kind: "out", text: "zaky, ai-native builder" },
+    { kind: "out", text: "zaky, software engineer" },
   ],
   [
     { kind: "cmd", text: "ls ~/projects" },
@@ -58,7 +58,7 @@ const TERM_SCENES = [
   [
     { kind: "cmd", text: "cat ~/stack.txt" },
     { kind: "out", text: "vue · typescript · python · dart" },
-    { kind: "out", text: "workers · d1 · r2 · fcm · flutter" },
+    { kind: "out", text: "cloudflare · flutter · vercel" },
   ],
   [
     { kind: "cmd", text: "ls ~/games" },
@@ -68,11 +68,11 @@ const TERM_SCENES = [
     { kind: "cmd", text: "cat ~/now.txt" },
     { kind: "out", text: "IT intern @ PT Catur Wangsa Indah" },
     { kind: "out", text: "staff use my stock + attendance app daily" },
-    { kind: "out", text: "also shipping clipforge, run by AI via MCP" },
+    { kind: "out", text: "also shipping clipforge, a video clipper" },
   ],
   [
-    { kind: "cmd", text: "echo $WORKFLOW" },
-    { kind: "out", text: "agents build, I review" },
+    { kind: "cmd", text: "cat ~/motto.txt" },
+    { kind: "out", text: "build real things, ship them, keep them useful" },
   ],
 ];
 
