@@ -53,7 +53,7 @@ const TERM_SCENES = [
   ],
   [
     { kind: "cmd", text: "ls ~/projects" },
-    { kind: "out", text: "minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen" },
+    { kind: "out", text: "minigame  sabun-palem-app  clipforge  bomscraper  koperasi-mbg  agent-employee  design-md-studio  holo-komponen" },
   ],
   [
     { kind: "cmd", text: "cat ~/stack.txt" },
@@ -67,7 +67,8 @@ const TERM_SCENES = [
   [
     { kind: "cmd", text: "cat ~/now.txt" },
     { kind: "out", text: "IT intern @ PT Catur Wangsa Indah" },
-    { kind: "out", text: "shipping minigame + caturwangsa-app" },
+    { kind: "out", text: "staff use my stock + attendance app daily" },
+    { kind: "out", text: "also shipping clipforge, run by AI via MCP" },
   ],
   [
     { kind: "cmd", text: "echo $WORKFLOW" },
