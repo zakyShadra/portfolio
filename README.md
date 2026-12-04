@@ -1,6 +1,6 @@
 # portfolio
 
-Single-page portfolio for Zaky Shadra Ibnu Hibban: six real projects with
+Single-page portfolio for Zaky Shadra Ibnu Hibban: eight real projects with
 real screenshots, live links, and repo links where a public link exists.
 
 ## Run
@@ -35,7 +35,7 @@ index.html      structure + content (cards are static HTML, not JS-injected)
 styles.css      Mocha Earth tokens, layout, responsive
 main.js         theme toggle, terminal typing loop, GSAP reveals, nav state
 DESIGN.md       the design system this page was built from
-assets/img/     six real project screenshots (1400x788, WebP)
+assets/img/     eight real project screenshots (1400x788, WebP)
 serve.py        local dev server
 ```
 

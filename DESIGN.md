@@ -180,10 +180,10 @@ content-blueprint:
     lead: "AI-native builder. I ship real products with AI agents under strict review: multiplayer games, internal tools people use every day, and automation that saves hours of manual work."
     terminal-scenes:
       - "whoami / zaky, ai-native builder"
-      - "ls ~/projects / minigame  caturwangsa-app  bomscraper  koperasi-mbg  design-md-studio  holo-komponen"
+      - "ls ~/projects / minigame  sabun-palem-app  clipforge  bomscraper  koperasi-mbg  agent-employee  design-md-studio  holo-komponen"
       - "cat ~/stack.txt / vue, typescript, python, dart / workers, d1, r2, fcm, flutter"
       - "ls ~/games / jigsaw  chess  naval  katak-penyihir"
-      - "cat ~/now.txt / IT intern @ PT Catur Wangsa Indah / shipping minigame + caturwangsa-app"
+      - "cat ~/now.txt / IT intern @ PT Catur Wangsa Indah / staff use my stock + attendance app daily / also shipping clipforge, run by AI via MCP"
       - "echo $WORKFLOW / agents build, I review"
     terminal-rotation: shuffled order each cycle, never the same scene twice in a row, scrollback up to 10 lines, typed "$ clear" wipes at the end of each cycle
     currently: "Currently: IT intern at PT Catur Wangsa Indah (Sabun Palem)."
@@ -193,7 +193,7 @@ content-blueprint:
     status: "Open to work"
   work:
     heading: "Selected work"
-    note: "Six real projects. Every card has a real screenshot, a 2-3 line description, an honest outcome line, stack tags, and links (Live and/or GitHub). Projects without a public link say so plainly in the outcome line instead of faking a link. Outcome lines are plain paragraphs, no decorative left stripe. Links are plain text links, no arrows."
+    note: "Eight real projects. Every card has a real screenshot, a 2-3 line description, an honest outcome line, stack tags, and links (Live and/or GitHub). Projects without a public link say so plainly in the outcome line instead of faking a link. Outcome lines are plain paragraphs, no decorative left stripe. Links are plain text links, no arrows."
     projects:
       - title: "miniGame"
         featured: true
@@ -203,10 +203,16 @@ content-blueprint:
         live: "https://minigames-bxb.pages.dev/"
         repo: "https://github.com/zakyShadra/miniGame"
       - title: "Caturwangsa App"
-        tagline: "Stock and attendance for PT Catur Wangsa Indah (Sabun Palem). Built solo during my IT internship."
-        outcome: "Used daily by staff: GPS attendance with selfie approval, barcode stock scans, daily reports. 24 products, 3 warehouses."
-        stack: ["React", "TypeScript", "Cloudflare Workers", "D1", "Google Sheets"]
-        live: "https://caturwangsa.ices.my.id/"
+        tagline: "Stock and attendance web app for PT Catur Wangsa Indah (Sabun Palem). Built solo during my IT internship, live since November 2026."
+        outcome: "Used by staff every day: GPS attendance with selfie approval, stock in and out with photo proof, weekly opname, and daily reports for the boss."
+        stack: ["React", "TypeScript", "Cloudflare Workers", "D1"]
+        live: "https://sabunpalem71.ices.my.id/"
+        repo: null
+      - title: "ClipForge"
+        tagline: "AI video clipper that turns long videos into vertical clips, built to be run by an AI agent through MCP, not just clicked by hand."
+        outcome: "Live product: browser and cloud cutting modes, Whisper transcripts, smart reframe to 9:16, per-clip credits, and a live view of every step the AI takes."
+        stack: ["TypeScript", "Cloudflare Workers", "D1", "R2", "ffmpeg", "MCP"]
+        live: "https://clipforge-2yi.pages.dev/"
         repo: null
       - title: "BoMScraper"
         tagline: "Telegram bot that turns Nokia BoM Excel files into clean, structured data."
@@ -215,11 +221,17 @@ content-blueprint:
         live: null
         repo: null
       - title: "KoperasiMBG"
-        tagline: "Inventory and stock system for a campus cooperative, rebuilt in pure Laravel."
-        outcome: "Built for a real cooperative with a real requirements doc: 6 roles, weekly stock opname, purchase requests with approval flow."
-        stack: ["Laravel", "Blade", "PHP"]
-        live: null
+        tagline: "Storefront and stock system for a real cooperative: public catalog and ordering for members, a staff area behind login."
+        outcome: "Live web app built from a real requirements doc: 16 products, 6 roles, weekly stock opname, and purchase requests with an approval flow."
+        stack: ["React", "TypeScript", "Cloudflare Workers", "D1"]
+        live: "https://koperasimbg.ices.my.id/"
         repo: "https://github.com/zakyShadra/KoperasiMBG"
+      - title: "agentEmployee"
+        tagline: "My Telegram bot crew on Cloudflare, under my own label iceCompany: specialist bots for expenses, coding, media, and data work, with a live 3D office."
+        outcome: "The working core is the expense tracker: it reads myBCA email notifications and logs transactions automatically. Free chat routes to Workers AI with a Colab GPU fallback. Still in active development."
+        stack: ["Cloudflare Workers", "Workers AI", "Telegram Bot API", "Gmail API"]
+        live: "https://office.ices.my.id/"
+        repo: null
       - title: "design-md-studio"
         tagline: "A VS Code extension that turns color picks and presets into a DESIGN.md design system."
         outcome: "97 bundled references, font pairings, shape and material presets. This portfolio's own tokens were generated with it."
@@ -234,7 +246,7 @@ content-blueprint:
         repo: null
   about:
     heading: "About"
-    text: "19-year-old Informatics student at Politeknik Negeri Bandung. I don't hand-write most of my code: I architect, plan, and review AI output, and ship it. Local-first when it matters, cloud when it serves real users. Currently IT intern at PT Catur Wangsa Indah."
+    text: "19-year-old D3 Informatics Engineering student at Politeknik Negeri Bandung (Polban), semester 3. I don't hand-write most of my code: I architect, plan, and review AI output, and ship it. Local-first when it matters, cloud when it serves real users. Currently an IT intern at PT Catur Wangsa Indah (Sabun Palem), where the stock and attendance app I built is used by staff every day."
     facts:
       - "Based in: Bandung Barat, Indonesia"
       - "Timezone: WIB (UTC+7)"
@@ -247,11 +259,11 @@ content-blueprint:
       - "Mobile: Flutter (Dart)"
       - "Backend: serverless-first, Cloudflare Workers + D1, R2 for files, FCM for Android push"
       - "Infra: Cloudflare Workers, Pages, D1, Vercel"
-      - "AI: local LLMs (Ollama), agent orchestration, Whisper"
+      - "AI: Agent orchestration, MCP tools, Workers AI, Whisper, local LLMs"
   contact:
     heading: "Contact"
     mail: "zakyshadra@gmail.com"
-    links: ["GitHub https://github.com/zakyShadra", "Email mailto:zakyshadra@gmail.com"]
+    links: ["GitHub https://github.com/zakyShadra", "LinkedIn https://www.linkedin.com/in/zakyshadra", "WhatsApp https://wa.me/6285659336849", "Email mailto:zakyshadra@gmail.com"]
 
 decisions:
   - "Mocha Earth light-first, picked by Zaky 2026-11-24 after he rejected the Ocean Teal dark + burnt-orange build as AI-looking. Warm paper editorial: cream canvas, coffee ink, one brown accent. The dark variant is the same palette's coffee ramp. No second accent color anywhere."
