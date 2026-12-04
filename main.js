@@ -296,7 +296,266 @@ function initMagnetic() {
 }
 
 /* ==========================================================================
-   7. Boot
+   7. Project detail popup: a card grows into a detail view
+   ========================================================================== */
+const PROJECT_DETAILS = {
+  minigame: {
+    title: "miniGame",
+    desc: "miniGame is a small playground on the web where friends can play together without installing anything. It started as a jigsaw game I made to play with my girlfriend and grew into four games that share the same rooms. You make a room, send the code to your friends, and everyone plays in the same place at the same time.",
+    features: [
+      "Make a room and invite friends with a short code",
+      "Four games in one place: jigsaw, chess, a sea battle game, and a frog game",
+      "Chess comes with a strong engine when you want to practice alone",
+      "Runs in the browser on phones and laptops",
+    ],
+    tech: "Vue 3, TypeScript, Cloudflare",
+    period: "October to November 2026, and still growing",
+    links: [
+      { label: "Live demo", href: "https://minigames-bxb.pages.dev/" },
+      { label: "GitHub", href: "https://github.com/zakyShadra/miniGame" },
+    ],
+  },
+  caturwangsa: {
+    title: "Caturwangsa App",
+    desc: "This is the app the staff of PT Catur Wangsa Indah use at work. The company makes Sabun Palem soap and runs a small shop, and before this app the stock and the attendance were written down by hand. I built it during my IT internship, and the staff have used it every day since it went live in November 2026.",
+    features: [
+      "Staff clock in with GPS and a selfie, and a supervisor approves it",
+      "Every stock movement is recorded with a photo",
+      "A shared stock count every Friday",
+      "Sales pages for the shop with cash and QRIS totals",
+      "A report for the boss at the end of each day",
+    ],
+    tech: "React, TypeScript, Cloudflare",
+    period: "November 2026, in daily use since",
+    links: [{ label: "Live app", href: "https://sabunpalem71.ices.my.id/" }],
+  },
+  clipforge: {
+    title: "ClipForge",
+    desc: "ClipForge turns a long video into short clips that are ready to post. You drop in a video from a stream or a podcast, and it finds the moments worth keeping, writes the subtitles, and frames everything for a phone screen. It is a real product that anyone can open and try.",
+    features: [
+      "Finds the good moments in a long video",
+      "Writes subtitles on its own",
+      "Frames every clip for TikTok, Shorts, and Reels",
+      "Lets you add music and simple sound effects",
+      "Simple credits, one clip costs one credit",
+    ],
+    tech: "TypeScript, Cloudflare, ffmpeg",
+    period: "Late November to December 2026",
+    links: [{ label: "Live app", href: "https://clipforge-2yi.pages.dev/" }],
+  },
+  bomscraper: {
+    title: "BoMScraper",
+    desc: "BoMScraper is a Telegram bot I built for a client who works with Nokia network equipment. Her team used to spend hours reading long Excel files full of part numbers and quantities. Now she sends the file to the bot in Telegram and gets a clean file back, checked and tidy.",
+    features: [
+      "Send an Excel file in Telegram and get the cleaned file back",
+      "Reads every part number and quantity in the file",
+      "Adds new rows at the bottom for parts it has never seen",
+      "Asks for a tap of confirmation before it finishes",
+    ],
+    tech: "Telegram Bot API, Google Apps Script, Cloudflare",
+    period: "October 2026",
+    links: [],
+  },
+  koperasi: {
+    title: "KoperasiMBG",
+    desc: "Koperasi MBG is a shop and stock app for a real cooperative near my campus. Members open the public catalog, pick what they need, and place an order. The staff sign in to manage products, stock, and orders, and the manager gets clear reports with revenue charts.",
+    features: [
+      "A public catalog where members can order",
+      "A staff area behind a login, with six kinds of accounts",
+      "A stock count every week",
+      "Purchase requests that a manager approves first",
+      "Reports with revenue charts for the manager",
+    ],
+    tech: "React, TypeScript, Cloudflare",
+    period: "November 2026",
+    links: [
+      { label: "Live app", href: "https://koperasimbg.ices.my.id/" },
+      { label: "GitHub", href: "https://github.com/zakyShadra/KoperasiMBG" },
+    ],
+  },
+  agentemployee: {
+    title: "agentEmployee",
+    desc: "agentEmployee is my own crew of Telegram bots, working under the name iceCompany. Each bot has one job. One watches my bank emails and writes down every expense, one helps with code, one makes pictures and videos, and one keeps the group on track. They even have a small 3D office page where you can watch them at their desks.",
+    features: [
+      "The expense bot logs every transaction from my bank emails on its own",
+      "A recap is sent whenever money comes in or goes out",
+      "Help with code, pictures, and videos inside one group chat",
+      "A live 3D office that shows what each bot is doing",
+    ],
+    tech: "Telegram Bot API, Cloudflare, Gmail API",
+    period: "October 2026, and still growing",
+    links: [
+      { label: "3D office", href: "https://office.ices.my.id/" },
+      { label: "About the bots", href: "https://agent-employee-worker.zakyshadra.workers.dev/" },
+    ],
+  },
+  design: {
+    title: "design-md-studio",
+    desc: "design-md-studio is a small tool I made for myself and ended up using on every project. You pick a few colors and answer a few style questions, and it writes a complete design guide for your project, with colors, fonts, shapes, and materials that fit together. This portfolio was styled with a guide from it.",
+    features: [
+      "Pick colors and get a complete design guide",
+      "97 design references built in",
+      "Font pairings that already work well together",
+      "Shape and material presets for a consistent look",
+      "Works right inside VS Code",
+    ],
+    tech: "TypeScript, VS Code API",
+    period: "October to November 2026",
+    links: [],
+  },
+  holo: {
+    title: "Holo Komponen",
+    desc: "Holo Komponen is a workbench that puts electronics parts in the air in front of you, a bit like the holograms in the Iron Man films. A webcam watches your hand, and the parts follow your fingertip so you can turn them around and wire them together. The photo is me at my desk finishing a small rover build with it.",
+    features: [
+      "Ten parts in 3D, from an ESP32 to a servo and a wheel",
+      "Parts follow your hand through the webcam",
+      "Wire parts together into a circuit that lights up",
+      "Small guided builds, like the rover in the photo",
+    ],
+    tech: "Python, MediaPipe, OpenCV",
+    period: "October 2026",
+    links: [],
+  },
+};
+
+function initModal() {
+  const modal = document.getElementById("project-modal");
+  if (!modal) return;
+  const panel = modal.querySelector(".modal-panel");
+  const img = document.getElementById("modal-img");
+  const title = document.getElementById("modal-title");
+  const desc = document.getElementById("modal-desc");
+  const feats = document.getElementById("modal-features");
+  const tech = document.getElementById("modal-tech");
+  const period = document.getElementById("modal-period");
+  const linksBox = document.getElementById("modal-links");
+  const closeBtn = modal.querySelector(".modal-close");
+  let lastFocus = null;
+  let closing = false;
+
+  function fill(slug, card) {
+    const d = PROJECT_DETAILS[slug];
+    if (!d) return false;
+    const cardImg = card ? card.querySelector(".card-figure img") : null;
+    img.src = cardImg ? cardImg.getAttribute("src") : "";
+    img.alt = cardImg ? cardImg.getAttribute("alt") : "";
+    title.textContent = d.title;
+    desc.textContent = d.desc;
+    feats.innerHTML = "";
+    d.features.forEach((f) => {
+      const li = document.createElement("li");
+      li.textContent = f;
+      feats.appendChild(li);
+    });
+    tech.textContent = d.tech;
+    period.textContent = d.period;
+    linksBox.innerHTML = "";
+    d.links.forEach((l) => {
+      const a = document.createElement("a");
+      a.href = l.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = l.label;
+      linksBox.appendChild(a);
+    });
+    return true;
+  }
+
+  function flyIn(cardImg) {
+    if (!cardImg || prefersReduced) return;
+    const from = cardImg.getBoundingClientRect();
+    const to = img.getBoundingClientRect();
+    if (!from.width || !to.width) return;
+    const clone = cardImg.cloneNode();
+    clone.className = "flip-clone";
+    clone.style.left = from.left + "px";
+    clone.style.top = from.top + "px";
+    clone.style.width = from.width + "px";
+    clone.style.height = from.height + "px";
+    document.body.appendChild(clone);
+    const dx = to.left - from.left;
+    const dy = to.top - from.top;
+    const sx = to.width / from.width;
+    const sy = to.height / from.height;
+    clone.style.transformOrigin = "top left";
+    const anim = clone.animate(
+      [{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})` }],
+      { duration: 330, easing: "cubic-bezier(0.22, 0.68, 0.32, 1)" }
+    );
+    panel.style.opacity = "0";
+    anim.onfinish = () => {
+      clone.remove();
+      panel.style.opacity = "";
+    };
+  }
+
+  function open(slug, card, animate = true) {
+    if (!card) card = document.querySelector(`[data-project="${slug}"]`);
+    if (!fill(slug, card)) return;
+    lastFocus = document.activeElement;
+    closing = false;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    panel.scrollTop = 0;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        modal.classList.add("is-open");
+        const cardImg = card ? card.querySelector(".card-figure img") : null;
+        if (animate) flyIn(cardImg);
+        closeBtn.focus({ preventScroll: true });
+      });
+    });
+    try {
+      history.replaceState(null, "", "#p-" + slug);
+    } catch (e) {}
+  }
+
+  function close() {
+    if (modal.hidden || closing) return;
+    closing = true;
+    modal.classList.remove("is-open");
+    modal.classList.add("is-closing");
+    document.body.classList.remove("modal-open");
+    setTimeout(
+      () => {
+        modal.hidden = true;
+        modal.classList.remove("is-closing");
+        closing = false;
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      },
+      prefersReduced ? 20 : 300
+    );
+    try {
+      history.replaceState(null, "", location.pathname + location.search);
+    } catch (e) {}
+  }
+
+  document.querySelectorAll("[data-project]").forEach((card) => {
+    const slug = card.getAttribute("data-project");
+    card.querySelectorAll("[data-open-detail]").forEach((btn) => {
+      btn.addEventListener("click", () => open(slug, card));
+    });
+    const fig = card.querySelector(".card-figure");
+    const ttl = card.querySelector(".card-title");
+    [fig, ttl].forEach((el) => {
+      if (el) el.addEventListener("click", () => open(slug, card));
+    });
+  });
+  modal.querySelectorAll("[data-close]").forEach((el) => {
+    el.addEventListener("click", close);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+
+  const m = location.hash.match(/^#p-([a-z]+)$/);
+  if (m && PROJECT_DETAILS[m[1]]) {
+    open(m[1], null, false);
+  }
+}
+
+/* ==========================================================================
+   8. Boot
    ========================================================================== */
 function boot() {
   document.documentElement.classList.add("js");
@@ -306,6 +565,7 @@ function boot() {
   initGSAP();
   initScroll();
   initMagnetic();
+  initModal();
 }
 
 if (document.readyState === "loading") {

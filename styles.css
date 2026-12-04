@@ -697,3 +697,154 @@ img { max-width: 100%; display: block; }
   }
   body { transition: none; }
 }
+
+/* --- Project detail popup --------------------------------------------------
+   Opens from a card: the panel rises and grows a little while the backdrop
+   fades in, and the card photo flies to the top of the panel (main.js adds
+   the flying clone). 320ms, one easing, nothing that spins or bounces. */
+.card-figure, .card-title { cursor: pointer; }
+.detail-btn {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: 0;
+  padding: 0.75rem 0.25rem;
+  cursor: pointer;
+}
+.detail-btn::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem; right: 0.25rem; bottom: 0.6rem;
+  height: 1px;
+  background: transparent;
+  transition: background-color 250ms var(--ease-out);
+}
+.detail-btn:hover::after { background: var(--primary); }
+
+body.modal-open { overflow: hidden; }
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+.modal[hidden] { display: none; }
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 18, 14, 0.55);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-out);
+}
+.modal.is-open .modal-backdrop { opacity: 1; }
+.modal.is-closing .modal-backdrop { opacity: 0; }
+.modal-panel {
+  position: relative;
+  width: min(880px, 100%);
+  max-height: 88dvh;
+  overflow: auto;
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  transform: translateY(10px) scale(0.965);
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+}
+.modal.is-open .modal-panel { opacity: 1; transform: none; }
+.modal.is-closing .modal-panel { opacity: 0; transform: translateY(6px) scale(0.98); }
+.modal-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--hairline);
+  background: var(--surface-1);
+  color: var(--ink);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1400 / 788;
+  object-fit: cover;
+}
+.modal-body { padding: 1.4rem 1.6rem 1.6rem; }
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.55rem;
+}
+.modal-desc { line-height: 1.65; max-width: 62ch; }
+.modal-h {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1.25rem 0 0.55rem;
+}
+.modal-features { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.modal-features li { position: relative; padding-left: 1.15rem; line-height: 1.55; }
+.modal-features li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.52em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.modal-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.3rem;
+  padding-top: 1.05rem;
+  border-top: 1px solid var(--hairline-soft);
+}
+.modal-meta dt {
+  font-size: var(--text-kicker);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+.modal-meta dd { color: var(--ink); font-weight: 500; }
+.modal-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.35rem; }
+.modal-links a {
+  padding: 0.7rem 1.15rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid var(--primary);
+}
+.modal-links a:first-child { background: var(--primary); color: var(--on-primary); }
+.modal-links a:not(:first-child) { color: var(--primary); background: transparent; }
+.flip-clone {
+  position: fixed;
+  z-index: 95;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+@media (max-width: 560px) {
+  .modal { padding: 0.6rem; }
+  .modal-body { padding: 1.1rem 1.15rem 1.3rem; }
+  .modal-meta { grid-template-columns: 1fr; }
+  .modal-title { font-size: 1.5rem; }
+}
