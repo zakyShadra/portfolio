@@ -334,110 +334,117 @@ function lensFit(){const d=innerWidth<=760
 const inner=d.slice(d.indexOf('M0 0H100Q'));
 lensPaths[0].setAttribute('d',d);lensPaths[1].setAttribute('d',inner);lensPaths[2].setAttribute('d',inner)}
 addEventListener('resize',lensFit);lensFit();
-/* foto hero kayak air kena tangan: simulasi gelombang, kursor lewat bikin riak
-   menyebar halus, isi foto mengalir mengikuti arus lalu tenang lagi */
+/* foto hero kayak air kena tangan: simulasi gelombang beneran di canvas 2d,
+   kursor lewat bikin riak menyebar, isi foto mengalir bergelombang lalu tenang.
+   Sengaja bukan WebGL, versi WebGL kemarin init-nya mati diam-diam jadi tidak
+   ada gelombang sama sekali. */
 (function(){
 if(reduced)return;
 const fig=hero.querySelector('.photo'),img=fig.querySelector('img'),cv=document.getElementById('heroLiquid');
-const gl=cv.getContext('webgl',{alpha:true,antialias:false});
-if(!gl)return;
-const src=new Image();src.src=img.currentSrc||img.src;
-const GW=110,GH=138;
+const ctx=cv.getContext('2d');
+const GW=90,GH=113;
 let cur=new Float32Array(GW*GH),prev=new Float32Array(GW*GH),next=new Float32Array(GW*GH);
-const hdata=new Uint8Array(GW*GH);
-let raf=0,last=null,energy=0,texImg=null,texH=null,prog=null,ready=false;
-function shader(type,code){const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);return s}
-function init(){
- prog=gl.createProgram();
- gl.attachShader(prog,shader(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));
- gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,`
-  precision mediump float;varying vec2 v;uniform sampler2D im;uniform sampler2D hm;uniform vec2 texel;uniform vec2 crop;
-  float h(vec2 u){return texture2D(hm,u).r-.5;}
-  void main(){
-   vec2 uv=vec2(v.x,1.-v.y);
-   float e=texel.x*1.6;
-   float gx=h(uv+vec2(e,0.))-h(uv-vec2(e,0.));
-   float gy=h(uv+vec2(0.,e))-h(uv-vec2(0.,e));
-   vec2 off=vec2(gx,gy)*1.25;
-   vec2 iuv=(uv-.5)*crop+.5+off;
-   vec3 c=texture2D(im,clamp(iuv,0.001,0.999)).rgb;
-   float g=dot(c,vec3(.299,.587,.114));
-   g=(g-.5)*1.08+.5;
-   float sheen=max(0.,-(gx+gy))*1.4;
-   gl_FragColor=vec4(vec3(g)+sheen,1.);
-  }`));
- gl.linkProgram(prog);gl.useProgram(prog);
- const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
- gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
- const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- texImg=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texImg);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src);
- texH=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texH);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- gl.uniform1i(gl.getUniformLocation(prog,'im'),0);gl.uniform1i(gl.getUniformLocation(prog,'hm'),1);
- gl.uniform2f(gl.getUniformLocation(prog,'texel'),1/GW,1/GH);
- const iw=src.naturalWidth,ih=src.naturalHeight,ar=4/5;
- const crop=iw/ih>ar?[ar/(iw/ih),1]:[1,(iw/ih)/ar];
- gl.uniform2f(gl.getUniformLocation(prog,'crop'),crop[0],crop[1]);
- ready=true;size();
-}
+let raf=0,last=null,energy=0,lastTouch=0,gray=null;
+const rings=[];
 function size(){const r=img.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
- cv.width=Math.max(2,Math.round(r.width*d));cv.height=Math.max(2,Math.round(r.height*d));
- gl.viewport(0,0,cv.width,cv.height)}
+ cv.width=Math.max(2,Math.round(r.width*d));cv.height=Math.max(2,Math.round(r.height*d))}
 function disturb(gx,gy,amp,rad){
  const r=Math.ceil(rad);
  for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
   const d2=(x*x+y*y)/(rad*rad);if(d2>1)continue;
   const ix=Math.round(gx)+x,iy=Math.round(gy)+y;
   if(ix<1||iy<1||ix>=GW-1||iy>=GH-1)continue;
-  cur[iy*GW+ix]+=amp*Math.cos(d2*Math.PI/2)**2;
+  cur[iy*GW+ix]+=amp*Math.pow(Math.cos(d2*Math.PI/2),2);
  }
  energy=Math.max(energy,Math.abs(amp));
 }
+function ring(gx,gy,big){rings.push({x:gx/GW,y:gy/GH,t0:performance.now(),big:big?1.15:.75});
+ if(rings.length>14)rings.shift()}
 function step(){
  let max=0;
  for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){
   const i=y*GW+x;
   let v=(cur[i-1]+cur[i+1]+cur[i-GW]+cur[i+GW])*.5-prev[i];
-  v*=.985;next[i]=v;
+  v*=.992;next[i]=v<-.9?-.9:v>.9?.9:v;
   const a=Math.abs(v);if(a>max)max=a;
  }
  const t=prev;prev=cur;cur=next;next=t;energy=max;
 }
-function draw(){
- step();step();
- for(let i=0;i<GW*GH;i++){const v=128+cur[i]*900;hdata[i]=v<0?0:v>255?255:v}
- gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,texH);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,GW,GH,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,hdata);
- gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- if(energy>.0006)raf=requestAnimationFrame(draw);
+function draw(now){
+ step();
+ const W=cv.width,H=cv.height;
+ if(!img.naturalWidth){raf=0;return}
+ /* crop object-fit cover 4/5 dari gambar asli */
+ const iw=img.naturalWidth,ih=img.naturalHeight,ar=4/5;
+ let sw=iw,sh=ih,sx=0,sy=0;
+ if(iw/ih>ar){sw=ih*ar;sx=(iw-sw)/2}else{sh=iw/ar;sy=(ih-sh)/2}
+ const TX=48,TY=60,tw=W/TX,th=H/TY,scale=W*.24,maxOff=W*.05;
+ for(let ty=0;ty<TY;ty++)for(let tx=0;tx<TX;tx++){
+  const gx=Math.min(GW-2,Math.max(1,Math.round((tx+.5)/TX*GW)));
+  const gy=Math.min(GH-2,Math.max(1,Math.round((ty+.5)/TY*GH)));
+  const i=gy*GW+gx;
+  let ox=(cur[i+3]-cur[i-3])/6*scale,oy=(cur[i+3*GW]-cur[i-3*GW])/6*scale;
+  ox=Math.max(-maxOff,Math.min(maxOff,ox));oy=Math.max(-maxOff,Math.min(maxOff,oy));
+  ctx.drawImage(gray||img,gray?gray.width*tx/TX:sx+sw*tx/TX,gray?gray.height*ty/TY:sy+sh*ty/TY,gray?gray.width/TX:sw/TX,gray?gray.height/TY:sh/TY,
+   tx*tw+ox-2,ty*th+oy-2,tw+4,th+4);
+ }
+ /* cincin riak terang gelap menyebar, biar gelombang terbaca jelas */
+ for(let i=rings.length-1;i>=0;i--){
+  const r=rings[i],age=(now-r.t0)/1600;
+  if(age>=1){rings.splice(i,1);continue}
+  const rad=(.05+age*.85)*W*r.big,alpha=(1-age)*.75;
+  ctx.lineWidth=Math.max(2.5,W*.011*(1-age*.5));
+  ctx.strokeStyle='rgba(255,255,255,'+alpha+')';
+  ctx.beginPath();ctx.ellipse(r.x*W,r.y*H,rad,rad*1.18,0,0,6.29);ctx.stroke();
+  ctx.strokeStyle='rgba(0,0,0,'+(alpha*.7)+')';
+  ctx.beginPath();ctx.ellipse(r.x*W,r.y*H,rad*.86,rad*1.02,0,0,6.29);ctx.stroke();
+ }
+ if(energy>.0008||rings.length)raf=requestAnimationFrame(draw);
  else{raf=0;fig.classList.remove('liquid')}
 }
-function kick(){if(ready&&!raf){fig.classList.add('liquid');raf=requestAnimationFrame(draw)}}
+function kick(){if(!raf){fig.classList.add('liquid');raf=requestAnimationFrame(draw)}}
+function splash(clientX,clientY,amp,rad,withRing){
+ const r=img.getBoundingClientRect();
+ const x=(clientX-r.left)/r.width*GW,y=(clientY-r.top)/r.height*GH;
+ disturb(x,y,amp,rad);if(withRing)ring(x,y,amp<-.5);kick();
+ return{x,y};
+}
 fig.addEventListener('pointermove',e=>{
+ lastTouch=performance.now();
  const r=img.getBoundingClientRect();
  const x=(e.clientX-r.left)/r.width*GW,y=(e.clientY-r.top)/r.height*GH;
  if(last){
   const dx=x-last.x,dy=y-last.y,sp=Math.hypot(dx,dy);
-  if(sp>.4){
-   const steps=Math.min(24,Math.ceil(sp/1.2));
-   const amp=-Math.min(.3,.06+sp*.022);
-   for(let i=1;i<=steps;i++)disturb(last.x+dx*i/steps,last.y+dy*i/steps,amp/steps*3,7);
+  if(sp>.5){
+   const steps=Math.min(20,Math.ceil(sp/1.4));
+   const amp=-Math.min(.3,.1+sp*.028);
+   for(let i=1;i<=steps;i++)disturb(last.x+dx*i/steps,last.y+dy*i/steps,amp,8);
+   if(sp>1.1&&(!splash._r||performance.now()-splash._r>520)){splash._r=performance.now();ring(x,y,false)}
    kick();
   }
  }
  last={x,y};
 },{passive:true});
-fig.addEventListener('pointerdown',e=>{
- const r=img.getBoundingClientRect();
- disturb((e.clientX-r.left)/r.width*GW,(e.clientY-r.top)/r.height*GH,-.22,9);kick();
-},{passive:true});
+fig.addEventListener('pointerdown',e=>{lastTouch=performance.now();splash(e.clientX,e.clientY,-.55,11,true)},{passive:true});
 fig.addEventListener('pointerleave',()=>{last=null});
-addEventListener('resize',()=>{if(ready)size()});
-if(src.complete&&src.naturalWidth)init();else src.addEventListener('load',init);
+addEventListener('resize',size);
+/* riak pembuka dan riak berkala pelan kalau hero kelihatan dan tidak disentuh,
+   biar di HP yang tidak ada kursor gelombangnya tetap kelihatan hidup */
+function autoRipple(){
+ const r=img.getBoundingClientRect();
+ if(r.bottom>0&&r.top<innerHeight&&performance.now()-lastTouch>5000){
+  const x=GW*(.3+Math.random()*.4),y=GH*(.28+Math.random()*.4);
+  disturb(x,y,-.45,10);ring(x,y,true);kick();
+ }
+}
+function start(){size();
+ /* sumber grayscale dibuat sekali, tile tinggal menyalin tanpa filter per tile */
+ const iw=img.naturalWidth,ih=img.naturalHeight,ar=4/5;let sw=iw,sh=ih,sx=0,sy=0;
+ if(iw/ih>ar){sw=ih*ar;sx=(iw-sw)/2}else{sh=iw/ar;sy=(ih-sh)/2}
+ gray=document.createElement('canvas');gray.width=640;gray.height=800;
+ const g=gray.getContext('2d');g.filter='grayscale(1) contrast(1.08)';
+ g.drawImage(img,sx,sy,sw,sh,0,0,640,800);setTimeout(autoRipple,900);setInterval(autoRipple,5200)}
+if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start);
 })();
 /* Glass Hand di atas portfolio: tangan ngikut kursor, nempel saat diam/ditekan,
    klik pertama cap tinta, klik kedua mode merah tangan ngejar + kaca retak */
