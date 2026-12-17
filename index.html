@@ -26,9 +26,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:
 nav .links{display:flex;gap:24px}nav a{text-decoration:none}
 @media(max-width:640px){nav .place{display:none}.eye{width:78px;height:40px}}
 /* 2 hero terang, foto kecil di tengah, teks mungil di kiri foto, nama raksasa kepotong bawah, membesar saat scroll */
-.hero{min-height:135svh;position:relative;overflow:clip}
+.hero{min-height:190svh;position:relative;overflow:clip}
 .hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .photo{position:absolute;z-index:2;left:50%;top:max(96px,15%);will-change:transform;width:min(300px,54vw);transform:translateX(calc(-50% + var(--hero-px,0px))) rotate(calc(-1.5deg + var(--hero-tilt,0deg))) translateY(calc(var(--hero-photo-y,0px) + var(--hero-py,0px))) scale(var(--hero-photo-s,1));box-shadow:0 22px 55px rgba(0,0,0,.2)}
+.hero .photo{position:absolute;z-index:2;left:50%;top:max(96px,15%);will-change:transform;width:min(300px,54vw);transform:translateX(-50%) rotate(-1.5deg) translateY(var(--hero-photo-y,0px)) scale(var(--hero-photo-s,1));opacity:var(--hero-photo-o,1);box-shadow:0 22px 55px rgba(0,0,0,.2)}
 .hero .photo img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.08);width:100%}
 .hero .photo canvas{position:absolute;left:0;top:0;width:100%;aspect-ratio:4/5;pointer-events:none;opacity:0;transition:opacity .35s}
 .hero .photo.liquid canvas{opacity:1}
@@ -301,16 +301,17 @@ function clamp01(v){return Math.min(1,Math.max(0,v))}
 const cur={hp:0,sp:0,cp:0};let animating=false;
 function targets(){
  const sr=services.getBoundingClientRect(),cr=cook.getBoundingClientRect();
- return{hp:clamp01(scrollY/(innerHeight*.9)),
+ return{hp:clamp01(scrollY/(innerHeight*.85)),
   sp:clamp01((innerHeight-sr.top)/Math.max(1,sr.height+innerHeight)),
   cp:clamp01(-cr.top/Math.max(1,cr.height-innerHeight))};
 }
 function apply(){
  const{hp,sp,cp}=cur;
- hero.style.setProperty('--hero-name-s',(1+hp*.55).toFixed(3));
- hero.style.setProperty('--hero-name-y',(hp*-40).toFixed(1)+'px');
- hero.style.setProperty('--hero-photo-y',(hp*-150).toFixed(1)+'px');
- hero.style.setProperty('--hero-photo-s',(1-hp*.18).toFixed(3));
+ hero.style.setProperty('--hero-name-s',(1+hp*.72).toFixed(3));
+ hero.style.setProperty('--hero-name-y',(hp*-innerHeight*.52).toFixed(1)+'px');
+ hero.style.setProperty('--hero-photo-y',(hp*-innerHeight*.95).toFixed(1)+'px');
+ hero.style.setProperty('--hero-photo-s',(1-hp*.22).toFixed(3));
+ hero.style.setProperty('--hero-photo-o',(1-Math.max(0,hp-.72)/.28).toFixed(3));
  services.style.setProperty('--svc-x',((sp-.5)*-56).toFixed(1)+'px');
  cook.style.setProperty('--cook-grow',(cp*Math.min(760,innerWidth*.52)).toFixed(1)+'px');
  cook.style.setProperty('--cook-word',(1-clamp01(cp*1.6)).toFixed(3));
@@ -333,54 +334,54 @@ function lensFit(){const d=innerWidth<=760
 const inner=d.slice(d.indexOf('M0 0H100Q'));
 lensPaths[0].setAttribute('d',d);lensPaths[1].setAttribute('d',inner);lensPaths[2].setAttribute('d',inner)}
 addEventListener('resize',lensFit);lensFit();
-/* foto hero bereaksi kursor kayak reel: distorsi cair menyapu wajah mengikuti gerakan,
-   foto miring dan bergeser halus ke arah kursor, lalu kembali rata sendiri */
+/* foto hero kayak reel: kartu diam miring, isi foto meleleh menyapu mengikuti
+   jejak kursor di atas foto, lalu terbentuk lagi. Teks diam, scroll yang gerakkan */
 (function(){
 if(reduced)return;
 const fig=hero.querySelector('.photo'),img=fig.querySelector('img'),cv=document.getElementById('heroLiquid'),cx2=cv.getContext('2d');
 const src=new Image();src.src=img.currentSrc||img.src;
-let W=0,H=0,energy=0,dirX=1,mx=0,my=0,lastX=null,lastY=null,raf=0,t2=0,hover=false;
-const tilt={x:0,y:0,r:0,tx:0,ty:0,tr:0};
+let W=0,H=0,raf=0,last=null,gray=null;const trail=[];
 function size(){const r=img.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
  W=Math.max(2,Math.round(r.width));H=Math.max(2,Math.round(r.height));
  cv.width=W*d;cv.height=H*d;cx2.setTransform(d,0,0,d,0,0)}
 function draw(){
- t2++;energy*=.93;
- tilt.x+=(tilt.tx-tilt.x)*.07;tilt.y+=(tilt.ty-tilt.y)*.07;tilt.r+=(tilt.tr-tilt.r)*.07;
- hero.style.setProperty('--hero-px',tilt.x.toFixed(1)+'px');
- hero.style.setProperty('--hero-py',tilt.y.toFixed(1)+'px');
- hero.style.setProperty('--hero-tilt',tilt.r.toFixed(2)+'deg');
+ const now=performance.now();
+ while(trail.length&&now-trail[0].t>1100)trail.shift();
  if(src.naturalWidth&&W){
+  if(!gray){gray=document.createElement('canvas');gray.width=src.naturalWidth;gray.height=src.naturalHeight;
+   const gx2=gray.getContext('2d');gx2.filter='grayscale(1) contrast(1.08)';gx2.drawImage(src,0,0)}
   const iw=src.naturalWidth,ih=src.naturalHeight,scale=Math.max(W/iw,H/ih);
-  const sw=W/scale,sh=H/scale,sx=(iw-sw)/2,sy=(ih-sh)/2,strip=3;
-  cx2.clearRect(0,0,W,H);cx2.filter='grayscale(1) contrast(1.08)';
-  for(let y=0;y<H;y+=strip){
-   const g=Math.exp(-Math.pow((y-my)/(H*.30),2));
-   const dx=g*energy*dirX+Math.sin(y*.045+t2*.22)*g*energy*.45;
-   const dy=Math.cos(y*.03+t2*.16)*g*energy*.14;
-   cx2.drawImage(src,sx,sy+(y+dy)/scale,sw,(strip+1)/scale,dx,y,W,strip+1);
+  const sw=W/scale,sh=H/scale,sx=(iw-sw)/2,sy=(ih-sh)/2,tile=6,R=W*.34;
+  cx2.clearRect(0,0,W,H);
+  for(let y=0;y<H;y+=tile)for(let x=0;x<W;x+=tile){
+   let dx=0,dy=0;
+   for(const q of trail){
+    const age=(now-q.t)/1100,fall=Math.exp(-(((x-q.x)**2)+((y-q.y)**2))/(2*R*R))*(1-age)*(1-age);
+    dx+=q.vx*fall;dy+=q.vy*fall;
+   }
+   const m=78;dx=Math.max(-m,Math.min(m,dx));dy=Math.max(-m,Math.min(m,dy));
+   cx2.drawImage(gray,sx+(x-dx)/scale,sy+(y-dy)/scale,(tile+1.5)/scale,(tile+1.5)/scale,x,y,tile+1.5,tile+1.5);
   }
-  cx2.filter='none';
  }
- if(energy>.35||hover||Math.abs(tilt.x-tilt.tx)>.1)raf=requestAnimationFrame(draw);
+ if(trail.length)raf=requestAnimationFrame(draw);
  else{raf=0;fig.classList.remove('liquid')}
 }
 function kick(){if(!raf){fig.classList.add('liquid');raf=requestAnimationFrame(draw)}}
-hero.addEventListener('pointermove',e=>{
- const r=img.getBoundingClientRect();
- mx=e.clientX-r.left;my=e.clientY-r.top;
- if(lastX!==null){
-  const vx=e.clientX-lastX,vy=e.clientY-lastY,sp=Math.hypot(vx,vy);
-  if(sp>1){dirX=vx>=0?1:-1;energy=Math.min(30,energy+sp*.5)}
+fig.addEventListener('pointermove',e=>{
+ const r=img.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ if(last){
+  const vx=x-last.x,vy=y-last.y,sp=Math.hypot(vx,vy);
+  if(sp>2){
+   const steps=Math.min(8,Math.ceil(sp/14)),cap=3.6;
+   for(let i=1;i<=steps;i++)trail.push({x:last.x+vx*i/steps,y:last.y+vy*i/steps,
+    vx:Math.max(-62,Math.min(62,vx*cap)),vy:Math.max(-62,Math.min(62,vy*cap)),t:performance.now()});
+   while(trail.length>42)trail.shift();
+   kick();
+  }
  }
- lastX=e.clientX;lastY=e.clientY;
- const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;
- tilt.tx=nx*16;tilt.ty=ny*10;tilt.tr=nx*2.6;
- hover=mx>-70&&mx<W+70&&my>-70&&my<H+70;
- if(hover)energy=Math.max(energy,7);
- kick();
+ last={x,y};
 },{passive:true});
-hero.addEventListener('pointerleave',()=>{hover=false;lastX=lastY=null;tilt.tx=tilt.ty=tilt.tr=0;kick()});
+fig.addEventListener('pointerleave',()=>{last=null});
 addEventListener('resize',size);
 if(src.complete)size();else src.addEventListener('load',size);
 size();
