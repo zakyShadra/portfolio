@@ -63,15 +63,29 @@ nav a{text-decoration:none}
 .work{padding:120px 28px 90px;position:relative}
 .work h2{font-size:clamp(90px,19vw,280px);position:relative;z-index:2;pointer-events:none}
 .work .sub{max-width:520px;color:var(--muted);font-size:17px;line-height:1.6;margin:34px 0 50px;position:relative;z-index:3}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:56px 28px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}}
-.card{text-decoration:none}
-.card .shot{overflow:hidden;border-radius:10px;background:#ddd}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:30px}.work{padding:100px 18px 80px}}
+.card{text-decoration:none;display:block;width:100%;text-align:left;background:#F2EFE7;color:var(--ink);border:1.5px solid var(--ink);border-radius:10px;padding:16px 16px 20px;cursor:pointer;font:inherit;box-shadow:5px 5px 0 rgba(10,10,10,.14)}
+.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.card .head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:12px}
+.card h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:32px;line-height:1}
+.card .num{font-family:Anton;font-size:18px;color:var(--muted)}
+.card .shot{overflow:hidden;border-radius:8px;background:#ddd;border:1px solid var(--line)}
 .card img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .card:hover img{transform:scale(1.04)}
-.card h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:34px;margin:18px 0 8px}
-.card p{color:#3d3a34;line-height:1.6;max-width:520px}
+.card p{color:#3d3a34;line-height:1.6;margin-top:14px}
 .card .tags{margin-top:12px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card .tap{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:760px){.card{border-width:2px;padding:14px 14px 18px;box-shadow:4px 4px 0 rgba(10,10,10,.16)}.card h3{font-size:30px}}
+dialog#projectModal{border:2px solid var(--ink);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);width:min(920px,94vw);max-height:92svh;overflow:auto;box-shadow:10px 10px 0 rgba(10,10,10,.25)}
+dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
+.modal-in{padding:20px}
+.modal-in img{width:100%;max-height:62svh;object-fit:contain;background:#DDD8CC;border-radius:8px;border:1px solid var(--line)}
+.modal-in h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1;margin:20px 0 10px}
+.modal-in p{font-size:18px;line-height:1.65;color:#3d3a34;max-width:680px}
+.modal-in .tags{margin:14px 0 22px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.modal-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:640px){.modal-in{padding:14px}.modal-in p{font-size:16px}}
 /* services */
 .services{padding:110px 28px;border-top:1px solid var(--line);position:relative;overflow:hidden}
 .services h2{font-size:clamp(80px,17vw,250px);opacity:.92}
@@ -125,7 +139,7 @@ footer .giant{font-size:clamp(120px,30vw,460px);text-align:center;transform:tran
 
 <section class="work" id="work">
   <h2 class="display reveal">Work</h2>
-  <p class="sub">Eight real projects. Every one has a real screenshot, and the ones with a public link go straight to the live thing.</p>
+  <p class="sub">Eight real projects. Tap any project to see it bigger, with its story and live link.</p>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -151,6 +165,13 @@ footer .giant{font-size:clamp(120px,30vw,460px);text-align:center;transform:tran
   <div class="giant display">Zaky</div>
 </footer>
 
+<dialog id="projectModal" aria-labelledby="modalTitle"><div class="modal-in">
+<button class="modal-close" id="modalClose" aria-label="Close project detail">×</button>
+<img id="modalImg" src="" alt="">
+<h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="tags" id="modalTags"></div>
+<a class="btn" id="modalLink" href="#" target="_blank" rel="noopener">Open live project</a>
+</div></dialog>
+
 <script>
 const projects=[
 ["miniGame","A place to play mini games with friends right in the browser. Four games, live rooms, real players.","Vue 3, TypeScript, Cloudflare","assets/minigame.webp","https://minigames-bxb.pages.dev/"],
@@ -161,10 +182,27 @@ const projects=[
 ["agentEmployee","My own crew of Telegram bots. The expense bot reads bank email notifications and logs every transaction on its own.","Telegram Bot API, Cloudflare","assets/agentemployee.webp",null],
 ["design-md-studio","A VS Code extension that turns color and style choices into a complete design guide, 97 references bundled.","TypeScript, VS Code API","assets/design-studio.webp",null],
 ["Holo Komponen","A hologram workbench. Build circuits from 3D parts and turn them around with your fingertip.","Python, MediaPipe, OpenCV","assets/holo.webp",null]];
-document.getElementById('grid').innerHTML=projects.map(p=>{
- const inner=`<div class="shot"><img src="${p[3]}" alt="${p[0]} screenshot" loading="lazy"></div><h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2]}${p[4]?' · Live':''}</div>`;
- return p[4]?`<a class="card reveal" href="${p[4]}" target="_blank" rel="noopener">${inner}</a>`:`<article class="card reveal">${inner}</article>`;
-}).join('');
+document.getElementById('grid').innerHTML=projects.map((p,i)=>`
+<button type="button" class="card reveal" data-project="${i}" aria-haspopup="dialog" aria-label="Open ${p[0]} detail">
+<div class="head"><h3>${p[0]}</h3><span class="num">0${i+1}</span></div>
+<div class="shot"><img src="${p[3]}" alt="${p[0]} screenshot" loading="lazy"></div>
+<p>${p[1]}</p><div class="tags">${p[2]}${p[4]?' · Live':''}</div>
+<div class="tap">Tap to enlarge +</div></button>`).join('');
+const modal=document.getElementById('projectModal');
+document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',()=>{
+ const p=projects[+card.dataset.project];
+ document.getElementById('modalImg').src=p[3];
+ document.getElementById('modalImg').alt=p[0]+' screenshot';
+ document.getElementById('modalTitle').textContent=p[0];
+ document.getElementById('modalDesc').textContent=p[1];
+ document.getElementById('modalTags').textContent=p[2]+(p[4]?' · Live':'');
+ const link=document.getElementById('modalLink');
+ link.style.display=p[4]?'inline-block':'none';
+ if(p[4])link.href=p[4];
+ modal.showModal();
+}));
+document.getElementById('modalClose').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 const strip=document.getElementById('strip');
 strip.innerHTML=[...projects,...projects].map(p=>`<img src="${p[3]}" alt="">`).join('');
 const stack=["TypeScript","Python","Flutter","Cloudflare","Vue","React","Dart","Telegram Bots"];
