@@ -70,23 +70,23 @@ nav .links{display:flex;gap:24px}nav a{text-decoration:none}
 .marquee{position:relative;z-index:2;overflow:hidden;white-space:nowrap;width:100%}
 .marquee div{display:inline-block;animation:slide 20s linear infinite;font-family:Anton;text-transform:uppercase;font-size:clamp(32px,5.5vw,66px)}
 .marquee span{margin-right:44px}.marquee i{font-style:normal;color:#888}
-/* satu roll: jendela cekung diam di layar, semua project mengalir menyambung di belakangnya, tanpa celah */
+/* satu roll menyambung: cekungan hanya di tengah sisi kiri kanan, atas bawah lurus biasa,
+   gambar utuh tanpa crop, lebar gambar ikut lebar roll dan tingginya ikut rasio aslinya */
 .roll-sec{background:#000;padding:0}
 .roll{position:relative;width:min(1240px,100vw);margin:0 auto;background:#000}
 .lens-wrap{position:absolute;inset:0;z-index:6;pointer-events:none}
 .lens{position:sticky;top:0;height:100svh}
-.lens svg{position:absolute;left:0;right:0;top:54px;width:100%;height:calc(100% - 54px);display:block}
-
-#panels{display:contents}
-.panel{position:relative;width:100%;margin:0;height:84svh;border:0;border-radius:0;overflow:visible;background:#000;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:block}
-.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9;filter:grayscale(.2) contrast(1.05)}
-.panel::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(#000 0,rgba(0,0,0,.62) 20%,transparent 40%,transparent 44%,rgba(0,0,0,.78) 80%,#000 96%)}
-.panel .in{position:absolute;left:11%;right:11%;bottom:10.5svh;z-index:3}
+.lens svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panels{display:block}
+.panel{position:relative;width:100%;margin:0;border:0;border-radius:0;background:#000;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:block}
+.panel>img{position:relative;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;filter:grayscale(.2) contrast(1.05)}
+.panel::after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;z-index:2;background:linear-gradient(transparent 52%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.88));pointer-events:none}
+.panel .in{position:absolute;left:11%;right:11%;bottom:5%;z-index:3}
 .panel .num,.panel .tap{display:none}
 .panel h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:min(clamp(54px,9.5vw,142px),calc(74vw/(var(--tlen,8)*.54)));line-height:.88;max-width:94%;text-shadow:0 2px 34px rgba(0,0,0,.65)}
 .panel p{max-width:560px;font-size:16.5px;line-height:1.55;color:#fff;margin-top:12px;text-shadow:0 1px 18px rgba(0,0,0,.8)}
 .panel .tags{margin-top:10px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#EDE9DF;text-shadow:0 1px 14px rgba(0,0,0,.9)}
-@media(max-width:760px){.panel{height:86svh}.panel .in{left:12%;right:12%;bottom:11svh}.panel h3{font-size:min(14.5vw,calc(74vw/(var(--tlen,8)*.54)))}.panel p{font-size:15px;max-width:100%}}
+@media(max-width:760px){.panel::after{display:none}.panel .in{position:relative;left:auto;right:auto;bottom:auto;padding:16px 12% 30px;background:#000}.panel h3{font-size:min(13vw,calc(74vw/(var(--tlen,8)*.54)))}.panel p{font-size:15px;max-width:100%}}
 /* 7 statement terang, teks besar rata kiri, paragraf kecil kiri */
 .statement{padding:150px 28px 130px;position:relative;overflow:hidden}
 .statement h2{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(34px,5.6vw,84px);line-height:1.08;max-width:1050px}
@@ -173,9 +173,9 @@ dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
         <stop offset="0%" stop-color="#000" stop-opacity=".30"/><stop offset="46%" stop-color="#000" stop-opacity=".14"/>
         <stop offset="74%" stop-color="#000" stop-opacity="0"/><stop offset="96%" stop-color="#fff" stop-opacity=".16"/>
         <stop offset="100%" stop-color="#fff" stop-opacity=".30"/></radialGradient></defs>
-      <path fill="#000" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z"/>
-      <path fill="url(#lensShade)" d="M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z"/>
-      <path fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" vector-effect="non-scaling-stroke" d="M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z"/>
+      <path fill="#000" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0H100Q91 50 100 100H0Q9 50 0 0Z"/>
+      <path fill="url(#lensShade)" d="M0 0H100Q91 50 100 100H0Q9 50 0 0Z"/>
+      <path fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" vector-effect="non-scaling-stroke" d="M0 0H100Q91 50 100 100H0Q9 50 0 0Z"/>
     </svg>
   </div></div>
   <div id="panels"></div>
@@ -294,9 +294,9 @@ function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
 const lensPaths=document.querySelectorAll('.lens path');
 function lensFit(){const d=innerWidth<=760
-?'M0 0H100V100H0Z M0 0Q50 4.5 100 0Q94.5 50 100 100Q50 95.5 0 100Q5.5 50 0 0Z'
-:'M0 0H100V100H0Z M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z';
-const inner=d.slice(d.indexOf('M0 0Q'));
+?'M0 0H100V100H0Z M0 0H100Q94.5 50 100 100H0Q5.5 50 0 0Z'
+:'M0 0H100V100H0Z M0 0H100Q91 50 100 100H0Q9 50 0 0Z';
+const inner=d.slice(d.indexOf('M0 0H100Q'));
 lensPaths[0].setAttribute('d',d);lensPaths[1].setAttribute('d',inner);lensPaths[2].setAttribute('d',inner)}
 addEventListener('resize',lensFit);lensFit();
 </script>
