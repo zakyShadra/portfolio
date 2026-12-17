@@ -9,256 +9,276 @@
 @font-face{font-family:Anton;src:url(fonts/anton.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm400.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm700.ttf) format("truetype");font-weight:700;font-display:swap}
-</style>
-<style>
 *{box-sizing:border-box;margin:0}
-:root{--paper:#ECE9E2;--ink:#0A0A0A;--muted:#6E6A61;--line:#CFC9BC}
+:root{--paper:#ECE9E2;--ink:#0A0A0A;--muted:#6E6A61;--line:#CFC9BC;--red:#E8321E}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
-a{color:inherit}
-img{display:block;max-width:100%}
-.display{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.85;letter-spacing:.005em;font-weight:400}
-/* preloader mata, kayak pembuka reel */
-#loader{position:fixed;inset:0;background:#000;z-index:50;display:grid;place-items:center;transition:transform .8s cubic-bezier(.76,0,.24,1)}
+a{color:inherit}img{display:block;max-width:100%}
+.display{font-family:Anton,sans-serif;text-transform:uppercase;line-height:.85;font-weight:400}
+/* 1 loader mata hitam, berkedip, pupil ikut kursor, lalu naik */
+#loader{position:fixed;inset:0;background:#000;z-index:60;display:grid;place-items:center;transition:transform .85s cubic-bezier(.76,0,.24,1)}
 #loader.done{transform:translateY(-101%)}
 .eyes{display:flex;gap:9vw}
-.eye{width:110px;height:56px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden}
-.pupil{width:26px;height:26px;background:#000;border-radius:50%;transition:transform .12s ease-out}
-#loader p{position:absolute;bottom:36px;color:#888;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;mix-blend-mode:difference;color:#fff;font-size:14px}
-nav b{font-weight:700}
-nav .links{display:flex;gap:26px}
-nav a{text-decoration:none}
-@media(max-width:640px){nav .place{display:none}.eye{width:76px;height:40px}}
-/* hero */
-.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-top:90px}
-.hero .meta{position:absolute;top:110px;left:28px;max-width:250px;font-size:15px;line-height:1.55}
-.hero .meta b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
-.hero .scrollhint{position:absolute;top:38%;left:16%;font-family:Anton;text-transform:uppercase;font-size:13px;line-height:1.25;max-width:90px}
-.hero .photo{position:absolute;left:50%;top:15%;width:min(320px,58vw);transform:translateX(-50%) rotate(-2deg);box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.eye{width:118px;height:58px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden;animation:blink 3.4s infinite}
+.pupil{width:27px;height:27px;background:#000;border-radius:50%;transition:transform .12s ease-out}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;padding:16px 26px;mix-blend-mode:difference;color:#fff;font-size:13px}
+nav .links{display:flex;gap:24px}nav a{text-decoration:none}
+@media(max-width:640px){nav .place{display:none}.eye{width:78px;height:40px}}
+/* 2 hero terang, foto kecil di tengah, teks mungil di kiri foto, nama raksasa kepotong bawah, membesar saat scroll */
+.hero{min-height:135svh;position:relative;overflow:clip}
+.hero-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .photo{position:absolute;left:50%;top:17%;width:min(300px,54vw);transform:translateX(-50%) rotate(-1.5deg) translateY(var(--hero-photo-y,0px)) scale(var(--hero-photo-s,1));box-shadow:0 22px 55px rgba(0,0,0,.2)}
 .hero .photo img{aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.08);width:100%}
-.hero .photo figcaption{background:#fff;padding:10px 12px;font-size:12.5px;display:flex;justify-content:space-between}
-.hero h1{font-size:clamp(150px,34vw,520px);text-align:center;transform:translateY(.16em);white-space:nowrap}
-@media(max-width:640px){.hero .scrollhint{display:none}.hero .meta{top:78px;left:20px;right:20px;max-width:none;font-size:14px}.hero .photo{top:37%;width:64vw}.hero .photo figcaption{font-size:11px}.hero h1{font-size:42vw}}
-/* section hitam */
-.dark{background:var(--ink);color:var(--paper);padding:110px 28px 0;overflow:hidden}
-.dark .row{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
-.dark h2{font-size:clamp(80px,15vw,220px)}
-.dark .tag{font-family:Anton;text-transform:uppercase;font-size:clamp(26px,4vw,52px);line-height:1;text-align:right}
-.dark .lead{max-width:560px;font-size:19px;line-height:1.65;margin:56px 0 70px;color:#D8D3C8}
-.strip{display:flex;gap:14px;width:max-content;animation:slide 36s linear infinite;padding-bottom:34px}
-.strip img{width:340px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.hero .photo figcaption{background:#fff;padding:9px 11px;font-size:12px;display:flex;justify-content:space-between}
+.hero .tiny{position:absolute;top:34%;left:calc(50% - min(300px,54vw)/2 - 118px);width:104px;font-family:Anton;text-transform:uppercase;font-size:11px;line-height:1.35;text-align:right}
+.hero h1{font-size:clamp(170px,36vw,560px);text-align:center;white-space:nowrap;transform:translateY(calc(.17em + var(--hero-name-y,0px))) scale(var(--hero-name-s,1));transform-origin:50% 100%}
+@media(max-width:640px){.hero .tiny{display:none}.hero .photo{top:24%;width:62vw}.hero h1{font-size:44vw}}
+/* 3 Crafting, gelap, kata besar kiri, gambar kanan */
+.craft{background:#050505;color:#fff;min-height:100svh;display:flex;align-items:center;padding:90px 28px;overflow:hidden;position:relative}
+.craft h2{font-size:clamp(64px,11vw,170px);position:relative;z-index:2}
+.craft h2 span{display:block;color:transparent;-webkit-text-stroke:2px #fff}
+.craft img{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:min(560px,58vw);aspect-ratio:16/10;object-fit:cover;filter:grayscale(.5) contrast(1.1);opacity:.92}
+.craft p{position:absolute;left:28px;bottom:42px;max-width:340px;color:#CFC9BC;line-height:1.6}
+@media(max-width:760px){.craft img{width:92vw;right:-18vw;opacity:.55}.craft p{right:20px}}
+/* 4 nama merah menyala di hitam */
+.redname{background:#000;color:#fff;min-height:82svh;display:grid;place-items:center;overflow:hidden}
+.redname h2{font-size:clamp(110px,24vw,380px);letter-spacing:.02em}
+.redname h2 b{color:var(--red);font-weight:400;text-shadow:0 0 34px rgba(232,50,30,.85),0 0 90px rgba(232,50,30,.5)}
+/* 5 section hitam, nama kiri atas, tagline kanan, strip gambar bawah */
+.dark{background:var(--ink);color:var(--paper);padding:100px 28px 0;overflow:hidden}
+.dark .row{display:flex;justify-content:space-between;align-items:flex-start;gap:36px;flex-wrap:wrap}
+.dark h2{font-size:clamp(84px,15vw,220px)}
+.dark .tag{font-family:Anton;text-transform:uppercase;font-size:clamp(25px,4vw,50px);line-height:1;text-align:right}
+.dark .lead{max-width:560px;font-size:18px;line-height:1.65;margin:52px 0 64px;color:#D8D3C8}
+.strip{display:flex;gap:14px;width:max-content;animation:slide 36s linear infinite;padding-bottom:32px}
+.strip img{width:330px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 @keyframes slide{to{transform:translateX(-50%)}}
-/* about */
-.about{position:relative;background:#111;color:#fff;overflow:hidden;padding:150px 28px 0;text-align:center}
-.about .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;filter:grayscale(1)}
-.about .inner{position:relative}
-.about h2{font-size:clamp(70px,14vw,200px)}
-.about p{max-width:640px;margin:34px auto 90px;font-size:18px;line-height:1.7;color:#E6E1D6}
-.marquee{position:relative;border-top:1px solid #333;padding:18px 0;overflow:hidden;white-space:nowrap}
-.marquee div{display:inline-block;animation:slide 22s linear infinite;font-family:Anton;text-transform:uppercase;font-size:clamp(34px,6vw,72px)}
-.marquee span{margin-right:48px}
-.marquee i{font-style:normal;color:#777}
-/* work, feel scroll reel: CEKUNG ke dalam, tengah kartu menjauh, tepi kiri-kanan dan atas-bawah mendekat */
-.work{padding:90px 28px 110px;position:relative;overflow:clip}
-.work-head{position:sticky;top:54px;z-index:0;pointer-events:none;margin-bottom:-.42em}
-.work h2{font-size:clamp(110px,21vw,310px);opacity:var(--work-o,1);transform:translateX(var(--work-x,0px));will-change:transform,opacity}
-.work .sub{max-width:520px;color:var(--muted);font-size:17px;line-height:1.6;margin:18px 0 0;position:relative;z-index:3}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:54px 30px;position:relative;z-index:1;padding-top:34px;perspective:900px;perspective-origin:50% 50%}
-.grid .card:nth-child(even){margin-top:110px}
-@media(max-width:760px){.grid{grid-template-columns:1fr;gap:34px;padding-top:18px}.grid .card:nth-child(even){margin-top:0;margin-left:22px}.grid .card:nth-child(odd){margin-right:22px}.work{padding:80px 18px 90px}.work-head{top:48px}.work h2{font-size:34vw}.work .sub{font-size:16px;max-width:88%}}
-.card{position:relative;text-decoration:none;display:block;width:100%;text-align:left;background:#F2EFE7;color:var(--ink);border:1.5px solid var(--ink);padding:16px 32px 20px;cursor:pointer;font:inherit;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,calc(100% - var(--pinch,12px)*.45) 18%,calc(100% - var(--pinch,12px)) 50%,calc(100% - var(--pinch,12px)*.45) 82%,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),calc(var(--pinch,12px)*.45) 82%,var(--pinch,12px) 50%,calc(var(--pinch,12px)*.45) 18%,0 16px);transform:translateY(var(--card-y,44px)) translateZ(var(--card-z,0px)) rotateX(var(--card-rx,0deg)) scale(var(--card-s,1),var(--card-sy,1));transform-origin:50% 50%;filter:brightness(var(--card-b,1)) drop-shadow(5px 5px 0 rgba(10,10,10,.14));opacity:var(--card-o,0);will-change:transform,opacity,filter}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(115% 92% at 50% 50%,rgba(10,10,10,var(--card-center,.16)) 0%,rgba(10,10,10,calc(var(--card-center,.16)*.45)) 46%,transparent 72%,rgba(255,255,255,.22) 100%),linear-gradient(90deg,rgba(10,10,10,.45),rgba(255,255,255,.28) 2.5%,transparent 14%,transparent 86%,rgba(255,255,255,.28) 97.5%,rgba(10,10,10,.45))}
-.card:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-.card .head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:12px}
-.card h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:32px;line-height:1}
-.card .num{font-family:Anton;font-size:18px;color:var(--muted)}
-.card .shot{position:relative;overflow:hidden;border-radius:10px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,calc(100% - 7px) 50%,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),7px 50%,0 10px);background:#ddd;border:1px solid var(--line)}
-.card .shot::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 95% at 50% 50%,rgba(10,10,10,.30) 0%,rgba(10,10,10,.10) 48%,transparent 74%,rgba(255,255,255,.16) 100%)}
-.card img{aspect-ratio:16/9;object-fit:cover;width:100%;transform:translateY(var(--img-y,0px)) scale(1.14);will-change:transform}
-.card:hover img{transform:translateY(var(--img-y,0px)) scale(1.18)}
-.card p{color:#3d3a34;line-height:1.6;margin-top:14px}
-.card .tags{margin-top:12px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.card .tap{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-@media(max-width:760px){.card{border-width:2px;padding:14px 30px 18px}.card h3{font-size:30px}}
-dialog#projectModal{border:2px solid var(--ink);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);width:min(920px,94vw);max-height:92svh;overflow:auto;box-shadow:10px 10px 0 rgba(10,10,10,.25)}
-dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
-.modal-in{padding:20px}
-.modal-in img{width:100%;max-height:62svh;object-fit:contain;background:#DDD8CC;border-radius:8px;border:1px solid var(--line)}
-.modal-in h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1;margin:20px 0 10px}
-.modal-in p{font-size:18px;line-height:1.65;color:#3d3a34;max-width:680px}
-.modal-in .tags{margin:14px 0 22px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.modal-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:640px){.modal-in{padding:14px}.modal-in p{font-size:16px}}
-/* services */
-.services{padding:110px 28px;border-top:1px solid var(--line);position:relative;overflow:hidden}
-.services h2{font-size:clamp(80px,17vw,250px);opacity:.92}
-.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:-8px;position:relative}
+/* 6 panel cekung, explore, project, about, persis panel melengkung di reel */
+.panels{background:#000;padding:70px 0 90px;perspective:1100px;perspective-origin:50% 50%}
+.panel{position:relative;width:min(1240px,94vw);margin:0 auto 9vh;min-height:78svh;border:2px solid #222;border-radius:18px;overflow:hidden;background:#111;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:block;transform:rotateX(var(--rx,0deg)) scale(var(--ps,1),var(--psy,1));filter:brightness(var(--pb,1));will-change:transform,filter;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,calc(100% - var(--pinch,14px)*.45) 20%,calc(100% - var(--pinch,14px)) 50%,calc(100% - var(--pinch,14px)*.45) 80%,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),calc(var(--pinch,14px)*.45) 80%,var(--pinch,14px) 50%,calc(var(--pinch,14px)*.45) 20%,0 18px)}
+.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(118% 94% at 50% 50%,rgba(0,0,0,var(--center,.28)) 0%,rgba(0,0,0,calc(var(--center,.28)*.45)) 48%,transparent 74%,rgba(255,255,255,.14) 100%),linear-gradient(90deg,rgba(0,0,0,.55),rgba(255,255,255,.22) 2.5%,transparent 15%,transparent 85%,rgba(255,255,255,.22) 97.5%,rgba(0,0,0,.55))}
+.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;filter:grayscale(.35) contrast(1.05)}
+.panel .in{position:relative;z-index:2;min-height:78svh;display:flex;flex-direction:column;justify-content:flex-end;padding:34px;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 30%,transparent 48%,rgba(0,0,0,.78) 88%)}
+.panel.light .in,.panel.aboutp .in{background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 35%,rgba(0,0,0,.55) 92%)}
+.panel.light .in{background:none}
+.panel .num{position:absolute;top:26px;left:34px;font-family:Anton;font-size:18px;letter-spacing:.1em}
+.panel .tap{position:absolute;top:26px;right:34px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.panel h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.9;max-width:90%}
+.panel p{max-width:560px;font-size:17px;line-height:1.6;color:#EDE9DF;margin-top:16px}
+.panel .tags{margin-top:14px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#CFC9BC}
+.panel.light{background:var(--paper);color:var(--ink);cursor:default;text-align:center}
+.panel.light .in{align-items:center;justify-content:center}
+.panel.light h3{font-size:clamp(58px,11vw,165px)}
+.panel.light .sil{width:min(210px,42vw);aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.2);margin-top:26px}
+.panel.aboutp{text-align:center;cursor:default}
+.panel.aboutp .in{align-items:center;justify-content:center}
+.panel.aboutp h3{font-size:clamp(64px,12vw,180px)}
+.panel.aboutp p{margin-left:auto;margin-right:auto}
+.marquee{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.28);padding:16px 0;overflow:hidden;white-space:nowrap;width:100%}
+.marquee div{display:inline-block;animation:slide 20s linear infinite;font-family:Anton;text-transform:uppercase;font-size:clamp(32px,5.5vw,66px)}
+.marquee span{margin-right:44px}.marquee i{font-style:normal;color:#888}
+@media(max-width:760px){.panel{min-height:72svh;width:94vw}.panel .in{min-height:72svh;padding:24px 30px}.panel h3{font-size:15vw}.panel p{font-size:15.5px}}
+/* 7 statement terang, teks besar rata kiri, paragraf kecil kiri */
+.statement{padding:150px 28px 130px;position:relative;overflow:hidden}
+.statement h2{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(34px,5.6vw,84px);line-height:1.08;max-width:1050px}
+.statement h2 .r{color:var(--red)}
+.statement .small{max-width:380px;color:#3d3a34;line-height:1.65;margin-top:56px}
+.statement .right{position:absolute;right:28px;bottom:110px;text-align:right;font-family:Anton;text-transform:uppercase;font-size:clamp(20px,3vw,38px);line-height:1.15;color:#8a8578}
+@media(max-width:760px){.statement .right{position:static;text-align:left;margin-top:44px}}
+/* 8 services, judul raksasa sticky menimpa kolom */
+.services{padding:90px 28px 120px;border-top:1px solid var(--line);position:relative;overflow:clip}
+.services h2{font-size:clamp(86px,17.5vw,260px);position:sticky;top:64px;z-index:2;pointer-events:none;mix-blend-mode:multiply;opacity:.94;transform:translateX(var(--svc-x,0px))}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);margin-top:-30px;position:relative;z-index:1}
 @media(max-width:900px){.cols{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.cols{grid-template-columns:1fr}}
-.col{border-left:1px solid var(--line);padding:28px 22px 10px}
+@media(max-width:560px){.cols{grid-template-columns:1fr}.services{padding:70px 18px 90px}}
+.col{border-left:1px solid var(--line);padding:110px 22px 8px}
 .col h3{font-size:19px;margin-bottom:14px}
 .col p{color:#3d3a34;line-height:1.65;font-size:15px}
 .col img{margin-top:26px;aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:8px;filter:grayscale(.4)}
-/* closing */
-.cook{padding:140px 28px 60px;text-align:center;overflow:hidden}
-.cook .line{display:flex;align-items:center;justify-content:center;gap:3vw}
-.cook .word{font-family:Anton;text-transform:uppercase;font-size:clamp(44px,9vw,130px)}
-.cook img{width:min(420px,44vw);aspect-ratio:16/10;object-fit:cover;filter:grayscale(1)}
-.cook p{margin:44px auto 30px;max-width:560px;font-size:18px;line-height:1.65;color:#3d3a34}
+/* 9 lets cook, foto membesar penuh saat scroll, get in touch di tengah */
+.cook{min-height:170svh;position:relative}
+.cook-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:70px 20px 40px}
+.cook .line{display:flex;align-items:center;justify-content:center;gap:3vw;width:100%}
+.cook .word{font-family:Anton;text-transform:uppercase;font-size:clamp(42px,8.5vw,125px);opacity:var(--cook-word,1)}
+.cook .frame{position:relative;width:calc(min(430px,46vw) + var(--cook-grow,0px));max-width:96vw}
+.cook .frame img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1)}
+.cook .touch{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:Anton;text-transform:uppercase;font-size:clamp(22px,4vw,48px);letter-spacing:.06em;opacity:var(--cook-touch,0);text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.cook p{margin:38px auto 24px;max-width:560px;text-align:center;font-size:17px;line-height:1.65;color:#3d3a34}
 .btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:15px 26px;border-radius:8px;font-weight:700;margin:0 6px 10px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
-footer{background:var(--ink);color:var(--paper);padding:70px 28px 0;overflow:hidden}
-footer .links{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:60px}
-footer a{text-decoration:none;border-bottom:1px solid #555;padding-bottom:3px}
-footer .giant{font-size:clamp(120px,30vw,460px);text-align:center;transform:translateY(.18em);white-space:nowrap}
+/* 10 footer terang, kolom link, nama raksasa kepotong bawah */
+footer{background:var(--paper);color:var(--ink);padding:80px 28px 0;overflow:hidden;border-top:1px solid var(--line)}
+footer .cols2{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-bottom:70px;font-size:15px}
+@media(max-width:760px){footer .cols2{grid-template-columns:1fr 1fr}}
+footer h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+footer a{display:block;text-decoration:none;margin-bottom:10px}
+footer .giant{font-size:clamp(130px,31vw,470px);text-align:center;transform:translateY(.18em);white-space:nowrap}
+dialog#projectModal{border:2px solid var(--ink);border-radius:12px;padding:0;background:var(--paper);color:var(--ink);width:min(920px,94vw);max-height:92svh;overflow:auto;box-shadow:10px 10px 0 rgba(10,10,10,.25)}
+dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
+.modal-in{padding:20px}.modal-in img{width:100%;max-height:62svh;object-fit:contain;background:#DDD8CC;border-radius:8px;border:1px solid var(--line)}
+.modal-in h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1;margin:20px 0 10px}
+.modal-in p{font-size:18px;line-height:1.65;color:#3d3a34;max-width:680px}
+.modal-in .tags{margin:14px 0 22px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.modal-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font-size:24px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.card{opacity:1;transform:none;clip-path:none}.card img{transform:none}.work-head{position:relative}#loader{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.panel{transform:none;clip-path:none}#loader{display:none}}
 </style>
 </head>
 <body>
-<div id="loader" aria-hidden="true"><div class="eyes"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div><p>Zaky Shadra, portfolio</p></div>
+<div id="loader" aria-hidden="true"><div class="eyes"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div></div>
 <nav><b>zaky.shadra</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div><span class="place">Bandung Barat, Indonesia</span></nav>
 
-<header class="hero">
-  <div class="meta"><b>Software engineer</b>I build web apps and handy tools that real people use every day, from a stock and attendance app for a soap company to games you can play with friends right in the browser.</div>
-  <div class="scrollhint">Scroll to explore the projects</div>
+<header class="hero"><div class="hero-sticky">
+  <div class="tiny">Scroll to explore the projects</div>
   <figure class="photo"><img src="assets/zaky-jas-putih.webp" alt="Portrait of Zaky Shadra Ibnu Hibban in a white suit"><figcaption><span>Zaky Shadra Ibnu Hibban</span><span>19, Polban</span></figcaption></figure>
   <h1 class="display">Zaky</h1>
-</header>
+</div></header>
+
+<section class="craft">
+  <h2 class="display reveal">Crafting<span>real products</span></h2>
+  <img src="assets/caturwangsa.webp" alt="Sabun Palem app">
+  <p>Software engineer, IT intern at PT Catur Wangsa Indah. I build web apps and handy tools that real people use every day.</p>
+</section>
+
+<section class="redname"><h2 class="display reveal">ZA<b>K</b>Y</h2></section>
 
 <section class="dark">
-  <div class="row reveal"><h2 class="display">Zaky</h2><div class="tag">Beyond boring<br>Built to be used</div></div>
-  <p class="lead reveal">Currently an IT intern at PT Catur Wangsa Indah, the Sabun Palem soap company. The staff use my stock and attendance app every day, and the rest of this page is work that is already live, already played, or already in someone's hands.</p>
+  <div class="row reveal"><h2 class="display">Zaky</h2><div class="tag">Beyond design<br>Built to matter</div></div>
+  <p class="lead reveal">The staff at the Sabun Palem soap company use my stock and attendance app every day. Everything below is already live, already played, or already in someone's hands.</p>
   <div class="strip" id="strip"></div>
 </section>
 
-<section class="about" id="about">
-  <img class="bg" src="assets/agentemployee.webp" alt="">
-  <div class="inner reveal"><h2 class="display">About me</h2>
-  <p>I am a student of D3 Informatics Engineering at Politeknik Negeri Bandung, now in my third semester. I build software and release it for real people to use, then keep improving it from what they actually do with it.</p></div>
-  <div class="marquee"><div id="stack"></div></div>
+<main class="panels" id="work">
+  <section class="panel light" data-panel>
+    <div class="in"><h3>Explore my<br>portfolio</h3>
+    <img class="sil" src="assets/zaky-jas-putih.webp" alt="Zaky Shadra portrait">
+    <p style="color:#3d3a34">Eight real projects. Keep scrolling, tap any panel to see it bigger.</p></div>
+    <div class="marquee" style="border-color:var(--line)"><div data-stack></div></div>
+  </section>
+  <div id="panels"></div>
+</main>
+
+<section class="statement">
+  <h2 class="reveal">I build and ship <span class="r">digital products</span> from web experiences to bots and games, turning complex ideas <span class="r">into scalable software</span></h2>
+  <p class="small reveal">Student of D3 Informatics Engineering at Politeknik Negeri Bandung, third semester. I release software for real people, then keep improving it from what they actually do with it.</p>
+  <div class="right">Into scalable<br>software</div>
 </section>
 
-<section class="work" id="work">
-  <div class="work-head"><h2 class="display">Work</h2></div>
-  <p class="sub">Eight real projects. Keep scrolling, tap any project to see it bigger, with its story and live link.</p>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section class="services">
-  <h2 class="display reveal">Services</h2>
+<section class="services" id="services">
+  <h2 class="display">Services</h2>
   <div class="cols">
-    <div class="col reveal"><h3>Web apps</h3><p>Stock, attendance, shop and ordering systems that staff open every morning. Built on Cloudflare so they stay fast and cheap to run.</p><img src="assets/caturwangsa.webp" alt="Sabun Palem app marketing page"></div>
+    <div class="col reveal"><h3>Web apps</h3><p>Stock, attendance, shop and ordering systems that staff open every morning. Built on Cloudflare so they stay fast and cheap to run.</p><img src="assets/caturwangsa.webp" alt="Sabun Palem app"></div>
     <div class="col reveal"><h3>Bots and automation</h3><p>Telegram bots that clean messy spreadsheets, track expenses from bank emails, and answer in the group chat.</p><img src="assets/bomscraper.webp" alt="BoMScraper Telegram chat"></div>
     <div class="col reveal"><h3>Games</h3><p>Multiplayer mini games in the browser, jigsaw, chess, sea battles, all in live rooms with friends.</p><img src="assets/minigame.webp" alt="miniGame jigsaw setup"></div>
     <div class="col reveal"><h3>Tools</h3><p>Video clippers, design system generators, and a hologram workbench you control with your hand.</p><img src="assets/clipforge.webp" alt="ClipForge editor"></div>
   </div>
 </section>
 
-<section class="cook" id="contact">
-  <div class="line reveal"><span class="word">Let's</span><img src="assets/minigame.webp" alt="miniGame room with friends"><span class="word">Build</span></div>
+<section class="cook" id="contact"><div class="cook-sticky">
+  <div class="line"><span class="word">Let's</span>
+    <div class="frame"><img src="assets/minigame.webp" alt="miniGame room with friends"><div class="touch">Get in touch</div></div>
+  <span class="word">Cook</span></div>
   <p>Open to new projects and collaboration. The fastest way to reach me is WhatsApp or email, or find the code on GitHub.</p>
-  <a class="btn" href="https://wa.me/6285659336849">WhatsApp</a>
-  <a class="btn ghost" href="mailto:zakyshadra@gmail.com">zakyshadra@gmail.com</a>
-</section>
+  <div><a class="btn" href="https://wa.me/6285659336849">WhatsApp</a><a class="btn ghost" href="mailto:zakyshadra@gmail.com">zakyshadra@gmail.com</a></div>
+</div></section>
 
 <footer>
-  <div class="links"><a href="https://github.com/zakyShadra">GitHub</a><a href="https://www.linkedin.com/in/zakyshadra">LinkedIn</a><a href="https://wa.me/6285659336849">WhatsApp</a><a href="mailto:zakyshadra@gmail.com">Email</a></div>
+  <div class="cols2">
+    <div><h4>Zaky Shadra</h4><p>Software engineer<br>Bandung Barat, Indonesia</p></div>
+    <div><h4>Menu</h4><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    <div><h4>Socials</h4><a href="https://github.com/zakyShadra">GitHub</a><a href="https://www.linkedin.com/in/zakyshadra">LinkedIn</a></div>
+    <div><h4>Contact</h4><a href="https://wa.me/6285659336849">WhatsApp</a><a href="mailto:zakyshadra@gmail.com">Email</a></div>
+  </div>
   <div class="giant display">Zaky</div>
 </footer>
 
 <dialog id="projectModal" aria-labelledby="modalTitle"><div class="modal-in">
 <button class="modal-close" id="modalClose" aria-label="Close project detail">×</button>
-<img id="modalImg" src="" alt="">
-<h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="tags" id="modalTags"></div>
+<img id="modalImg" src="" alt=""><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="tags" id="modalTags"></div>
 <a class="btn" id="modalLink" href="#" target="_blank" rel="noopener">Open live project</a>
 </div></dialog>
 
 <script>
 const projects=[
 ["miniGame","A place to play mini games with friends right in the browser. Four games, live rooms, real players.","Vue 3, TypeScript, Cloudflare","assets/minigame.webp","https://minigames-bxb.pages.dev/"],
-["Caturwangsa App","Stock and attendance for PT Catur Wangsa Indah. Staff clock in with GPS and a selfie, the boss gets a daily report.","React, TypeScript, Cloudflare","assets/caturwangsa.webp","https://sabunpalem71.ices.my.id/"],
+["Caturwangsa","Stock and attendance for PT Catur Wangsa Indah. Staff clock in with GPS and a selfie, the boss gets a daily report.","React, TypeScript, Cloudflare","assets/caturwangsa.webp","https://sabunpalem71.ices.my.id/"],
 ["ClipForge","A video clipper that turns long videos into short vertical clips, ready to post.","TypeScript, Cloudflare, ffmpeg","assets/clipforge.webp","https://clipforge-2yi.pages.dev/"],
 ["BoMScraper","A Telegram bot that turns messy Nokia BoM Excel files into clean and tidy data for a real client.","Telegram Bot API, Cloudflare","assets/bomscraper.webp",null],
 ["KoperasiMBG","A shop and stock app for a real cooperative, 16 products and six kinds of accounts.","React, TypeScript, Cloudflare","assets/koperasi.webp","https://koperasimbg.ices.my.id/"],
 ["agentEmployee","My own crew of Telegram bots. The expense bot reads bank email notifications and logs every transaction on its own.","Telegram Bot API, Cloudflare","assets/agentemployee.webp",null],
 ["design-md-studio","A VS Code extension that turns color and style choices into a complete design guide, 97 references bundled.","TypeScript, VS Code API","assets/design-studio.webp",null],
 ["Holo Komponen","A hologram workbench. Build circuits from 3D parts and turn them around with your fingertip.","Python, MediaPipe, OpenCV","assets/holo.webp",null]];
-document.getElementById('grid').innerHTML=projects.map((p,i)=>`
-<button type="button" class="card" data-project="${i}" aria-haspopup="dialog" aria-label="Open ${p[0]} detail">
-<div class="head"><h3>${p[0]}</h3><span class="num">0${i+1}</span></div>
-<div class="shot"><img src="${p[3]}" alt="${p[0]} screenshot" loading="lazy"></div>
-<p>${p[1]}</p><div class="tags">${p[2]}${p[4]?' · Live':''}</div>
-<div class="tap">Tap to enlarge +</div></button>`).join('');
+const aboutPanel=`<section class="panel aboutp" id="about" data-panel>
+<img src="assets/agentemployee.webp" alt="">
+<div class="in"><h3>About<br>me</h3>
+<p>I am Zaky Shadra Ibnu Hibban, 19, a D3 Informatics Engineering student at Politeknik Negeri Bandung. I build software and release it for real people to use.</p></div>
+<div class="marquee"><div data-stack></div></div></section>`;
+document.getElementById('panels').innerHTML=projects.map((p,i)=>`
+<button type="button" class="panel" data-panel data-project="${i}" aria-haspopup="dialog" aria-label="Open ${p[0]} detail">
+<img src="${p[3]}" alt="${p[0]} screenshot" loading="lazy">
+<div class="in"><span class="num">0${i+1} / 08</span><span class="tap">Tap to enlarge +</span>
+<h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2]}${p[4]?' · Live':''}</div></div>
+</button>${i===0?aboutPanel:''}`).join('');
 const modal=document.getElementById('projectModal');
 document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',()=>{
  const p=projects[+card.dataset.project];
- document.getElementById('modalImg').src=p[3];
- document.getElementById('modalImg').alt=p[0]+' screenshot';
+ document.getElementById('modalImg').src=p[3];document.getElementById('modalImg').alt=p[0]+' screenshot';
  document.getElementById('modalTitle').textContent=p[0];
  document.getElementById('modalDesc').textContent=p[1];
  document.getElementById('modalTags').textContent=p[2]+(p[4]?' · Live':'');
- const link=document.getElementById('modalLink');
- link.style.display=p[4]?'inline-block':'none';
- if(p[4])link.href=p[4];
+ const link=document.getElementById('modalLink');link.style.display=p[4]?'inline-block':'none';if(p[4])link.href=p[4];
  modal.showModal();
 }));
 document.getElementById('modalClose').addEventListener('click',()=>modal.close());
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
-const strip=document.getElementById('strip');
-strip.innerHTML=[...projects,...projects].map(p=>`<img src="${p[3]}" alt="">`).join('');
-const stack=["TypeScript","Python","Flutter","Cloudflare","Vue","React","Dart","Telegram Bots"];
-document.getElementById('stack').innerHTML=[...stack,...stack].map(s=>`<span>${s} <i>/</i></span>`).join('');
-/* mata ngikutin kursor, lalu loader naik */
+document.getElementById('strip').innerHTML=[...projects,...projects].map(p=>`<img src="${p[3]}" alt="">`).join('');
+const stack=["TypeScript","Python","Flutter","Cloudflare","Vue","React","Dart","Telegram Bots","MongoDB","Docker","Firebase","Node.js"];
+document.querySelectorAll('[data-stack]').forEach(el=>el.innerHTML=[...stack,...stack].map(s=>`<span>${s} <i>/</i></span>`).join(''));
 const pupils=document.querySelectorAll('.pupil');
-addEventListener('pointermove',e=>{
- const x=(e.clientX/innerWidth-.5)*44,y=(e.clientY/innerHeight-.5)*22;
- pupils.forEach(p=>p.style.transform=`translate(${x}px,${y}px)`);
-});
+addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*46,y=(e.clientY/innerHeight-.5)*22;pupils.forEach(p=>p.style.transform=`translate(${x}px,${y}px)`)});
 const loader=document.getElementById('loader');
 const hide=()=>loader.classList.add('done');
 loader.addEventListener('click',hide);
-if(location.hash)loader.style.display='none';else setTimeout(hide,1500);
+if(location.hash)loader.style.display='none';else setTimeout(hide,1700);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-/* scroll feel reel di Work: CEKUNG ke dalam, tengah menjauh dan lebih gelap, tepi mendekat dan lebih terang, bukan cembung */
-const work=document.getElementById('work'),cards=[...document.querySelectorAll('.card')];
+/* gerak scroll persis reel: hero membesar, panel cekung ke dalam, services geser, foto cook membesar penuh */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ticking=false,lastY=scrollY,velocity=0;
-function workScroll(){
- ticking=false;
- if(reduced)return;
- velocity+=((scrollY-lastY)-velocity)*.18;lastY=scrollY;
- const wr=work.getBoundingClientRect();
- const wp=Math.min(1,Math.max(0,-wr.top/Math.max(1,wr.height-innerHeight)));
- work.style.setProperty('--work-x',(-wp*90)+'px');
- work.style.setProperty('--work-o',(1-wp*.82).toFixed(3));
- cards.forEach(card=>{
-  const r=card.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,(innerHeight*.96-r.top)/(innerHeight*.7)));
-  const ease=1-Math.pow(1-p,3);
-  /* jarak pusat kartu dari tengah layar, -1 di atas sampai 1 di bawah */
-  const c=Math.max(-1.15,Math.min(1.15,(r.top+r.height/2-innerHeight/2)/(innerHeight*.62)));
+const hero=document.querySelector('.hero'),panels=[...document.querySelectorAll('[data-panel]')],
+services=document.getElementById('services'),cook=document.querySelector('.cook');
+let ticking=false;
+function clamp01(v){return Math.min(1,Math.max(0,v))}
+function frame(){
+ ticking=false;if(reduced)return;
+ const hp=clamp01(scrollY/(innerHeight*.9));
+ hero.style.setProperty('--hero-name-s',(1+hp*.55).toFixed(3));
+ hero.style.setProperty('--hero-name-y',(hp*-40).toFixed(1)+'px');
+ hero.style.setProperty('--hero-photo-y',(hp*-150).toFixed(1)+'px');
+ hero.style.setProperty('--hero-photo-s',(1-hp*.18).toFixed(3));
+ panels.forEach(panel=>{
+  const r=panel.getBoundingClientRect();
+  const c=Math.max(-1.15,Math.min(1.15,(r.top+r.height/2-innerHeight/2)/(innerHeight*.66)));
   const a=Math.abs(c);
-  card.style.setProperty('--card-o',ease.toFixed(3));
-  card.style.setProperty('--card-y',((1-ease)*40).toFixed(1)+'px');
-  card.style.setProperty('--card-rx',(c*34).toFixed(2)+'deg'); /* tanda dibalik dari versi cembung */
-  card.style.setProperty('--card-z',(-a*46).toFixed(1)+'px'); /* makin ke tepi layar, tengah kartu makin menjauh */
-  card.style.setProperty('--pinch',(12+a*15).toFixed(1)+'px'); /* sisi kiri-kanan masuk ke dalam, siluet cekung */
-  card.style.setProperty('--card-s',(1-a*.075).toFixed(4));
-  card.style.setProperty('--card-sy',(1-a*.13).toFixed(4));
-  card.style.setProperty('--card-b',(1-a*.10).toFixed(3));
-  card.style.setProperty('--card-center',(0.10+a*.20).toFixed(3)); /* tengah menjauh = lebih gelap, tepi mendekat = terang */
-  card.style.setProperty('--img-y',(c*18).toFixed(1)+'px');
+  panel.style.setProperty('--rx',(c*30).toFixed(2)+'deg');
+  panel.style.setProperty('--pinch',(14+a*26).toFixed(1)+'px');
+  panel.style.setProperty('--ps',(1-a*.06).toFixed(4));
+  panel.style.setProperty('--psy',(1-a*.11).toFixed(4));
+  panel.style.setProperty('--pb',(1-a*.14).toFixed(3));
+  panel.style.setProperty('--center',(0.14+a*.3).toFixed(3));
  });
- if(Math.abs(velocity)>.08)requestWork();
+ const sr=services.getBoundingClientRect();
+ const sp=clamp01(-sr.top/Math.max(1,sr.height-innerHeight));
+ services.style.setProperty('--svc-x',(-sp*140)+'px');
+ const cr=cook.getBoundingClientRect();
+ const cp=clamp01(-cr.top/Math.max(1,cr.height-innerHeight));
+ cook.style.setProperty('--cook-grow',(cp*Math.min(760,innerWidth*.52)).toFixed(1)+'px');
+ cook.style.setProperty('--cook-word',(1-clamp01(cp*1.6)).toFixed(3));
+ cook.style.setProperty('--cook-touch',clamp01((cp-.45)*2.4).toFixed(3));
 }
-function requestWork(){if(!ticking){ticking=true;requestAnimationFrame(workScroll)}}
-addEventListener('scroll',requestWork,{passive:true});
-addEventListener('resize',requestWork);
-requestWork();
+function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
 </script>
 </body>
 </html>
