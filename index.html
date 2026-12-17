@@ -54,31 +54,40 @@ nav .links{display:flex;gap:24px}nav a{text-decoration:none}
 .strip{display:flex;gap:14px;width:max-content;animation:slide 36s linear infinite;padding-bottom:32px}
 .strip img{width:330px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
 @keyframes slide{to{transform:translateX(-50%)}}
-/* 6 panel cekung, explore, project, about, persis panel melengkung di reel */
-.panels{background:#000;padding:70px 0 90px;perspective:1100px;perspective-origin:50% 50%}
-.panel{--p:6.5%;--dip:4.2%;position:relative;width:min(1240px,96vw);margin:0 auto 7vh;min-height:80svh;border:0;border-radius:0;overflow:hidden;background:#111;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:block;transform:scale(var(--ps,1),var(--psy,1));filter:brightness(var(--pb,1)) drop-shadow(0 0 2px rgba(255,255,255,.45));will-change:transform,filter;clip-path:polygon(0 0,10% calc(var(--dip)*.31),20% calc(var(--dip)*.59),30% calc(var(--dip)*.81),40% calc(var(--dip)*.95),50% var(--dip),60% calc(var(--dip)*.95),70% calc(var(--dip)*.81),80% calc(var(--dip)*.59),90% calc(var(--dip)*.31),100% 0,calc(100% - var(--p)*.31) 10%,calc(100% - var(--p)*.59) 20%,calc(100% - var(--p)*.81) 30%,calc(100% - var(--p)*.95) 40%,calc(100% - var(--p)) 50%,calc(100% - var(--p)*.95) 60%,calc(100% - var(--p)*.81) 70%,calc(100% - var(--p)*.59) 80%,calc(100% - var(--p)*.31) 90%,100% 100%,90% calc(100% - var(--dip)*.31),80% calc(100% - var(--dip)*.59),70% calc(100% - var(--dip)*.81),60% calc(100% - var(--dip)*.95),50% calc(100% - var(--dip)),40% calc(100% - var(--dip)*.95),30% calc(100% - var(--dip)*.81),20% calc(100% - var(--dip)*.59),10% calc(100% - var(--dip)*.31),0 100%,calc(var(--p)*.31) 90%,calc(var(--p)*.59) 80%,calc(var(--p)*.81) 70%,calc(var(--p)*.95) 60%,var(--p) 50%,calc(var(--p)*.95) 40%,calc(var(--p)*.81) 30%,calc(var(--p)*.59) 20%,calc(var(--p)*.31) 10%)}
-.panel::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(105% 88% at 50% 50%,rgba(0,0,0,var(--center,.3)) 0%,rgba(0,0,0,calc(var(--center,.3)*.5)) 46%,transparent 72%,rgba(255,255,255,.2) 96%,rgba(255,255,255,.34) 100%),linear-gradient(90deg,rgba(255,255,255,.3),transparent 7%,transparent 93%,rgba(255,255,255,.3)),linear-gradient(180deg,rgba(255,255,255,.22),transparent 6%,transparent 94%,rgba(255,255,255,.22))}
-.panel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62;filter:grayscale(.35) contrast(1.05)}
-.panel .in{position:relative;z-index:2;min-height:80svh;display:flex;flex-direction:column;justify-content:flex-end;padding:7svh 10% 8svh;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 30%,transparent 48%,rgba(0,0,0,.78) 88%)}
-.panel.light .in,.panel.aboutp .in{background:linear-gradient(180deg,rgba(0,0,0,.18),transparent 35%,rgba(0,0,0,.55) 92%)}
-.panel.light .in{background:none}
-.panel .num{position:absolute;top:7svh;left:10%;font-family:Anton;font-size:18px;letter-spacing:.1em}
-.panel .tap{position:absolute;top:7svh;right:10%;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.panel h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.9;max-width:90%}
-.panel p{max-width:560px;font-size:17px;line-height:1.6;color:#EDE9DF;margin-top:16px}
-.panel .tags{margin-top:14px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#CFC9BC}
-.panel.light{background:var(--paper);color:var(--ink);cursor:default;text-align:center}
-.panel.light .in{align-items:center;justify-content:center;min-height:calc(80svh - 140px)}
-.panel.light h3{font-size:clamp(58px,9vw,132px)}
-.panel.light .sil{width:min(175px,42vw);aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.2);margin-top:26px}
-.panel.aboutp{text-align:center;cursor:default}
-.panel.aboutp .in{align-items:center;justify-content:center;min-height:calc(80svh - 140px)}
-.panel.aboutp h3{font-size:clamp(64px,10vw,150px)}
-.panel.aboutp p{margin-left:auto;margin-right:auto}
-.marquee{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.28);padding:16px 0 5svh;overflow:hidden;white-space:nowrap;width:100%}
+/* 6 explore + about page biasa, project satu roll cekung menyambung */
+.explore{background:var(--paper);color:var(--ink);text-align:center;padding:110px 28px 90px}
+.explore h2{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(58px,9vw,132px);line-height:.9}
+.explore .sil{width:min(175px,42vw);aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.2);margin:30px auto 0}
+.explore p{max-width:520px;margin:24px auto 0;color:#3d3a34;line-height:1.65;font-size:17px}
+.explore .marquee{border-top:1px solid var(--line);margin-top:64px;padding:18px 0 0;color:var(--ink)}
+.explore .marquee i{color:#999}
+.about{background:#050505;color:#fff;text-align:center;padding:120px 28px 90px;position:relative;overflow:hidden}
+.about>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:grayscale(.4)}
+.about .in{position:relative;z-index:2}
+.about h2{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(64px,10vw,150px);line-height:.9}
+.about p{max-width:560px;margin:22px auto 0;font-size:17px;line-height:1.65;color:#EDE9DF}
+.about .marquee{border-top:1px solid rgba(255,255,255,.28);margin-top:70px;padding:18px 0 0}
+.marquee{position:relative;z-index:2;overflow:hidden;white-space:nowrap;width:100%}
 .marquee div{display:inline-block;animation:slide 20s linear infinite;font-family:Anton;text-transform:uppercase;font-size:clamp(32px,5.5vw,66px)}
 .marquee span{margin-right:44px}.marquee i{font-style:normal;color:#888}
-@media(max-width:760px){.panel{--p:9%;--dip:3.4%;min-height:76svh;width:97vw}.panel .in{min-height:76svh;padding:7svh 12% 8svh}.panel h3{font-size:15vw}.panel.light h3{font-size:12.5vw}.panel.aboutp h3{font-size:17vw}.panel.light .in,.panel.aboutp .in{min-height:calc(76svh - 120px)}.panel p{font-size:15.5px}}
+/* satu roll: jendela cekung diam di layar, semua project mengalir menyambung di belakangnya, tanpa celah */
+.roll-sec{background:#000;padding:0}
+.roll{position:relative;width:min(1240px,100vw);margin:0 auto;background:#000}
+.lens-wrap{position:absolute;inset:0;z-index:6;pointer-events:none}
+.lens{position:sticky;top:0;height:100svh}
+.lens svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+#panels{display:contents}
+.panel{position:relative;width:100%;margin:0;min-height:92svh;border:0;border-radius:0;overflow:visible;background:transparent;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:block}
+.panel>img{position:absolute;left:0;top:0;width:100%;height:calc(100% + 18svh);object-fit:cover;opacity:.66;filter:grayscale(.35) contrast(1.05);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14svh);mask-image:linear-gradient(180deg,transparent 0,#000 14svh)}
+.panel:first-child>img{-webkit-mask-image:none;mask-image:none}
+.panel .in{position:relative;z-index:2;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:12svh 11% 14svh;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 52%,rgba(0,0,0,.62) 92%)}
+.panel .num{position:absolute;top:11svh;left:11%;font-family:Anton;font-size:18px;letter-spacing:.1em}
+.panel .tap{position:absolute;top:11svh;right:11%;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.panel h3{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.9;max-width:88%;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.panel p{max-width:560px;font-size:17px;line-height:1.6;color:#EDE9DF;margin-top:16px}
+.panel .tags{margin-top:14px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#CFC9BC}
+@media(max-width:760px){.panel{min-height:88svh}.panel .in{min-height:88svh;padding:11svh 13% 13svh}.panel h3{font-size:15vw}.panel p{font-size:15.5px}.panel .num{left:13%}.panel .tap{right:13%}}
 /* 7 statement terang, teks besar rata kiri, paragraf kecil kiri */
 .statement{padding:150px 28px 130px;position:relative;overflow:hidden}
 .statement h2{font-family:Anton;text-transform:uppercase;font-weight:400;font-size:clamp(34px,5.6vw,84px);line-height:1.08;max-width:1050px}
@@ -123,7 +132,7 @@ dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
 .modal-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font-size:24px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.panel{transform:none;clip-path:none}#loader{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.lens{display:none}#loader{display:none}}
 </style>
 </head>
 <body>
@@ -150,15 +159,36 @@ dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
   <div class="strip" id="strip"></div>
 </section>
 
-<main class="panels" id="work">
-  <section class="panel light" data-panel>
-    <div class="in"><h3>Explore my<br>portfolio</h3>
-    <img class="sil" src="assets/zaky-jas-putih.webp" alt="Zaky Shadra portrait">
-    <p style="color:#3d3a34">Eight real projects. Keep scrolling, tap any panel to see it bigger.</p></div>
-    <div class="marquee" style="border-color:var(--line)"><div data-stack></div></div>
-  </section>
+<section class="explore" id="work">
+  <h2 class="reveal">Explore my<br>portfolio</h2>
+  <img class="sil reveal" src="assets/zaky-jas-putih.webp" alt="Zaky Shadra portrait">
+  <p class="reveal">Eight real projects. Keep scrolling, tap any project to see it bigger.</p>
+  <div class="marquee"><div data-stack></div></div>
+</section>
+
+<main class="roll-sec">
+ <div class="roll">
+  <div class="lens-wrap" aria-hidden="true"><div class="lens">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs><radialGradient id="lensShade" cx="50%" cy="50%" r="72%">
+        <stop offset="0%" stop-color="#000" stop-opacity=".30"/><stop offset="46%" stop-color="#000" stop-opacity=".14"/>
+        <stop offset="74%" stop-color="#000" stop-opacity="0"/><stop offset="96%" stop-color="#fff" stop-opacity=".16"/>
+        <stop offset="100%" stop-color="#fff" stop-opacity=".30"/></radialGradient></defs>
+      <path fill="#000" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z"/>
+      <path fill="url(#lensShade)" d="M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z"/>
+      <path fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" vector-effect="non-scaling-stroke" d="M0 0Q50 8 100 0Q91 50 100 100Q50 92 0 100Q9 50 0 0Z"/>
+    </svg>
+  </div></div>
   <div id="panels"></div>
+ </div>
 </main>
+
+<section class="about" id="about">
+  <img src="assets/agentemployee.webp" alt="">
+  <div class="in"><h2 class="reveal">About<br>me</h2>
+  <p class="reveal">I am Zaky Shadra Ibnu Hibban, 19, a D3 Informatics Engineering student at Politeknik Negeri Bandung. I build software and release it for real people to use.</p></div>
+  <div class="marquee"><div data-stack></div></div>
+</section>
 
 <section class="statement">
   <h2 class="reveal">I build and ship <span class="r">digital products</span> from web experiences to bots and games, turning complex ideas <span class="r">into scalable software</span></h2>
@@ -210,17 +240,12 @@ const projects=[
 ["agentEmployee","My own crew of Telegram bots. The expense bot reads bank email notifications and logs every transaction on its own.","Telegram Bot API, Cloudflare","assets/agentemployee.webp",null],
 ["design-md-studio","A VS Code extension that turns color and style choices into a complete design guide, 97 references bundled.","TypeScript, VS Code API","assets/design-studio.webp",null],
 ["Holo Komponen","A hologram workbench. Build circuits from 3D parts and turn them around with your fingertip.","Python, MediaPipe, OpenCV","assets/holo.webp",null]];
-const aboutPanel=`<section class="panel aboutp" id="about" data-panel>
-<img src="assets/agentemployee.webp" alt="">
-<div class="in"><h3>About<br>me</h3>
-<p>I am Zaky Shadra Ibnu Hibban, 19, a D3 Informatics Engineering student at Politeknik Negeri Bandung. I build software and release it for real people to use.</p></div>
-<div class="marquee"><div data-stack></div></div></section>`;
 document.getElementById('panels').innerHTML=projects.map((p,i)=>`
-<button type="button" class="panel" data-panel data-project="${i}" aria-haspopup="dialog" aria-label="Open ${p[0]} detail">
+<button type="button" class="panel" data-project="${i}" aria-haspopup="dialog" aria-label="Open ${p[0]} detail">
 <img src="${p[3]}" alt="${p[0]} screenshot" loading="lazy">
 <div class="in"><span class="num">0${i+1} / 08</span><span class="tap">Tap to enlarge +</span>
 <h3>${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2]}${p[4]?' · Live':''}</div></div>
-</button>${i===0?aboutPanel:''}`).join('');
+</button>`).join('');
 const modal=document.getElementById('projectModal');
 document.querySelectorAll('[data-project]').forEach(card=>card.addEventListener('click',()=>{
  const p=projects[+card.dataset.project];
@@ -244,9 +269,9 @@ loader.addEventListener('click',hide);
 if(location.hash)loader.style.display='none';else setTimeout(hide,1700);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-/* gerak scroll persis reel: hero membesar, panel cekung ke dalam, services geser, foto cook membesar penuh */
+/* gerak scroll persis reel: hero membesar, satu roll cekung project, services geser, foto cook membesar penuh */
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const hero=document.querySelector('.hero'),panels=[...document.querySelectorAll('[data-panel]')],
+const hero=document.querySelector('.hero'),
 services=document.getElementById('services'),cook=document.querySelector('.cook');
 let ticking=false;
 function clamp01(v){return Math.min(1,Math.max(0,v))}
@@ -257,18 +282,6 @@ function frame(){
  hero.style.setProperty('--hero-name-y',(hp*-40).toFixed(1)+'px');
  hero.style.setProperty('--hero-photo-y',(hp*-150).toFixed(1)+'px');
  hero.style.setProperty('--hero-photo-s',(1-hp*.18).toFixed(3));
- panels.forEach(panel=>{
-  const r=panel.getBoundingClientRect();
-  const c=Math.max(-1.15,Math.min(1.15,(r.top+r.height/2-innerHeight/2)/(innerHeight*.66)));
-  const a=Math.abs(c);
-  const base=innerWidth<=760?8.2:5.6;
-  panel.style.setProperty('--p',(base+a*2.6).toFixed(2)+'%');
-  panel.style.setProperty('--dip',((innerWidth<=760?3.1:3.8)+a*1.4).toFixed(2)+'%');
-  panel.style.setProperty('--ps',(1-a*.06).toFixed(4));
-  panel.style.setProperty('--psy',(1-a*.05).toFixed(4));
-  panel.style.setProperty('--pb',(1-a*.14).toFixed(3));
-  panel.style.setProperty('--center',(0.14+a*.3).toFixed(3));
- });
  const sr=services.getBoundingClientRect();
  const sp=clamp01(-sr.top/Math.max(1,sr.height-innerHeight));
  services.style.setProperty('--svc-x',(-sp*140)+'px');
