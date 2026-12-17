@@ -131,16 +131,38 @@ dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
 .modal-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);font-size:24px;cursor:pointer}
 .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
 .reveal.in{opacity:1;transform:none}
+/* Glass Hand: tangan fotorealistik di balik kaca ngikut kursor, cap tinta, mode merah retak */
+#glassHand,#glassPrints,#glassCracks,#glassTint{position:fixed;inset:0;pointer-events:none}
+#glassTint{z-index:38;background:radial-gradient(120% 120% at 70% 40%,rgba(238,0,0,.42),rgba(120,0,0,.55) 60%,rgba(60,0,0,.72));opacity:0;transition:opacity .8s}
+body.glass-red #glassTint{opacity:1}
+#glassHand{z-index:40}
+#glassPrints{z-index:41}
+#glassCracks{z-index:42;opacity:0;transition:opacity .4s}
+body.glass-red #glassCracks{opacity:1}
+#glassWarn{position:fixed;z-index:43;left:50%;bottom:30px;transform:translateX(-50%);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#ffd7d7;opacity:0;transition:opacity .4s;pointer-events:none;width:min(92vw,560px);text-align:center;line-height:1.7;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+body.glass-red #glassWarn{opacity:.9}
+#dontPress{position:absolute;z-index:5;right:28px;top:34%;font:inherit;font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:13px 18px;border:1px solid #d66;border-radius:8px;background:rgba(236,233,226,.55);color:#b44;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+#dontPress:hover,#dontPress.hot{background:#17e6d4;border-color:#17e6d4;color:#033}
+#glassHint{position:absolute;z-index:5;right:28px;top:calc(34% + 52px);width:150px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;text-align:right;color:var(--muted)}
+@media(max-width:640px){#dontPress{right:16px;top:88px;padding:11px 14px}#glassHint{display:none}}
+@media(prefers-reduced-motion:reduce){#glassHand,#glassPrints,#glassCracks,#glassTint,#glassWarn,#dontPress,#glassHint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.lens{display:none}#loader{display:none}}
 </style>
 </head>
 <body>
 <div id="loader" aria-hidden="true"><div class="eyes"><div class="eye"><div class="pupil"></div></div><div class="eye"><div class="pupil"></div></div></div></div>
+<canvas id="glassHand" aria-hidden="true"></canvas>
+<canvas id="glassPrints" aria-hidden="true"></canvas>
+<svg id="glassCracks" aria-hidden="true"></svg>
+<div id="glassTint" aria-hidden="true"></div>
+<div id="glassWarn">You pressed it twice. Now it knows your cursor.</div>
 <nav><b>zaky.shadra</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div><span class="place">Bandung Barat, Indonesia</span></nav>
 
 <header class="hero"><div class="hero-sticky">
   <div class="tiny">Scroll to explore the projects</div>
   <figure class="photo"><img src="assets/zaky-jas-putih.webp" alt="Portrait of Zaky Shadra Ibnu Hibban in a white suit"><figcaption><span>Zaky Shadra Ibnu Hibban</span><span>19, Polban</span></figcaption></figure>
+  <button id="dontPress" type="button">Do not press</button>
+  <div id="glassHint">Move to meet the hand</div>
   <h1 class="display">Zaky</h1>
 </div></header>
 
@@ -299,6 +321,116 @@ function lensFit(){const d=innerWidth<=760
 const inner=d.slice(d.indexOf('M0 0H100Q'));
 lensPaths[0].setAttribute('d',d);lensPaths[1].setAttribute('d',inner);lensPaths[2].setAttribute('d',inner)}
 addEventListener('resize',lensFit);lensFit();
+/* Glass Hand di atas portfolio: tangan ngikut kursor, nempel saat diam/ditekan,
+   klik pertama cap tinta, klik kedua mode merah tangan ngejar + kaca retak */
+(function(){
+if(reduced)return;
+const glass=document.getElementById('glassHand'),gx=glass.getContext('2d');
+const prints=document.getElementById('glassPrints'),px=prints.getContext('2d');
+const dont=document.getElementById('dontPress');
+let W,H;const DPR=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;[glass,prints].forEach(c=>{c.width=W*DPR;c.height=H*DPR;c.style.width=W+'px';c.style.height=H+'px'});gx.setTransform(DPR,0,0,DPR,0,0);px.setTransform(DPR,0,0,DPR,0,0);drawPrints()}
+addEventListener('resize',size);
+const mouse={x:innerWidth*.68,y:innerHeight*.4,down:false,seen:false,lastMove:0};
+addEventListener('pointermove',e=>{if(window.__lockMouse)return;mouse.x=e.clientX;mouse.y=e.clientY;mouse.seen=true;mouse.lastMove=performance.now()},{passive:true});
+addEventListener('pointerdown',()=>mouse.down=true);
+addEventListener('pointerup',()=>mouse.down=false);
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const handImg={hover:new Image(),press:new Image()};
+handImg.hover.src='assets/hand-hover.webp';
+handImg.press.src='assets/hand-press.webp';
+const tinted={};let handsReady=false;
+function makeTint(img,color){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,c.width,c.height);return c}
+Promise.all([handImg.hover,handImg.press].map(i=>i.decode().catch(()=>{}))).then(()=>{tinted.ink=makeTint(handImg.press,'#050505');tinted.red=makeTint(handImg.press,'#160000');handsReady=true;drawPrints()});
+function drawSprite(ctx,img,x,y,s,rot,alpha,blur,press,flip){
+ if(!img||!(img.naturalWidth||img.width))return;
+ const h=s*3.15*(1+press*.05),w=h*(img.width/img.height);
+ ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale((flip?-1:1)*(1+press*.07),1-press*.03);
+ ctx.globalAlpha=Math.max(0,Math.min(1,alpha));
+ if(blur>.2)ctx.filter='blur('+blur.toFixed(1)+'px)';
+ ctx.drawImage(img,-w*.52,-h*.58,w,h);ctx.restore();
+}
+function hand(ctx,x,y,s,rot,alpha,blur,press,ink,flip){
+ if(!handsReady)return;
+ if(ink){drawSprite(ctx,ink==='#1a0000'?tinted.red:tinted.ink,x,y,s,rot,alpha,blur,press,flip);return}
+ const u=Math.max(0,Math.min(1,(press-.18)/.55)),mix=u*u*(3-2*u);
+ if(mix<.98)drawSprite(ctx,handImg.hover,x,y,s,rot,alpha*(1-mix),blur+1.6,press,flip);
+ if(mix>.02)drawSprite(ctx,handImg.press,x,y,s,rot,alpha*mix,blur,press,flip);
+}
+let stage=0;const printList=[];
+function makePrints(){seed=7;printList.length=0;const n=Math.round(W*H/52000);
+ for(let i=0;i<n;i++)printList.push({x:rnd()*W,y:rnd()*H,s:46+rnd()*86,r:(rnd()-.5)*1.6,a:.75+rnd()*.25,drips:Math.floor(rnd()*7),seed:Math.floor(rnd()*1e6)})}
+function drawPrints(){
+ px.clearRect(0,0,W,H);if(stage!==1)return;
+ printList.forEach(p=>{
+  hand(px,p.x,p.y,p.s,p.r,p.a,.7,.9,'#050505',p.x>W/2);
+  seed=p.seed;px.save();px.globalAlpha=p.a;px.fillStyle='#050505';
+  for(let i=0;i<26;i++){const a=rnd()*6.28,d=p.s*(.5+rnd()*.9);px.beginPath();px.arc(p.x+Math.cos(a)*d,p.y+Math.sin(a)*d*.8,1+rnd()*4,0,6.28);px.fill()}
+  for(let i=0;i<p.drips;i++){const dx=p.x+(rnd()-.5)*p.s*1.1,len=30+rnd()*130;px.fillRect(dx,p.y+p.s*.3,2.5+rnd()*3,len);px.beginPath();px.arc(dx+2,p.y+p.s*.3+len,3.5,0,6.28);px.fill()}
+  px.restore();
+ });
+}
+function cracks(){
+ const svg=document.getElementById('glassCracks');svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ let s='';const cx=W*.72,cy=H*.42;seed=99;
+ for(let i=0;i<14;i++){let a=i/14*6.28+rnd()*.4,x=cx,y=cy,pts=x+','+y;
+  for(let j=0;j<5;j++){const d=60+rnd()*150;x+=Math.cos(a)*d;y+=Math.sin(a)*d*.7;a+=(rnd()-.5)*.5;pts+=' '+x+','+y}
+  s+='<polyline points="'+pts+'" fill="none" stroke="rgba(255,220,220,.55)" stroke-width="1"/>'}
+ [90,180,300,450].forEach(r=>{let pts='';for(let i=0;i<=14;i++){const a=i/14*6.28,rr=r*(0.8+rnd()*.4);pts+=(cx+Math.cos(a)*rr)+','+(cy+Math.sin(a)*rr*.62)+' '}s+='<polyline points="'+pts+'" fill="none" stroke="rgba(255,220,220,.35)" stroke-width="1"/>'});
+ svg.innerHTML=s;
+}
+const heroHand={x:innerWidth*.68,y:innerHeight*.4+128,vx:0,vy:0,press:0,rot:0};
+const chasers=[0,1,2].map(i=>({x:innerWidth*(.15+.3*i),y:innerHeight*1.1,vx:0,vy:0,press:0,rot:(i-1)*.5,s:120+i*36,delay:i*26}));
+let t=0,grab=0;
+function glassFrame(){
+ t++;gx.clearRect(0,0,W,H);
+ const now=performance.now(),idle=!mouse.seen;
+ const tx=idle?W*.68+Math.sin(t*.008)*W*.13:mouse.x;
+ const ty=(idle?H*.38+Math.cos(t*.011)*H*.09:mouse.y)+128;
+ heroHand.vx+=(tx-heroHand.x)*.014;heroHand.vy+=(ty-heroHand.y)*.014;
+ heroHand.vx*=.84;heroHand.vy*=.84;heroHand.x+=heroHand.vx;heroHand.y+=heroHand.vy;
+ const speed=Math.hypot(heroHand.vx,heroHand.vy);
+ const tilt=Math.max(-.42,Math.min(.42,heroHand.vx*.022))+Math.sin(t*.02)*.03;
+ heroHand.rot+=(tilt-heroHand.rot)*.055;
+ const near=Math.hypot(tx-heroHand.x,ty-heroHand.y)<34;
+ const wantPress=mouse.down?1:(!idle&&near&&now-mouse.lastMove>380?.82:(near?.38:.06));
+ heroHand.press+=(wantPress-heroHand.press)*(mouse.down?.16:.045);
+ if(stage<2){
+  const blur=Math.max(.5,5.6-heroHand.press*5.1-Math.min(1.6,speed*.07));
+  const breathe=1+Math.sin(t*.03)*.012;
+  hand(gx,heroHand.x,heroHand.y+Math.sin(t*.025)*4,Math.max(118,Math.min(152,Math.min(W,H)*.175))*breathe,heroHand.rot,.96,blur,heroHand.press);
+ }else{
+  const g=gx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,190);
+  g.addColorStop(0,'rgba(255,210,210,.85)');g.addColorStop(1,'rgba(255,210,210,0)');
+  gx.fillStyle=g;gx.fillRect(mouse.x-190,mouse.y-190,380,380);
+  chasers.forEach((c,i)=>{
+   if(t>c.delay){
+    c.vx+=(mouse.x-c.x)*(.006+i*.002);c.vy+=(mouse.y-c.y)*(.006+i*.002);
+    c.vx*=.9;c.vy*=.9;c.x+=c.vx;c.y+=c.vy;
+    const d=Math.hypot(mouse.x-c.x,mouse.y-c.y);
+    c.press+=(((d<70)?1:.3)-c.press)*.07;
+    if(d<46)grab=Math.min(1,grab+.02);
+   }
+   hand(gx,c.x,c.y,c.s*(W<640?.6:1),c.rot+Math.sin(t*.02+i)*.14,.96,Math.max(.5,6-c.press*5.5),c.press,'#1a0000',i===1);
+  });
+  if(grab>0)glass.style.transform='translate('+((Math.random()-.5)*grab*7)+'px,'+((Math.random()-.5)*grab*7)+'px)';
+ }
+ requestAnimationFrame(glassFrame);
+}
+dont.addEventListener('click',()=>{
+ if(stage===0){stage=1;makePrints();drawPrints();dont.textContent='Do not press again'}
+ else if(stage===1){stage=2;drawPrints();document.body.classList.add('glass-red');cracks();dont.textContent='Too late';t=0;
+  chasers.forEach((c,i)=>{c.x=W*(.15+.3*i);c.y=H*1.12;c.vx=c.vy=0})}
+});
+const q=new URLSearchParams(location.search);
+if(q.has('mx')){window.__lockMouse=true;mouse.x=+q.get('mx');mouse.y=+q.get('my');mouse.seen=true;mouse.lastMove=performance.now()-2000;heroHand.x=mouse.x;heroHand.y=mouse.y+128}
+size();
+if(q.get('glass')==='prints'||q.get('glass')==='red'){stage=1;makePrints();drawPrints();dont.textContent='Do not press again'}
+if(q.get('glass')==='red'){stage=2;drawPrints();document.body.classList.add('glass-red');cracks();dont.textContent='Too late';
+ chasers.forEach((c,i)=>{c.x=mouse.x+(i-1)*230;c.y=mouse.y+120-i*60;c.press=.7})}
+if(q.has('press')){heroHand.press=1;mouse.down=true}
+glassFrame();
+})();
 </script>
 </body>
 </html>
