@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zaky Shadra Ibnu Hibban, Software Engineer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" sizes="180x180" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="description" content="Portfolio Zaky Shadra Ibnu Hibban, software engineer from Bandung Barat. Web apps, bots, games, and tools that real people use every day.">
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm400.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Noto Sans";src:url(fonts/noto-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 *{box-sizing:border-box;margin:0}
 :root{--paper:#ECE9E2;--ink:#0A0A0A;--muted:#6E6A61;--line:#CFC9BC;--red:#E8321E}
 html{scroll-behavior:smooth}
@@ -157,6 +164,33 @@ body.glass-red #glassWarn{opacity:.9}
 @media(max-width:640px){#dontPress{right:16px;top:88px;padding:11px 14px}#glassHint{display:none}}
 @media(prefers-reduced-motion:reduce){#glassHand,#glassPrints,#glassCracks,#glassTint,#glassWarn,#dontPress,#glassHint{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.lens{display:none}#loader{display:none}}
+
+/* mode CV: layout CV professional v2, Noto Sans, nama tengah, heading caps */
+.mode-toggle{display:inline-flex;border:1.5px solid #fff;border-radius:999px;overflow:hidden}
+.mode-toggle button{font:inherit;font-weight:700;font-size:12px;padding:5px 13px;border:0;background:transparent;color:#fff;cursor:pointer}
+.mode-toggle button.on{background:#fff;color:#000}
+body.cv-mode{background:#ececec}
+body.cv-mode>header,body.cv-mode>section,body.cv-mode>main.roll-sec,body.cv-mode>footer,body.cv-mode #loader,body.cv-mode #glassHand,body.cv-mode #glassPrints,body.cv-mode #glassCracks,body.cv-mode #glassTint,body.cv-mode #glassWarn{display:none!important}
+body.cv-mode nav{mix-blend-mode:normal;color:#0a0a0a;background:rgba(236,233,226,.92);backdrop-filter:blur(8px)}
+body.cv-mode .mode-toggle{border-color:#0a0a0a}body.cv-mode .mode-toggle button{color:#0a0a0a}body.cv-mode .mode-toggle button.on{background:#0a0a0a;color:#fff}
+.cv-wrap{padding:92px clamp(14px,4vw,48px) 56px}
+.cv-actions{max-width:820px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-weight:700}
+.cv-actions button{font:inherit;font-weight:700;padding:11px 20px;border:0;border-radius:8px;background:#0a0a0a;color:#ece9e2;cursor:pointer}
+.cv-sheet{max-width:820px;margin:0 auto;background:#fff;color:#000;padding:clamp(28px,5vw,44px) clamp(22px,5vw,48px);box-shadow:0 14px 40px rgba(0,0,0,.18);font-family:"Noto Sans",sans-serif;font-size:13.5px;line-height:1.45}
+.cv-head{text-align:center}.cv-head img{width:118px;height:148px;object-fit:cover;display:block;margin:0 auto 8px}
+.cv-head h1{font-family:"Noto Sans",sans-serif;font-weight:700;font-size:26px;line-height:1.2}
+.cv-contact{font-size:12.5px;margin-top:4px}.cv-contact a{text-decoration:none}.cv-contact a:hover{text-decoration:underline}
+.cv-sheet section{margin-top:14px}
+.cv-sheet h2{font-family:"Noto Sans",sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:7px}
+.cv-justify{text-align:justify}.cv-entry{margin-top:7px}
+.cv-entry-top,.cv-entry-sub{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.cv-entry-top h3,.cv-entry-top span{font-size:14px;font-weight:700}
+.cv-entry-sub p,.cv-entry-sub span{font-style:italic}.cv-entry-sub span{flex:none}
+.cv-bullets{list-style:none;padding:0;margin-top:2px}
+.cv-bullets li{position:relative;padding-left:20px;margin-top:2px;text-align:justify}
+.cv-bullets li::before{content:"\2022";position:absolute;left:4px}
+@media(max-width:640px){.cv-head h1{font-size:22px}.cv-entry-top,.cv-entry-sub{gap:8px}nav .links{gap:12px}}
+@media print{@page{size:A4;margin:11mm 12.7mm}body{background:#fff}nav,.cv-actions,#loader,#glassHand,#glassPrints,#glassCracks,#glassTint,#glassWarn,body>header,body>section,body>main.roll-sec,body>footer{display:none!important}.cv-wrap{padding:0}.cv-wrap[hidden]{display:block!important}.cv-sheet{box-shadow:none;max-width:none;padding:0;font-size:10pt}.cv-head h1{font-size:19pt}.cv-sheet h2{font-size:11pt}.cv-entry-top h3,.cv-entry-top span{font-size:10.5pt}.cv-contact{font-size:9.5pt}}
 </style>
 </head>
 <body>
@@ -166,7 +200,7 @@ body.glass-red #glassWarn{opacity:.9}
 <svg id="glassCracks" aria-hidden="true"></svg>
 <div id="glassTint" aria-hidden="true"></div>
 <div id="glassWarn">You pressed it twice. Now it knows your cursor.</div>
-<nav><b>zaky.shadra</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></div><span class="place">Bandung Barat, Indonesia</span></nav>
+<nav><b><img src="assets/favicon.svg" alt="" width="20" height="20" style="display:inline-block;vertical-align:-4px;border-radius:5px"> zaky.shadra</b><div class="links"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><span class="mode-toggle" role="group" aria-label="View mode"><button type="button" id="modeFun" class="on" aria-pressed="true">Fun</button><button type="button" id="modeCv" aria-pressed="false">CV</button></span></div><span class="place">Bandung Barat, Indonesia</span></nav>
 
 <header class="hero"><div class="hero-sticky">
   <div class="tiny">Scroll to explore the projects</div>
@@ -254,6 +288,42 @@ body.glass-red #glassWarn{opacity:.9}
   </div>
   <div class="giant display">Zaky</div>
 </footer>
+
+
+<main id="cv" class="cv-wrap" hidden>
+<div class="cv-actions"><p>Clean version, ready to print or save as PDF.</p><button type="button" id="printCv">Print / Save PDF</button></div>
+<article class="cv-sheet">
+<header class="cv-head"><img src="assets/zaky-jas-putih.webp" alt="Zaky Shadra Ibnu Hibban"><h1>Zaky Shadra Ibnu Hibban</h1>
+<p class="cv-contact">Bandung Barat | <a href="https://wa.me/6285659336849">+62 856-5933-6849</a> | <a href="mailto:zakyshadra@gmail.com">zakyshadra@gmail.com</a> | <a href="https://www.linkedin.com/in/zakyshadra">linkedin.com/in/zakyshadra</a> | <a href="https://github.com/zakyShadra">github.com/zakyShadra</a> | <a href="https://portfolio.ices.my.id">portfolio.ices.my.id</a></p></header>
+<section><h2>Profile</h2><p class="cv-justify">Third-semester D3 Informatics Engineering student at Politeknik Negeri Bandung who builds web apps, Telegram bots, and automation for real needs. Used to taking a project from the first idea to release, then keeping it running from what users actually do with it. Currently an IT intern at PT Catur Wangsa Indah, building the internal web app the company staff use every day.</p></section>
+<section><h2>Education</h2>
+<div class="cv-entry"><div class="cv-entry-top"><h3>Politeknik Negeri Bandung</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>D3 Informatics Engineering, semester 3</p><span>2025 s.d. Sekarang</span></div></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>SMA Terpadu Riyadhul Huda</h3><span>Ngamprah</span></div><div class="cv-entry-sub"><p>Science (IPA)</p><span>2022 s.d. 2025</span></div></div>
+</section>
+<section><h2>Experience</h2>
+<div class="cv-entry"><div class="cv-entry-top"><h3>PT Catur Wangsa Indah (Sabun Palem)</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>IT Intern, stock and attendance web app developer</p><span>Nov 2026 s.d. Sekarang</span></div><ul class="cv-bullets"><li>Built the web app the staff use every day for stock, stock opname, attendance with photo and location checked by supervisors, employee schedules, shop sales reports, and accounts with different access for each role.</li><li>Built with React, TypeScript, and Cloudflare Workers. Live at <a href="https://sabunpalem71.ices.my.id">sabunpalem71.ices.my.id</a> and still maintained today.</li></ul></div>
+</section>
+<section><h2>Projects</h2>
+<div class="cv-entry"><div class="cv-entry-top"><h3>Caturwangsa</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Stock and attendance app for PT Catur Wangsa Indah</p><span>2026 s.d. Sekarang</span></div><ul class="cv-bullets"><li>Staff clock in with GPS and a selfie, supervisors approve, the boss gets a daily report. React, TypeScript, Cloudflare. Live at sabunpalem71.ices.my.id.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>KoperasiMBG</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Shop ordering and cooperative management system</p><span>Nov 2026 s.d. Sekarang</span></div><ul class="cv-bullets"><li>Public shop page with menu catalog, cart, and guest checkout, plus a staff side with the barista order queue, payment records, manager reports, and price and opening-hour settings. Live at koperasimbg.ices.my.id.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>ClipForge</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Video clipper that turns long videos into short vertical clips</p><span>2026 s.d. Sekarang</span></div><ul class="cv-bullets"><li>TypeScript, Cloudflare, and ffmpeg, with a timeline exporter. Live at clipforge-2yi.pages.dev.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>miniGame</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Multiplayer mini games in the browser</p><span>2026 s.d. Sekarang</span></div><ul class="cv-bullets"><li>Jigsaw, chess with a full engine, sea battles, and more, in live rooms with real players. Vue 3, TypeScript, Cloudflare. Live at minigames-bxb.pages.dev.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>BoMScraper</h3><span>Jakarta</span></div><div class="cv-entry-sub"><p>Telegram bot for Bill of Materials Excel automation</p><span>Okt 2026</span></div><ul class="cv-bullets"><li>Automates BoM work for a real client, pulling data from source sites, joining SAP numbers and TOWER_ID, and recording every change. Google Apps Script and Cloudflare Worker.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>agentEmployee</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Crew of Telegram bots for daily automation</p><span>2026 s.d. Sekarang</span></div><ul class="cv-bullets"><li>The expense bot reads bank email notifications and logs every transaction on its own, alongside task and assistant bots. Telegram Bot API, Cloudflare Workers and D1, connected to Gmail and Google Calendar.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>design-md-studio</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>VS Code extension for design systems</p><span>2026</span></div><ul class="cv-bullets"><li>Turns color and style choices into a complete design guide, with 97 references bundled. TypeScript and the VS Code API.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>Holo Komponen</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Hologram workbench controlled by hand</p><span>Okt 2026</span></div><ul class="cv-bullets"><li>Build circuits from 3D parts and turn them around with a fingertip, tracking hand movement through the webcam with Python, OpenCV, and MediaPipe.</li></ul></div>
+</section>
+<section><h2>Organizational Experience</h2>
+<div class="cv-entry"><div class="cv-entry-top"><h3>Himpunan Mahasiswa Komputer (HIMAKOM POLBAN)</h3><span>Bandung</span></div><div class="cv-entry-sub"><p>Member, Administration and Secretariat Bureau</p><span>Mar 2025 s.d. Sekarang</span></div><ul class="cv-bullets"><li>Managing the association administration documents, meeting minutes, and letter archives.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>Pesantren Board</h3><span>Ngamprah</span></div><div class="cv-entry-sub"><p>Dormitory Health Division</p><span>Apr 2023 s.d. 2025</span></div><ul class="cv-bullets"><li>Helped monitor student health, including taking students for treatment and giving the right medicine.</li></ul></div>
+<div class="cv-entry"><div class="cv-entry-top"><h3>Paskibra</h3><span>Ngamprah</span></div><div class="cv-entry-sub"><p>Flag bearer</p><span>2023 s.d. 2024</span></div></div>
+</section>
+<section><h2>Skills &amp; Interests</h2><p>Skills:</p><ul class="cv-bullets">
+<li><b>Programming Languages:</b> TypeScript, JavaScript, Python, Dart, Java, PHP, SQL, Rust (basic)</li>
+<li><b>Technology:</b> React, Vue 3, Flutter, Laravel, Node.js, Vite, Three.js, Cloudflare Workers, D1, Hono, Telegram Bot API, Google Apps Script, Tauri</li>
+<li><b>Soft Skills:</b> problem solving, critical thinking, analytical thinking, time management, project management</li>
+</ul><p style="margin-top:6px">Interests: building products real people use, games, and automation that removes boring work.</p></section>
+</article></main>
 
 <dialog id="projectModal" aria-labelledby="modalTitle"><div class="modal-in">
 <button class="modal-close" id="modalClose" aria-label="Close project detail">×</button>
@@ -687,6 +757,14 @@ if(q.get('glass')==='red'){stage=2;drawPrints();document.body.classList.add('gla
 if(q.has('press')){heroHand.press=1;mouse.down=true}
 glassFrame();
 })();
+</script>
+
+<script>
+(()=>{const fun=document.getElementById('modeFun'),cvBtn=document.getElementById('modeCv'),cv=document.getElementById('cv');
+function setMode(isCv,push=true){document.body.classList.toggle('cv-mode',isCv);cv.hidden=!isCv;fun.classList.toggle('on',!isCv);cvBtn.classList.toggle('on',isCv);fun.setAttribute('aria-pressed',String(!isCv));cvBtn.setAttribute('aria-pressed',String(isCv));document.title=isCv?'CV \u00b7 Zaky Shadra Ibnu Hibban':'Zaky Shadra Ibnu Hibban, Software Engineer';if(push)history.replaceState(null,'',isCv?'#cv':location.pathname);scrollTo({top:0});}
+fun.addEventListener('click',()=>setMode(false));cvBtn.addEventListener('click',()=>setMode(true));
+document.getElementById('printCv').addEventListener('click',()=>window.print());
+if(location.hash==='#cv')setMode(true,false);})();
 </script>
 </body>
 </html>
