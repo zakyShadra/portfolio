@@ -138,7 +138,9 @@ dialog#projectModal::backdrop{background:rgba(10,10,10,.72)}
 #glassHand,#glassPrints,#glassCracks,#glassTint{position:fixed;inset:0;pointer-events:none}
 #glassTint{z-index:38;background:radial-gradient(120% 120% at 70% 40%,rgba(238,0,0,.42),rgba(120,0,0,.55) 60%,rgba(60,0,0,.72));opacity:0;transition:opacity .8s}
 body.glass-red #glassTint{opacity:1}
-#glassHand{z-index:40}
+/* sprite tangan putih + difference: di area cerah hasilnya hitam, di area gelap putih */
+#glassHand{z-index:40;mix-blend-mode:difference}
+body.glass-red #glassHand{mix-blend-mode:normal}
 #glassPrints{z-index:41}
 #glassCracks{z-index:42;opacity:0;transition:opacity .4s}
 body.glass-red #glassCracks{opacity:1}
@@ -582,7 +584,9 @@ handImg.hover.src='assets/hand-hover.webp';
 handImg.press.src='assets/hand-press.webp';
 const tinted={};let handsReady=false;
 function makeTint(img,color){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=color;x.fillRect(0,0,c.width,c.height);return c}
-Promise.all([handImg.hover,handImg.press].map(i=>i.decode().catch(()=>{}))).then(()=>{tinted.ink=makeTint(handImg.press,'#050505');tinted.red=makeTint(handImg.press,'#160000');handsReady=true;drawPrints()});
+function makeWhite(img){const c=document.createElement('canvas');c.width=img.naturalWidth;c.height=img.naturalHeight;const x=c.getContext('2d');x.drawImage(img,0,0);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){p[i]=255-p[i];p[i+1]=255-p[i+1];p[i+2]=255-p[i+2]}x.putImageData(d,0,0);return c}
+const whiteHand={};
+Promise.all([handImg.hover,handImg.press].map(i=>i.decode().catch(()=>{}))).then(()=>{tinted.ink=makeTint(handImg.press,'#050505');tinted.red=makeTint(handImg.press,'#160000');whiteHand.hover=makeWhite(handImg.hover);whiteHand.press=makeWhite(handImg.press);handsReady=true;drawPrints()});
 function drawSprite(ctx,img,x,y,s,rot,alpha,blur,press,flip){
  if(!img||!(img.naturalWidth||img.width))return;
  const h=s*3.15*(1+press*.05),w=h*(img.width/img.height);
@@ -595,8 +599,8 @@ function hand(ctx,x,y,s,rot,alpha,blur,press,ink,flip){
  if(!handsReady)return;
  if(ink){drawSprite(ctx,ink==='#1a0000'?tinted.red:tinted.ink,x,y,s,rot,alpha,blur,press,flip);return}
  const u=Math.max(0,Math.min(1,(press-.18)/.55)),mix=u*u*(3-2*u);
- if(mix<.98)drawSprite(ctx,handImg.hover,x,y,s,rot,alpha*(1-mix),blur+1.6,press,flip);
- if(mix>.02)drawSprite(ctx,handImg.press,x,y,s,rot,alpha*mix,blur,press,flip);
+ if(mix<.98)drawSprite(ctx,whiteHand.hover,x,y,s,rot,alpha*(1-mix),blur+1.6,press,flip);
+ if(mix>.02)drawSprite(ctx,whiteHand.press,x,y,s,rot,alpha*mix,blur,press,flip);
 }
 let stage=0;const printList=[];
 function makePrints(){seed=7;printList.length=0;const n=Math.round(W*H/52000);
@@ -639,8 +643,8 @@ function glassFrame(){
  if(stage<2){
   const blur=Math.max(.5,5.6-heroHand.press*5.1-Math.min(1.6,speed*.07));
   const breathe=1+Math.sin(t*.03)*.012;
-  const topFade=mouse.seen?Math.min(1,Math.max(.15,mouse.y/(H*.85))):.4;
-  hand(gx,heroHand.x,heroHand.y+Math.sin(t*.025)*4,Math.max(108,Math.min(134,Math.min(W,H)*.16))*breathe,heroHand.rot,.92*topFade,blur,heroHand.press);
+  const topFade=mouse.seen?Math.min(1,Math.max(.62,mouse.y/(H*.7))):.68;
+  hand(gx,heroHand.x,heroHand.y+Math.sin(t*.025)*4,Math.max(108,Math.min(134,Math.min(W,H)*.16))*breathe,heroHand.rot,.97*topFade,blur,heroHand.press);
  }else{
   const g=gx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,190);
   g.addColorStop(0,'rgba(255,210,210,.85)');g.addColorStop(1,'rgba(255,210,210,0)');
