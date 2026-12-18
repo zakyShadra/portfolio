@@ -81,7 +81,8 @@ nav .links{display:flex;gap:24px}nav a{text-decoration:none}
 .lens svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #panels{display:block}
 .panel{position:relative;width:100%;margin:0;border:0;border-radius:0;background:#000;color:#fff;cursor:pointer;text-align:left;font:inherit;padding:0;display:block}
-.panel>img{position:relative;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000;filter:grayscale(.2) contrast(1.05)}
+.panel>img{display:none}
+.panel>canvas.warp{position:relative;display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .panel::after{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;z-index:2;background:linear-gradient(transparent 52%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.88));pointer-events:none}
 .panel .in{position:absolute;left:11%;right:11%;bottom:5%;z-index:3}
 .panel .num,.panel .tap{display:none}
@@ -197,7 +198,6 @@ body.glass-red #glassWarn{opacity:.9}
         <stop offset="0%" stop-color="#000" stop-opacity=".30"/><stop offset="46%" stop-color="#000" stop-opacity=".14"/>
         <stop offset="74%" stop-color="#000" stop-opacity="0"/><stop offset="96%" stop-color="#fff" stop-opacity=".16"/>
         <stop offset="100%" stop-color="#fff" stop-opacity=".30"/></radialGradient></defs>
-      <path fill="#000" fill-rule="evenodd" d="M0 0H100V100H0Z M0 0H100Q91 50 100 100H0Q9 50 0 0Z"/>
       <path fill="url(#lensShade)" d="M0 0H100Q91 50 100 100H0Q9 50 0 0Z"/>
       <path fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" vector-effect="non-scaling-stroke" d="M0 0H100Q91 50 100 100H0Q9 50 0 0Z"/>
     </svg>
@@ -265,7 +265,7 @@ const projects=[
 ["Holo Komponen","A hologram workbench. Build circuits from 3D parts and turn them around with your fingertip.","Python, MediaPipe, OpenCV","assets/holo.webp",null]];
 document.getElementById('panels').innerHTML=projects.map((p,i)=>`
 <button type="button" class="panel" data-project="${i}" aria-haspopup="dialog" aria-label="Open ${p[0]} detail">
-<img src="${p[3]}" alt="${p[0]} screenshot" loading="lazy">
+<canvas class="warp" role="img" aria-label="${p[0]} screenshot"></canvas><img src="${p[3]}" alt="" loading="lazy">
 <div class="in"><span class="num">0${i+1} / 08</span><span class="tap">Tap to enlarge +</span>
 <h3 style="--tlen:${p[0].length}">${p[0]}</h3><p>${p[1]}</p><div class="tags">${p[2]}${p[4]?' · Live':''}</div></div>
 </button>`).join('');
@@ -329,11 +329,50 @@ Object.assign(cur,targets());apply();
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
 const lensPaths=document.querySelectorAll('.lens path');
 function lensFit(){const d=innerWidth<=760
-?'M0 0H100V100H0Z M0 0H100Q94.5 50 100 100H0Q5.5 50 0 0Z'
-:'M0 0H100V100H0Z M0 0H100Q91 50 100 100H0Q9 50 0 0Z';
-const inner=d.slice(d.indexOf('M0 0H100Q'));
-lensPaths[0].setAttribute('d',d);lensPaths[1].setAttribute('d',inner);lensPaths[2].setAttribute('d',inner)}
+?'M0 0H100Q94.5 50 100 100H0Q5.5 50 0 0Z'
+:'M0 0H100Q91 50 100 100H0Q9 50 0 0Z';
+lensPaths.forEach(p=>p.setAttribute('d',d))}
 addEventListener('resize',lensFit);lensFit();
+/* gambar project ikut cekung, bukan kepotong lensa: tiap baris gambar
+   digambar ulang menyempit mengikuti lengkung yang sama dengan lensa,
+   paling sempit di tengah layar, utuh semua sisi, tidak ada yang hilang */
+const warps=[...document.querySelectorAll('.panel')].map(panel=>{
+ const img=panel.querySelector('img'),cv=panel.querySelector('canvas.warp');
+ const w={img,cv,ctx:cv.getContext('2d'),src:null};
+ const prep=()=>{if(!img.naturalWidth)return;
+  const off=document.createElement('canvas');off.width=img.naturalWidth;off.height=img.naturalHeight;
+  const octx=off.getContext('2d');octx.filter='grayscale(.2) contrast(1.05)';octx.drawImage(img,0,0);
+  w.src=off;drawWarp(w)};
+ if(img.complete&&img.naturalWidth)prep();
+ else{img.addEventListener('load',prep);
+  /* img display:none tidak pernah memicu lazy load, paksa saat panel dekat */
+  new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){img.loading='eager';ob.disconnect()}},
+   {rootMargin:'1400px'}).observe(panel)}
+ return w;
+});
+function drawWarp(w){
+ if(!w.src)return;
+ const rect=w.cv.getBoundingClientRect();
+ if(rect.bottom<0||rect.top>innerHeight||!rect.width)return;
+ const scale=Math.min(1600/rect.width,devicePixelRatio||1,2);
+ const W=Math.round(rect.width*scale),H=Math.round(rect.height*scale);
+ if(w.cv.width!==W||w.cv.height!==H){w.cv.width=W;w.cv.height=H}
+ const k=reduced?0:(innerWidth<=760?.22:.36);
+ const strips=170,sh=H/strips,srcSh=w.src.height/strips;
+ w.ctx.clearRect(0,0,W,H);
+ for(let i=0;i<strips;i++){
+  const vy=rect.top+rect.height*(i+.5)/strips;
+  const t=Math.min(1,Math.max(0,vy/innerHeight));
+  const dw=W*(1-k*t*(1-t));
+  w.ctx.drawImage(w.src,0,i*srcSh,w.src.width,srcSh+.6,(W-dw)/2,i*sh,dw,sh+.6);
+ }
+}
+let warpQueued=false;
+function reqWarp(){if(warpQueued)return;warpQueued=true;
+ requestAnimationFrame(()=>{warpQueued=false;warps.forEach(drawWarp)})}
+addEventListener('scroll',reqWarp,{passive:true});
+addEventListener('resize',reqWarp);
+reqWarp();
 /* foto hero persis reel ECHO: kartu foto diam, teks diam, yang bergerak cuma
    isi foto. Sapuan kursor menyeret isi foto meleleh searah gerakan, wajah
    terseret hilang memanjang kayak cairan kental, lalu terbentuk lagi sendiri
